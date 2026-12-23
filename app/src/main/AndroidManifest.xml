@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AURORA CHARGE — manifiesto (F1)
+     MVP SIN PERMISOS: no se declara INTERNET (ni ningún otro permiso de
+     red). allowBackup=false. Sin cuentas, sin backend, sin telemetría.
+     Sin android:icon a propósito: el icono definitivo de la familia
+     Aurora debe suministrarlo/aprobarlo el usuario (decisión pendiente 6);
+     mientras tanto se usa el icono por defecto del sistema. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AuroraCharge">
+
+        <!-- F1: pantalla única con el estado de batería informado por Android -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AuroraCharge">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

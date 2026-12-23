@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AURORA CHARGE — pantalla principal (F1)
+     Estado de batería informado por Android: porcentaje grande, estado,
+     fuente y datos del sensor. Diseño oscuro, sin red, sin permisos. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/amoled_bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="24dp">
+
+        <!-- Título -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="@color/aurora_accent"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.08" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/subtitle"
+            android:textColor="@color/aurora_muted"
+            android:textSize="13sp" />
+
+        <!-- Batería animada (spec ChargingBattery v1.0):
+             relleno con el porcentaje real, rayo solo al cargar -->
+        <com.emjapps.auroracharge.BatteryView
+            android:id="@+id/battery_view"
+            android:layout_width="112dp"
+            android:layout_height="200dp"
+            android:layout_marginTop="28dp"
+            android:contentDescription="@string/cd_battery_idle" />
+
+        <!-- Porcentaje (spec: 42 sp, bold, blanco, formato {percentage}%) -->
+        <TextView
+            android:id="@+id/tv_percent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="—"
+            android:textColor="@color/battery_text"
+            android:textSize="42sp"
+            android:textStyle="bold" />
+
+        <!-- Estado (spec: 15 sp, #A0A7B0) -->
+        <TextView
+            android:id="@+id/tv_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/battery_idle"
+            android:textColor="@color/battery_text_muted"
+            android:textSize="15sp" />
+
+        <!-- Fuente de alimentación -->
+        <TextView
+            android:id="@+id/tv_plugged"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/plugged_none"
+            android:textColor="@color/battery_text_muted"
+            android:textSize="13sp" />
+
+        <!-- Tarjeta de datos -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:background="@color/battery_surface"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <!-- Temperatura -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_temperature"
+                    android:textColor="@color/aurora_muted"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_temperature"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Salud -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_health"
+                    android:textColor="@color/aurora_muted"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_health"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Voltaje -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_voltage"
+                    android:textColor="@color/aurora_muted"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_voltage"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Tecnología -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_technology"
+                    android:textColor="@color/aurora_muted"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_technology"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="—"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Aviso honesto sobre el origen del dato -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/disclaimer"
+            android:textColor="@color/aurora_muted"
+            android:textSize="12sp" />
+
+        <!-- Crédito -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/footer_credit"
+            android:textColor="@color/aurora_muted"
+            android:textSize="12sp"
+            android:alpha="0.8" />
+    </LinearLayout>
+</ScrollView>

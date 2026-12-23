@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aurora Charge</string>
+
+    <!-- Battery status (BatteryManager.EXTRA_STATUS) -->
+    <string name="status_charging">Charging</string>
+    <string name="status_discharging">Discharging</string>
+    <string name="status_not_charging">Plugged, not charging</string>
+    <string name="status_full">Fully charged</string>
+    <string name="status_unknown">Unknown status</string>
+
+    <!-- Power source (BatteryManager.EXTRA_PLUGGED) -->
+    <string name="plugged_ac">AC charger</string>
+    <string name="plugged_usb">USB charger</string>
+    <string name="plugged_wireless">Wireless charging</string>
+    <string name="plugged_dock">Dock</string>
+    <string name="plugged_none">Not charging</string>
+
+    <!-- Battery health (BatteryManager.EXTRA_HEALTH) -->
+    <string name="health_good">Good</string>
+    <string name="health_overheat">Overheat</string>
+    <string name="health_dead">Dead</string>
+    <string name="health_cold">Cold</string>
+    <string name="health_over_voltage">Over voltage</string>
+    <string name="health_failure">Unspecified failure</string>
+    <string name="health_unknown">Unknown</string>
+
+    <!-- Data labels -->
+    <string name="label_state">Status</string>
+    <string name="label_source">Source</string>
+    <string name="label_temperature">Temperature</string>
+    <string name="label_health">Health</string>
+    <string name="label_voltage">Voltage</string>
+    <string name="label_technology">Technology</string>
+
+    <!-- Texts -->
+    <string name="subtitle">Live battery status</string>
+    <string name="disclaimer">Battery sensor reading provided by Android. Not a device diagnosis.</string>
+    <string name="footer_credit">Designed by EMJ Apps</string>
+
+    <!-- Status per ChargingBattery v1.0 spec (3 texts) -->
+    <string name="battery_idle">Not charging</string>
+
+    <!-- Battery accessibility descriptions -->
+    <string name="cd_battery_charging">Battery charging, %1$s percent</string>
+    <string name="cd_battery_full">Battery at %1$s percent, fully charged</string>
+    <string name="cd_battery_idle">Battery at %1$s percent, not charging</string>
+</resources>

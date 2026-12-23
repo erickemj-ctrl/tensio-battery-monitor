@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Aurora Charge</string>
+
+    <!-- Estado de carga (BatteryManager.EXTRA_STATUS) -->
+    <string name="status_charging">Cargando</string>
+    <string name="status_discharging">Descargando</string>
+    <string name="status_not_charging">Conectado sin cargar</string>
+    <string name="status_full">Carga completa</string>
+    <string name="status_unknown">Estado desconocido</string>
+
+    <!-- Fuente de alimentación (BatteryManager.EXTRA_PLUGGED) -->
+    <string name="plugged_ac">Cargador de pared (AC)</string>
+    <string name="plugged_usb">Cargador USB</string>
+    <string name="plugged_wireless">Carga inalámbrica</string>
+    <string name="plugged_dock">Base de acoplamiento</string>
+    <string name="plugged_none">Sin fuente de alimentación</string>
+
+    <!-- Salud de la batería (BatteryManager.EXTRA_HEALTH) -->
+    <string name="health_good">Buena</string>
+    <string name="health_overheat">Sobrecalentamiento</string>
+    <string name="health_dead">Agotada</string>
+    <string name="health_cold">Fría</string>
+    <string name="health_over_voltage">Sobretensión</string>
+    <string name="health_failure">Fallo no especificado</string>
+    <string name="health_unknown">Desconocida</string>
+
+    <!-- Etiquetas de datos -->
+    <string name="label_state">Estado</string>
+    <string name="label_source">Fuente</string>
+    <string name="label_temperature">Temperatura</string>
+    <string name="label_health">Salud</string>
+    <string name="label_voltage">Voltaje</string>
+    <string name="label_technology">Tecnología</string>
+
+    <!-- Textos -->
+    <string name="subtitle">Estado de la batería en tiempo real</string>
+    <string name="disclaimer">Lectura del sensor de batería informada por Android. No es un diagnóstico del dispositivo.</string>
+    <string name="footer_credit">Designed by EMJ Apps</string>
+
+    <!-- Estado según spec ChargingBattery v1.0 (3 textos) -->
+    <string name="battery_idle">No está cargando</string>
+
+    <!-- Descripciones de accesibilidad de la batería -->
+    <string name="cd_battery_charging">Batería cargando, %1$s por ciento</string>
+    <string name="cd_battery_full">Batería al %1$s por ciento, carga completa</string>
+    <string name="cd_battery_idle">Batería al %1$s por ciento, no está cargando</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta aurora (oscura) — misma filosofía que Aurora NotiVault / Aurora Ring -->
+    <color name="aurora_bg">#0A0E1A</color>
+    <color name="aurora_surface">#141A2E</color>
+    <color name="aurora_text">#F2F5FF</color>
+    <color name="aurora_muted">#8A93AD</color>
+    <color name="aurora_accent">#5EEAD4</color>
+    <color name="aurora_warning">#FBBF24</color>
+    <color name="aurora_danger">#F87171</color>
+
+    <!-- Paleta del spec ChargingBattery v1.0 -->
+    <color name="amoled_bg">#000000</color>
+    <color name="battery_border">#30343B</color>
+    <color name="battery_surface">#15191D</color>
+    <color name="battery_fill_primary">#19D3A2</color>
+    <color name="battery_fill_secondary">#00B8D9</color>
+    <color name="battery_full">#42D66B</color>
+    <color name="battery_warning">#FFB547</color>
+    <color name="battery_critical">#FF5C68</color>
+    <color name="battery_text">#FFFFFF</color>
+    <color name="battery_text_muted">#A0A7B0</color>
+</resources>

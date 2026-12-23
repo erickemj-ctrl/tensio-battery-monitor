@@ -1,0 +1,15 @@
+# AURORA CHARGE — .gitignore
+# Build
+.gradle/
+build/
+# Local (ruta del SDK)
+local.properties
+# IDE
+.idea/
+*.iml
+
+# Clave de firma — NUNCA subir a git (mismo patrón que la familia Aurora)
+keystore/
+
+# Capturas de evidencia locales (pueden contener datos de pantalla): NO publicar
+evidencias/
