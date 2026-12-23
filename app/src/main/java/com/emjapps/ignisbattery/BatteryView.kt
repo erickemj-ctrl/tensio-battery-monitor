@@ -10,7 +10,7 @@
 //
 // Consumo moderado: las animaciones se pausan cuando la ventana no es
 // visible. La descripción para TalkBack la asigna MainActivity.
-package com.emjapps.auroracharge
+package com.emjapps.ignisbattery
 
 import android.animation.ValueAnimator
 import android.content.Context

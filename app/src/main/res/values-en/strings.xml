@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aurora Charge</string>
+    <string name="app_name">IGNIS battery</string>
 
     <!-- Battery status (BatteryManager.EXTRA_STATUS) -->
     <string name="status_charging">Charging</string>
@@ -34,7 +34,7 @@
     <string name="label_technology">Technology</string>
 
     <!-- Texts -->
-    <string name="subtitle">Live battery status</string>
+    <string name="subtitle">Health, charge alarm</string>
     <string name="disclaimer">Battery sensor reading provided by Android. Not a device diagnosis.</string>
     <string name="footer_credit">Designed by EMJ Apps</string>
 
@@ -45,4 +45,36 @@
     <string name="cd_battery_charging">Battery charging, %1$s percent</string>
     <string name="cd_battery_full">Battery at %1$s percent, fully charged</string>
     <string name="cd_battery_idle">Battery at %1$s percent, not charging</string>
+
+    <!-- F2: notification channels (configurable from Android settings) -->
+    <string name="channel_target_name">Charge limit</string>
+    <string name="channel_target_desc">Alert when the configured maximum percentage is reached.</string>
+    <string name="channel_low_name">Low battery</string>
+    <string name="channel_low_desc">Alert when the configured minimum percentage is reached.</string>
+    <string name="channel_full_name">Fully charged</string>
+    <string name="channel_full_desc">Alert when the phone finishes charging.</string>
+    <string name="channel_connect_name">Plug and unplug</string>
+    <string name="channel_connect_desc">Alerts when the charger is connected or disconnected.</string>
+    <string name="channel_temp_name">Temperature</string>
+    <string name="channel_temp_desc">Alert when the battery sensor exceeds the configured threshold.</string>
+
+    <!-- F2: notification texts -->
+    <string name="notif_target_title">Charge limit reached</string>
+    <string name="notif_target_body">You reached the %1$d%% limit. You can unplug the charger.</string>
+    <string name="notif_low_title">Low battery</string>
+    <string name="notif_low_body">%1$d%% battery left. It\'s time to charge your phone.</string>
+    <string name="notif_full_title">Fully charged</string>
+    <string name="notif_full_body">Your phone is at %1$d%% and no longer needs to charge.</string>
+    <string name="notif_plug_title">Charger connected</string>
+    <string name="notif_plug_body">Your phone is charging.</string>
+    <string name="notif_unplug_title">Charger disconnected</string>
+    <string name="notif_unplug_body">Your phone is no longer charging.</string>
+    <string name="notif_temp_title">High temperature</string>
+    <string name="notif_temp_body">The battery sensor reports %1$s. Avoid using the phone while it cools down.</string>
+
+    <!-- F2: foreground service (persistent notification) -->
+    <string name="channel_service_name">Battery monitoring</string>
+    <string name="channel_service_desc">Permanent notification for the service that watches the battery to send your alerts.</string>
+    <string name="service_notif_title">IGNIS battery</string>
+    <string name="service_notif_body">Watching the battery state to send alerts</string>
 </resources>

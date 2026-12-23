@@ -1,17 +1,19 @@
 # ============================================================
-# AURORA CHARGE — Catálogo de versiones
+# IGNIS battery — Catálogo de versiones
 # F1: mínimo real. Mismo stack verificado en la familia Aurora
 # (AGP 9.5.3 / Kotlin 2.4.21 / Gradle 9.6.0 / JDK 21).
-# Sin red: Aurora Charge NO declara INTERNET.
+# Sin red: IGNIS battery NO declara INTERNET.
 # ============================================================
 
 [versions]
 agp = "9.5.3"
 kotlin = "2.4.21"
 androidxCoreKtx = "1.19.1"
+junit = "4.13.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "androidxCoreKtx" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

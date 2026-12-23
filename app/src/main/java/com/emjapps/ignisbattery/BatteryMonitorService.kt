@@ -1,0 +1,107 @@
+// IGNIS battery — BatteryMonitorService (F2): servicio en primer plano
+//
+// Justificación técnica (aprobada por el usuario): Android 8+ no entrega
+// ACTION_BATTERY_CHANGED a receivers declarados en el manifiesto, y un
+// receiver registrado en código muere con el proceso. Sin este servicio,
+// las alertas no funcionarían con la app cerrada — que es el propósito
+// del producto.
+//
+// Qué hace: mantiene vivo un receiver en vivo de batería mientras el
+// servicio exista. No hace polling ni cálculos: solo reacciona a los
+// eventos del sistema. La notificación permanente es de baja prioridad
+// (sin sonido, sin cabezal) e informa honestamente de su función.
+package com.emjapps.ignisbattery
+
+import android.app.Notification
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.IBinder
+import android.util.Log
+import androidx.core.content.ContextCompat
+
+class BatteryMonitorService : Service() {
+
+    // Receiver en vivo: mientras el servicio viva, cada cambio de batería
+    // llega aquí aunque la app esté cerrada y la pantalla apagada.
+    private val receiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action != Intent.ACTION_BATTERY_CHANGED) return
+            val snapshot = BatterySnapshot.from(intent) ?: return
+            val alerts = AlertEngine(PrefsStore(Prefs.get(context))).evaluate(snapshot)
+            // Registro local en logcat (solo diagnóstico; nada sale del móvil)
+            Log.d(TAG, "eval p=${snapshot.percent} st=${snapshot.status} " +
+                "plugged=${snapshot.plugged} temp=${snapshot.tempTenths} -> $alerts")
+            if (alerts.isNotEmpty()) {
+                Log.i(TAG, "ALERTAS: $alerts")
+                NotificationHelper.show(context, alerts)
+            }
+        }
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        NotificationHelper.ensureChannels(this)
+        // La notificación del servicio es obligatoria y no es dismissable
+        startForeground(NOTIF_ID, buildForegroundNotification())
+
+        // Registro en vivo. Se evalúa además el estado sticky actual
+        // (devuelto por registerReceiver) para tener el primer resultado
+        // nada más empezar; si el sistema también lo entregara al
+        // receiver, la segunda evaluación es inocua (el motor es
+        // idempotente: las banderas evitan duplicados).
+        val sticky = ContextCompat.registerReceiver(
+            this,
+            receiver,
+            IntentFilter(Intent.ACTION_BATTERY_CHANGED),
+            ContextCompat.RECEIVER_NOT_EXPORTED
+        )
+        sticky?.let { receiver.onReceive(this, it) }
+        Log.i(TAG, "BatteryMonitorService iniciado (receiver en vivo)")
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Si el matador del sistema lo mata, Android lo reinicia
+        return START_STICKY
+    }
+
+    override fun onDestroy() {
+        runCatching { unregisterReceiver(receiver) }
+        Log.i(TAG, "BatteryMonitorService destruido")
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun buildForegroundNotification(): Notification {
+        val openApp = PendingIntent.getActivity(
+            this, 0,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        return Notification.Builder(this, NotificationHelper.CH_SERVICE)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(getString(R.string.service_notif_title))
+            .setContentText(getString(R.string.service_notif_body))
+            .setContentIntent(openApp)
+            .setOngoing(true)
+            .setCategory(Notification.CATEGORY_SERVICE)
+            .build()
+    }
+
+    companion object {
+        private const val TAG = "IgnisBattery"
+        private const val NOTIF_ID = 100
+
+        /** Arranca el servicio (llamar desde la Activity o desde Boot). */
+        fun start(context: Context) {
+            ContextCompat.startForegroundService(
+                context, Intent(context, BatteryMonitorService::class.java)
+            )
+        }
+    }
+}

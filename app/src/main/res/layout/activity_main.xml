@@ -39,7 +39,7 @@
 
         <!-- Batería animada (spec ChargingBattery v1.0):
              relleno con el porcentaje real, rayo solo al cargar -->
-        <com.emjapps.auroracharge.BatteryView
+        <com.emjapps.ignisbattery.BatteryView
             android:id="@+id/battery_view"
             android:layout_width="112dp"
             android:layout_height="200dp"

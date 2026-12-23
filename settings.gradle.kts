@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Aurora Charge"
+rootProject.name = "IGNIS battery"
 include(":app")

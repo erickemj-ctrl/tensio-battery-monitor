@@ -1,5 +1,11 @@
 # Informe Aurora Charge — F1: Base técnica
 
+> **Nota posterior (mismo día):** el producto pasó a llamarse
+> **IGNIS battery** (`applicationId` `com.emjapps.ignisbattery`,
+> subtítulo `Health, charge alarm`) por decisión del usuario. Este
+> informe conserva los nombres tal como estaban cuando se ejecutó la F1.
+> El cambio completo está documentado en el informe de F2.
+
 **Fecha:** 2026-12-23 · **Fase:** F1 de 5 · **Estado:** ✅ completada
 
 ## Objetivo

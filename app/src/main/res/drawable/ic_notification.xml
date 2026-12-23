@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AURORA CHARGE — icono de notificación (F2)
+     Glifo genérico de batería estilo sistema (no es un logotipo de
+     marca): las notificaciones lo muestran en blanco y el sistema le
+     aplica el tinte. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M16,4h-2V2h-4v2H8C7.45,4 7,4.45 7,5v14c0,0.55 0.45,1 1,1h8c0.55,0 1,-0.45 1,-1V5C17,4.45 16.55,4 16,4z" />
+</vector>

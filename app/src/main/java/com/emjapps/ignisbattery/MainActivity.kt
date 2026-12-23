@@ -10,14 +10,17 @@
 //    por Android; NO es un diagnóstico del dispositivo.
 //  - No se afirma nada que Android no exponga.
 //  - Toda cadena visible existe en ES (values) y EN (values-en).
-package com.emjapps.auroracharge
+package com.emjapps.ignisbattery
 
+import android.Manifest
 import android.app.Activity
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.pm.PackageManager
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Bundle
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -55,6 +58,22 @@ class MainActivity : Activity() {
         tvVoltage = findViewById(R.id.tv_voltage)
         tvTechnology = findViewById(R.id.tv_technology)
         batteryView = findViewById(R.id.battery_view)
+
+        // F2: canales de notificación + permiso POST_NOTIFICATIONS
+        // (solo Android 13+; en 12 y anteriores se concede en instalación)
+        NotificationHelper.ensureChannels(this)
+        // F2: servicio en primer plano con el receiver de batería vivo
+        // (alertas con la app cerrada; aprobado por el usuario)
+        BatteryMonitorService.start(this)
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(
+                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                REQ_POST_NOTIFICATIONS
+            )
+        }
     }
 
     override fun onStart() {
@@ -146,5 +165,9 @@ class MainActivity : Activity() {
         BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> getString(R.string.health_over_voltage)
         BatteryManager.BATTERY_HEALTH_UNSPECIFIED_FAILURE -> getString(R.string.health_failure)
         else -> getString(R.string.health_unknown)
+    }
+
+    private companion object {
+        const val REQ_POST_NOTIFICATIONS = 1001
     }
 }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Aurora Charge</string>
+    <string name="app_name">IGNIS battery</string>
 
     <!-- Estado de carga (BatteryManager.EXTRA_STATUS) -->
     <string name="status_charging">Cargando</string>
@@ -34,7 +34,7 @@
     <string name="label_technology">Tecnología</string>
 
     <!-- Textos -->
-    <string name="subtitle">Estado de la batería en tiempo real</string>
+    <string name="subtitle">Health, charge alarm</string>
     <string name="disclaimer">Lectura del sensor de batería informada por Android. No es un diagnóstico del dispositivo.</string>
     <string name="footer_credit">Designed by EMJ Apps</string>
 
@@ -45,4 +45,35 @@
     <string name="cd_battery_charging">Batería cargando, %1$s por ciento</string>
     <string name="cd_battery_full">Batería al %1$s por ciento, carga completa</string>
     <string name="cd_battery_idle">Batería al %1$s por ciento, no está cargando</string>
+
+    <!-- F2: canales de notificación (configurables desde Android) -->
+    <string name="channel_target_name">Tope de carga</string>
+    <string name="channel_target_desc">Aviso al alcanzar el porcentaje máximo configurado.</string>
+    <string name="channel_low_name">Batería baja</string>
+    <string name="channel_low_desc">Aviso al llegar al porcentaje mínimo configurado.</string>
+    <string name="channel_full_name">Carga completa</string>
+    <string name="channel_full_desc">Aviso cuando el teléfono termina de cargar.</string>
+    <string name="channel_connect_name">Conexión y desconexión</string>
+    <string name="channel_connect_desc">Avisos al conectar o desconectar el cargador.</string>
+    <string name="channel_temp_name">Temperatura</string>
+    <string name="channel_temp_desc">Aviso cuando el sensor de batería supera el umbral configurado.</string>
+
+    <!-- F2: textos de notificación -->
+    <string name="notif_target_title">Tope de carga alcanzado</string>    <string name="notif_target_body">Has llegado al tope del %1$d%%. Puedes desconectar el cargador.</string>
+    <string name="notif_low_title">Batería baja</string>
+    <string name="notif_low_body">Queda un %1$d%% de batería. Conviene cargar el teléfono.</string>
+    <string name="notif_full_title">Carga completa</string>
+    <string name="notif_full_body">El teléfono está al %1$d%% y ya no necesita cargar.</string>
+    <string name="notif_plug_title">Cargador conectado</string>
+    <string name="notif_plug_body">El teléfono se está cargando.</string>
+    <string name="notif_unplug_title">Cargador desconectado</string>
+    <string name="notif_unplug_body">El teléfono ya no se está cargando.</string>
+    <string name="notif_temp_title">Temperatura elevada</string>
+    <string name="notif_temp_body">El sensor de batería indica %1$s. Evita usar el teléfono mientras se enfría.</string>
+
+    <!-- F2: servicio en primer plano (notificación permanente) -->
+    <string name="channel_service_name">Vigilancia de batería</string>
+    <string name="channel_service_desc">Notificación permanente del servicio que vigila la batería para emitir tus alertas.</string>
+    <string name="service_notif_title">IGNIS battery</string>
+    <string name="service_notif_body">Vigilando el estado de la batería para emitir alertas</string>
 </resources>

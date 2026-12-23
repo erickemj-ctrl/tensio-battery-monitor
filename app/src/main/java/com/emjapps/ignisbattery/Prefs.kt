@@ -1,0 +1,61 @@
+// AURORA CHARGE — Prefs (F2): claves, valores por defecto y almacén
+//
+// Preferencias configurables (la UI viene en F3) más el estado interno
+// del motor de alertas, que debe persistir entre reinicios, procesos
+// eliminados y ciclos de carga. Todo vive en el almacenamiento privado
+// de la app: sin red, sin cuentas, sin telemetría.
+package com.emjapps.ignisbattery
+
+import android.content.Context
+import android.content.SharedPreferences
+
+/** Almacén mínimo que usa el motor (permite tests JVM sin Android). */
+interface StateStore {
+    fun getInt(key: String, def: Int): Int
+    fun getBool(key: String, def: Boolean): Boolean
+    fun putInt(key: String, value: Int)
+    fun putBool(key: String, value: Boolean)
+}
+
+class PrefsStore(private val prefs: SharedPreferences) : StateStore {
+    override fun getInt(key: String, def: Int): Int = prefs.getInt(key, def)
+    override fun getBool(key: String, def: Boolean): Boolean = prefs.getBoolean(key, def)
+    override fun putInt(key: String, value: Int) {
+        prefs.edit().putInt(key, value).apply()
+    }
+    override fun putBool(key: String, value: Boolean) {
+        prefs.edit().putBoolean(key, value).apply()
+    }
+}
+
+object Prefs {
+    const val FILE = "ignis_battery_prefs"
+
+    // --- Preferencias configurables (UI en F3) ---
+    const val TARGET_PERCENT = "target_percent"     // tope de carga
+    const val LOW_PERCENT = "low_percent"           // mínimo de batería
+    const val TEMP_THRESHOLD_C = "temp_threshold_c" // umbral de temperatura (°C)
+    const val ENABLE_TARGET = "enable_target"
+    const val ENABLE_LOW = "enable_low"
+    const val ENABLE_FULL = "enable_full"
+    const val ENABLE_PLUG = "enable_plug"
+    const val ENABLE_UNPLUG = "enable_unplug"
+    const val ENABLE_TEMP = "enable_temp"
+
+    // --- Estado interno del motor (no lo configura el usuario) ---
+    const val FIRED_TARGET = "fired_target"
+    const val FIRED_LOW = "fired_low"
+    const val FIRED_FULL = "fired_full"
+    const val FIRED_TEMP = "fired_temp"
+    const val LAST_PLUGGED = "last_plugged"
+
+    // --- Valores por defecto (decididos en la propuesta) ---
+    const val DEFAULT_TARGET = 80   // por defecto 80 % (decisión del usuario)
+    const val DEFAULT_LOW = 20      // mínimo inicial sugerido 20 %
+    const val DEFAULT_TEMP_C = 40   // umbral conservador
+
+    const val PLUGGED_UNSET = Int.MIN_VALUE
+
+    fun get(context: Context): SharedPreferences =
+        context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+}

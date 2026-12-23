@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.emjapps.auroracharge"
+    namespace = "com.emjapps.ignisbattery"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.emjapps.auroracharge"
+        applicationId = "com.emjapps.ignisbattery"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
@@ -46,4 +46,5 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    testImplementation(libs.junit)
 }
