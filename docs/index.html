@@ -10,7 +10,9 @@
 </head>
 <body>
 
-<header>
+<div class="progress" id="progress"></div>
+
+<header id="header">
   <div class="wrap nav">
     <a class="brand" href="#top">
       <img src="assets/logos/monogram.svg" alt="TENSIO" />
@@ -23,7 +25,7 @@
       <a href="#capturas" data-es="Capturas" data-en="Screens">Capturas</a>
       <a href="#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a>
     </nav>
-    <a class="btn btn-gold" style="padding:8px 18px;font-size:13px" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Apóyanos ☕" data-en="Support us ☕">Apóyanos ☕</a>
+    <a class="btn btn-gold" style="padding:8px 18px;font-size:12.5px" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Apóyanos ☕" data-en="Support us ☕">Apóyanos ☕</a>
     <button class="lang-btn" id="langToggle">EN</button>
   </div>
 </header>
@@ -32,6 +34,10 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="aurora"></div>
+    <div class="float-chip chip-1"><span class="dot"></span><b>75%</b> · <span data-es="cargando" data-en="charging">cargando</span></div>
+    <div class="float-chip chip-2"><span class="dot" style="background:var(--champagne);box-shadow:0 0 12px var(--champagne)"></span><b data-es="Aviso al 85%" data-en="Alert at 85%">Aviso al 85%</b></div>
+    <div class="float-chip chip-3"><span class="dot" style="background:var(--green);box-shadow:0 0 12px var(--green)"></span><b>100%</b> · <span data-es="completa" data-en="complete">completa</span></div>
     <div class="wrap">
       <img class="hero-logo" src="assets/logos/logo_principal_dark.svg" alt="TENSIO" />
       <h1>TENSIO</h1>
@@ -45,31 +51,42 @@
         <a class="btn btn-ghost" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Invítame un café ☕" data-en="Buy me a coffee ☕">Invítame un café ☕</a>
       </div>
       <div class="stats">
-        <div class="stat"><b>9</b><span data-es="widgets" data-en="widgets">widgets</span></div>
-        <div class="stat"><b>4</b><span data-es="estilos de indicador" data-en="indicator styles">estilos de indicador</span></div>
-        <div class="stat"><b>20</b><span data-es="pantallas premium" data-en="premium screens">pantallas premium</span></div>
-        <div class="stat"><b>0</b><span data-es="rastreo · cero permisos extra" data-en="tracking · zero extra permissions">rastreo · cero permisos extra</span></div>
+        <div class="stat"><b data-count="9">0</b><span data-es="widgets" data-en="widgets">widgets</span></div>
+        <div class="stat"><b data-count="4">0</b><span data-es="estilos de indicador" data-en="indicator styles">estilos de indicador</span></div>
+        <div class="stat"><b data-count="20">0</b><span data-es="pantallas premium" data-en="premium screens">pantallas premium</span></div>
+        <div class="stat"><b data-count="0">0</b><span data-es="rastreo · permisos extra" data-en="tracking · extra permissions">rastreo · permisos extra</span></div>
       </div>
     </div>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track" id="marquee">
+      <img src="assets/icons/battery_amber.svg" alt="" /><img src="assets/icons/charging_amber.svg" alt="" />
+      <img src="assets/icons/temperature_amber.svg" alt="" /><img src="assets/icons/alerts_amber.svg" alt="" />
+      <img src="assets/icons/widget_amber.svg" alt="" /><img src="assets/icons/voice_amber.svg" alt="" />
+      <img src="assets/icons/voltage_amber.svg" alt="" /><img src="assets/icons/statistics_amber.svg" alt="" />
+      <img src="assets/icons/clock_amber.svg" alt="" /><img src="assets/icons/privacy_amber.svg" alt="" />
+    </div>
+  </div>
+
   <!-- FEATURES -->
   <section id="features">
     <div class="wrap">
-      <p class="kicker" data-es="Funciones" data-en="Features">Funciones</p>
-      <h2 data-es="Todo lo que tu batería necesita" data-en="Everything your battery needs">Todo lo que tu batería necesita</h2>
-      <p class="lead" data-es="Diseñado con el brand kit premium de TENSIO y probado en dispositivos reales (Xiaomi y Pixel)."
+      <p class="kicker reveal" data-es="Funciones" data-en="Features">Funciones</p>
+      <h2 class="reveal" data-es="Todo lo que tu batería necesita" data-en="Everything your battery needs">Todo lo que tu batería necesita</h2>
+      <p class="lead reveal" data-es="Diseñado con el brand kit premium de TENSIO y probado en dispositivos reales (Xiaomi y Pixel)."
          data-en="Built with the TENSIO premium brand kit and tested on real devices (Xiaomi and Pixel).">Diseñado con el brand kit premium de TENSIO y probado en dispositivos reales (Xiaomi y Pixel).</p>
       <div class="grid grid-3">
-        <div class="card"><img class="ic" src="assets/icons/privacy.svg" alt="" /><h3 data-es="Privacidad total" data-en="Total privacy">Privacidad total</h3><p data-es="Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo." data-en="No accounts, no analytics, no internet. Everything stays on your device.">Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/alerts.svg" alt="" /><h3 data-es="Alertas inteligentes" data-en="Smart alerts">Alertas inteligentes</h3><p data-es="10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla." data-en="10 configurable levels, temperature, full charge and connection — with a popup over any screen.">10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/voice.svg" alt="" /><h3 data-es="Voz asistente" data-en="Assistant voice">Voz asistente</h3><p data-es="Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable." data-en="Sarah and James announce every alert in Spanish and English, with a configurable greeting.">Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/widget.svg" alt="" /><h3 data-es="9 widgets" data-en="9 widgets">9 widgets</h3><p data-es="Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables." data-en="Dial, battery, capsule, fluid circle, temperature, status panel… with previews and resizable.">Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/battery.svg" alt="" /><h3 data-es="Estilos animados" data-en="Animated styles">Estilos animados</h3><p data-es="Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste." data-en="Neon, segmented and fluids with caustics texture. Pick your favorite indicator.">Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/notifications_off.svg" alt="" /><h3 data-es="Funciona en silencio" data-en="Works on silent">Funciona en silencio</h3><p data-es="El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos." data-en="The visual popup alerts you even with sounds off or the phone on silent.">El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/temperature.svg" alt="" /><h3 data-es="Temperatura y salud" data-en="Temperature & health">Temperatura y salud</h3><p data-es="Evolución en vivo, pico marcado, ciclos de carga y apps más activas." data-en="Live evolution, marked peak, charge cycles and most active apps.">Evolución en vivo, pico marcado, ciclos de carga y apps más activas.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/statistics.svg" alt="" /><h3 data-es="Datos reales" data-en="Real data">Datos reales</h3><p data-es="Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo." data-en="Session history, timeline and statistics — always with real device data.">Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo.</p></div>
-        <div class="card"><img class="ic" src="assets/icons/sound.svg" alt="" /><h3 data-es="Sonidos premium" data-en="Premium sounds">Sonidos premium</h3><p data-es="Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento." data-en="TENSIO sound kit with a built-in tester: choose how each event sounds.">Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" /><h3 data-es="Privacidad total" data-en="Total privacy">Privacidad total</h3><p data-es="Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo." data-en="No accounts, no analytics, no internet. Everything stays on your device.">Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/alerts.svg" alt="" /><h3 data-es="Alertas inteligentes" data-en="Smart alerts">Alertas inteligentes</h3><p data-es="10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla." data-en="10 configurable levels, temperature, full charge and connection — with a popup over any screen.">10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/voice.svg" alt="" /><h3 data-es="Voz asistente" data-en="Assistant voice">Voz asistente</h3><p data-es="Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable." data-en="Sarah and James announce every alert in Spanish and English, with a configurable greeting.">Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/widget.svg" alt="" /><h3 data-es="9 widgets" data-en="9 widgets">9 widgets</h3><p data-es="Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables." data-en="Dial, battery, capsule, fluid circle, temperature, status panel… with previews and resizable.">Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/battery.svg" alt="" /><h3 data-es="Estilos animados" data-en="Animated styles">Estilos animados</h3><p data-es="Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste." data-en="Neon, segmented and fluids with caustics texture. Pick your favorite indicator.">Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/notifications_off.svg" alt="" /><h3 data-es="Funciona en silencio" data-en="Works on silent">Funciona en silencio</h3><p data-es="El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos." data-en="The visual popup alerts you even with sounds off or the phone on silent.">El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/temperature.svg" alt="" /><h3 data-es="Temperatura y salud" data-en="Temperature & health">Temperatura y salud</h3><p data-es="Evolución en vivo, pico marcado, ciclos de carga y apps más activas." data-en="Live evolution, marked peak, charge cycles and most active apps.">Evolución en vivo, pico marcado, ciclos de carga y apps más activas.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/statistics.svg" alt="" /><h3 data-es="Datos reales" data-en="Real data">Datos reales</h3><p data-es="Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo." data-en="Session history, timeline and statistics — always with real device data.">Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/sound.svg" alt="" /><h3 data-es="Sonidos premium" data-en="Premium sounds">Sonidos premium</h3><p data-es="Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento." data-en="TENSIO sound kit with a built-in tester: choose how each event sounds.">Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento.</p></div>
       </div>
     </div>
   </section>
@@ -78,11 +95,11 @@
   <section>
     <div class="wrap split">
       <div>
-        <p class="kicker" data-es="Lenguaje visual" data-en="Visual language">Lenguaje visual</p>
-        <h2 data-es="Seis estados. Cuatro indicadores. Un sistema." data-en="Six states. Four indicators. One system.">Seis estados. Cuatro indicadores. Un sistema.</h2>
-        <p class="lead" data-es="Del 5% crítico al 100% completo: cada porcentaje tiene su color y su forma de contarlo. Elige entre Dial, Vertical, Cápsula y Círculo — en la app y en los widgets."
+        <p class="kicker reveal" data-es="Lenguaje visual" data-en="Visual language">Lenguaje visual</p>
+        <h2 class="reveal" data-es="Seis estados. Cuatro indicadores. Un sistema." data-en="Six states. Four indicators. One system.">Seis estados. Cuatro indicadores. Un sistema.</h2>
+        <p class="lead reveal" data-es="Del 5% crítico al 100% completo: cada porcentaje tiene su color y su forma de contarlo. Elige entre Dial, Vertical, Cápsula y Círculo — en la app y en los widgets."
            data-en="From 5% critical to 100% complete: every percentage has its color and its way of telling the story. Choose between Dial, Vertical, Capsule and Circle — in the app and in widgets.">Del 5% crítico al 100% completo: cada porcentaje tiene su color y su forma de contarlo. Elige entre Dial, Vertical, Cápsula y Círculo — en la app y en los widgets.</p>
-        <div class="pill-row">
+        <div class="pill-row reveal">
           <span class="pill"><b data-es="Crítica" data-en="Critical">Crítica</b> 5–10%</span>
           <span class="pill"><b data-es="Baja" data-en="Low">Baja</b> 11–20%</span>
           <span class="pill"><b data-es="Intermedia" data-en="Mid">Intermedia</b> 21–60%</span>
@@ -90,27 +107,32 @@
           <span class="pill"><b data-es="Umbral" data-en="Threshold">Umbral</b> 81–99%</span>
           <span class="pill"><b data-es="Completa" data-en="Complete">Completa</b> 100%</span>
         </div>
+        <div class="fluid-demo reveal">
+          <div class="wave"></div>
+          <div class="wave w2"></div>
+          <div class="label"><b>75%</b><span>BATERÍA</span></div>
+        </div>
       </div>
-      <img src="assets/preview/battery_states.png" alt="Estados de carga" style="border-radius:18px;border:1px solid #282d30" />
+      <img class="reveal" src="assets/preview/battery_states.png" alt="Estados de carga" style="border-radius:18px;border:1px solid #282d30" />
     </div>
   </section>
 
-  <!-- DISEÑO / APP -->
+  <!-- DISEÑO -->
   <section id="diseno">
     <div class="wrap">
-      <p class="kicker" data-es="Diseño" data-en="Design">Diseño</p>
-      <h2 data-es="Una app hecha con intención" data-en="An app made with intention">Una app hecha con intención</h2>
-      <p class="lead" data-es="Cada pantalla sigue el brand kit premium: AMOLED negro, acentos champagne y datos siempre reales."
+      <p class="kicker reveal" data-es="Diseño" data-en="Design">Diseño</p>
+      <h2 class="reveal" data-es="Una app hecha con intención" data-en="An app made with intention">Una app hecha con intención</h2>
+      <p class="lead reveal" data-es="Cada pantalla sigue el brand kit premium: AMOLED negro, acentos champagne y datos siempre reales."
          data-en="Every screen follows the premium brand kit: AMOLED black, champagne accents and always-real data.">Cada pantalla sigue el brand kit premium: AMOLED negro, acentos champagne y datos siempre reales.</p>
       <div class="showcase">
-        <div class="shot"><img src="assets/mockups/01_splash.png" alt="Splash" /><div class="cap" data-es="Splash" data-en="Splash">Splash</div></div>
-        <div class="shot"><img src="assets/mockups/02_home.png" alt="Home" /><div class="cap" data-es="Inicio" data-en="Home">Inicio</div></div>
-        <div class="shot"><img src="assets/mockups/04_charging.png" alt="Charging" /><div class="cap" data-es="Cargando" data-en="Charging">Cargando</div></div>
-        <div class="shot"><img src="assets/mockups/07_temperature.png" alt="Temperature" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
-        <div class="shot"><img src="assets/mockups/05_history.png" alt="History" /><div class="cap" data-es="Historial" data-en="History">Historial</div></div>
-        <div class="shot"><img src="assets/mockups/06_alerts.png" alt="Alerts" /><div class="cap" data-es="Alertas" data-en="Alerts">Alertas</div></div>
-        <div class="shot"><img src="assets/mockups/08_statistics.png" alt="Statistics" /><div class="cap" data-es="Datos" data-en="Data">Datos</div></div>
-        <div class="shot"><img src="assets/mockups/10_about.png" alt="About" /><div class="cap" data-es="Acerca de" data-en="About">Acerca de</div></div>
+        <div class="shot reveal"><img src="assets/mockups/01_splash.png" alt="Splash" /><div class="cap" data-es="Splash" data-en="Splash">Splash</div></div>
+        <div class="shot reveal"><img src="assets/mockups/02_home.png" alt="Home" /><div class="cap" data-es="Inicio" data-en="Home">Inicio</div></div>
+        <div class="shot reveal"><img src="assets/mockups/04_charging.png" alt="Charging" /><div class="cap" data-es="Cargando" data-en="Charging">Cargando</div></div>
+        <div class="shot reveal"><img src="assets/mockups/07_temperature.png" alt="Temperature" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
+        <div class="shot reveal"><img src="assets/mockups/05_history.png" alt="History" /><div class="cap" data-es="Historial" data-en="History">Historial</div></div>
+        <div class="shot reveal"><img src="assets/mockups/06_alerts.png" alt="Alerts" /><div class="cap" data-es="Alertas" data-en="Alerts">Alertas</div></div>
+        <div class="shot reveal"><img src="assets/mockups/08_statistics.png" alt="Statistics" /><div class="cap" data-es="Datos" data-en="Data">Datos</div></div>
+        <div class="shot reveal"><img src="assets/mockups/10_about.png" alt="About" /><div class="cap" data-es="Acerca de" data-en="About">Acerca de</div></div>
       </div>
     </div>
   </section>
@@ -118,13 +140,13 @@
   <!-- POPUP -->
   <section>
     <div class="wrap split">
-      <img src="assets/mockups/TENSIO_Premium_Popup.png" alt="Popup de alerta" style="border-radius:18px;border:1px solid #282d30" />
+      <img class="reveal" src="assets/mockups/TENSIO_Premium_Popup.png" alt="Popup de alerta" style="border-radius:18px;border:1px solid #282d30" />
       <div>
-        <p class="kicker" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</p>
-        <h2 data-es="Te avisa estés donde estés" data-en="Alerts you wherever you are">Te avisa estés donde estés</h2>
-        <p class="lead" data-es="Al llegar a un aviso, un panel premium aparece sobre cualquier pantalla: nivel, tiempo estimado, temperatura y más — con o sin sonido, incluso en silencio."
+        <p class="kicker reveal" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</p>
+        <h2 class="reveal" data-es="Te avisa estés donde estés" data-en="Alerts you wherever you are">Te avisa estés donde estés</h2>
+        <p class="lead reveal" data-es="Al llegar a un aviso, un panel premium aparece sobre cualquier pantalla: nivel, tiempo estimado, temperatura y más — con o sin sonido, incluso en silencio."
            data-en="When an alert hits, a premium panel appears over any screen: level, estimated time, temperature and more — with or without sound, even on silent.">Al llegar a un aviso, un panel premium aparece sobre cualquier pantalla: nivel, tiempo estimado, temperatura y más — con o sin sonido, incluso en silencio.</p>
-        <div class="pill-row">
+        <div class="pill-row reveal">
           <span class="pill" data-es="Gauge en vivo" data-en="Live gauge">Gauge en vivo</span>
           <span class="pill" data-es="Tiempo estimado real" data-en="Real ETA">Tiempo estimado real</span>
           <span class="pill" data-es="Próximo aviso" data-en="Next alert">Próximo aviso</span>
@@ -137,38 +159,38 @@
   <!-- WIDGETS -->
   <section id="widgets">
     <div class="wrap">
-      <p class="kicker" data-es="Widgets" data-en="Widgets">Widgets</p>
-      <h2 data-es="Tu batería, de un vistazo" data-en="Your battery at a glance">Tu batería, de un vistazo</h2>
-      <p class="lead" data-es="Nueve widgets para la pantalla de inicio: con vista previa, redimensionables y actualizándose solos con datos reales."
+      <p class="kicker reveal" data-es="Widgets" data-en="Widgets">Widgets</p>
+      <h2 class="reveal" data-es="Tu batería, de un vistazo" data-en="Your battery at a glance">Tu batería, de un vistazo</h2>
+      <p class="lead reveal" data-es="Nueve widgets para la pantalla de inicio: con vista previa, redimensionables y actualizándose solos con datos reales."
          data-en="Nine home-screen widgets: with previews, resizable and self-updating with real data.">Nueve widgets para la pantalla de inicio: con vista previa, redimensionables y actualizándose solos con datos reales.</p>
-      <div class="hero-shot"><img src="assets/preview/widgets_overview.png" alt="Widgets TENSIO" /></div>
-      <div class="pill-row" style="justify-content:center">
+      <div class="hero-shot reveal"><img src="assets/preview/widgets_overview.png" alt="Widgets TENSIO" /></div>
+      <div class="pill-row reveal" style="justify-content:center">
         <span class="pill">dial 2x2</span><span class="pill">vertical 2x2</span>
         <span class="pill">capsule 2x2</span><span class="pill">fluid circle 2x2</span>
         <span class="pill">level 4x1</span><span class="pill">fluid capsule 4x1</span>
         <span class="pill">temperature 4x1</span><span class="pill">charging 4x2</span>
         <span class="pill">status 4x4</span>
       </div>
-      <div class="hero-shot"><img src="assets/mockups/android_home.png" alt="Widgets en el launcher" /></div>
+      <div class="hero-shot reveal"><img src="assets/mockups/android_home.png" alt="Widgets en el launcher" /></div>
     </div>
   </section>
 
-  <!-- CAPTURAS REALES -->
+  <!-- CAPTURAS -->
   <section id="capturas">
     <div class="wrap">
-      <p class="kicker" data-es="Capturas reales" data-en="Real screenshots">Capturas reales</p>
-      <h2 data-es="Probada en un dispositivo real" data-en="Tested on a real device">Probada en un dispositivo real</h2>
-      <p class="lead" data-es="Estas capturas vienen del Pixel 7 Pro con datos reales del dispositivo (cambia el idioma con el botón superior)."
-         data-en="These screenshots come from a Pixel 7 Pro with real device data (switch language with the top button).">Estas capturas vienen del Pixel 7 Pro con datos reales del dispositivo.</p>
+      <p class="kicker reveal" data-es="Capturas reales" data-en="Real screenshots">Capturas reales</p>
+      <h2 class="reveal" data-es="Probada en un dispositivo real" data-en="Tested on a real device">Probada en un dispositivo real</h2>
+      <p class="lead reveal" data-es="Capturas del Pixel 7 Pro con datos reales del dispositivo (cambia el idioma con el botón superior)."
+         data-en="Screenshots from a Pixel 7 Pro with real device data (switch language with the top button).">Capturas del Pixel 7 Pro con datos reales del dispositivo.</p>
       <div class="showcase" id="gallery">
-        <div class="shot"><img data-src-es="assets/shots/02_home_anillo.png" data-src-en="assets/shots/EN_02_home_anillo.png" src="assets/shots/02_home_anillo.png" alt="Home" /><div class="cap" data-es="Anillo" data-en="Ring">Anillo</div></div>
-        <div class="shot"><img data-src-es="assets/shots/04_home_capsula.png" data-src-en="assets/shots/EN_04_home_capsula.png" src="assets/shots/04_home_capsula.png" alt="Cápsula" /><div class="cap" data-es="Cápsula" data-en="Capsule">Cápsula</div></div>
-        <div class="shot"><img data-src-es="assets/shots/05_home_circulo.png" data-src-en="assets/shots/EN_05_home_circulo.png" src="assets/shots/05_home_circulo.png" alt="Círculo fluido" /><div class="cap" data-es="Círculo fluido" data-en="Fluid circle">Círculo fluido</div></div>
-        <div class="shot"><img data-src-es="assets/shots/06_charging.png" data-src-en="assets/shots/EN_06_charging.png" src="assets/shots/06_charging.png" alt="Charging" /><div class="cap" data-es="Sesión en curso" data-en="Live session">Sesión en curso</div></div>
-        <div class="shot"><img data-src-es="assets/shots/07_temperatura.png" data-src-en="assets/shots/EN_07_temperatura.png" src="assets/shots/07_temperatura.png" alt="Temperatura" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
-        <div class="shot"><img data-src-es="assets/shots/10_timeline.png" data-src-en="assets/shots/EN_10_timeline.png" src="assets/shots/10_timeline.png" alt="Timeline" /><div class="cap" data-es="Línea de tiempo" data-en="Timeline">Línea de tiempo</div></div>
-        <div class="shot"><img data-src-es="assets/shots/13_apps_y_salud.png" data-src-en="assets/shots/EN_13_apps_y_salud.png" src="assets/shots/13_apps_y_salud.png" alt="Apps y salud" /><div class="cap" data-es="Apps y salud" data-en="Apps & health">Apps y salud</div></div>
-        <div class="shot"><img data-src-es="assets/shots/20_popup_alerta.png" data-src-en="assets/shots/EN_20_popup_alerta.png" src="assets/shots/20_popup_alerta.png" alt="Popup" /><div class="cap" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/02_home_anillo.png" data-src-en="assets/shots/EN_02_home_anillo.png" src="assets/shots/02_home_anillo.png" alt="Home" /><div class="cap" data-es="Anillo" data-en="Ring">Anillo</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/04_home_capsula.png" data-src-en="assets/shots/EN_04_home_capsula.png" src="assets/shots/04_home_capsula.png" alt="Cápsula" /><div class="cap" data-es="Cápsula" data-en="Capsule">Cápsula</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/05_home_circulo.png" data-src-en="assets/shots/EN_05_home_circulo.png" src="assets/shots/05_home_circulo.png" alt="Círculo fluido" /><div class="cap" data-es="Círculo fluido" data-en="Fluid circle">Círculo fluido</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/06_charging.png" data-src-en="assets/shots/EN_06_charging.png" src="assets/shots/06_charging.png" alt="Charging" /><div class="cap" data-es="Sesión en curso" data-en="Live session">Sesión en curso</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/07_temperatura.png" data-src-en="assets/shots/EN_07_temperatura.png" src="assets/shots/07_temperatura.png" alt="Temperatura" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/10_timeline.png" data-src-en="assets/shots/EN_10_timeline.png" src="assets/shots/10_timeline.png" alt="Timeline" /><div class="cap" data-es="Línea de tiempo" data-en="Timeline">Línea de tiempo</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/13_apps_y_salud.png" data-src-en="assets/shots/EN_13_apps_y_salud.png" src="assets/shots/13_apps_y_salud.png" alt="Apps y salud" /><div class="cap" data-es="Apps y salud" data-en="Apps & health">Apps y salud</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/20_popup_alerta.png" data-src-en="assets/shots/EN_20_popup_alerta.png" src="assets/shots/20_popup_alerta.png" alt="Popup" /><div class="cap" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</div></div>
       </div>
     </div>
   </section>
@@ -176,39 +198,61 @@
   <!-- PRIVACIDAD -->
   <section id="privacidad">
     <div class="wrap center">
-      <p class="kicker" data-es="Privacidad" data-en="Privacy">Privacidad</p>
-      <h2 data-es="Tus datos, solo tuyos" data-en="Your data, only yours">Tus datos, solo tuyos</h2>
+      <p class="kicker reveal" data-es="Privacidad" data-en="Privacy">Privacidad</p>
+      <h2 class="reveal" data-es="Tus datos, solo tuyos" data-en="Your data, only yours">Tus datos, solo tuyos</h2>
       <div class="badges">
-        <div class="badge"><img class="ic" src="assets/icons/privacy.svg" alt="" /><b data-es="Sin publicidad" data-en="No ads">Sin publicidad</b><span data-es="Cero anuncios, para siempre" data-en="Zero ads, forever">Cero anuncios, para siempre</span></div>
-        <div class="badge"><img class="ic" src="assets/icons/globe.svg" alt="" /><b data-es="Sin internet" data-en="No internet">Sin internet</b><span data-es="La app no pide permiso de red" data-en="The app never requests network access">La app no pide permiso de red</span></div>
-        <div class="badge"><img class="ic" src="assets/icons/check.svg" alt="" /><b data-es="Sin cuentas" data-en="No accounts">Sin cuentas</b><span data-es="Nada que registrar ni rastrear" data-en="Nothing to sign up or track">Nada que registrar ni rastrear</span></div>
-        <div class="badge"><img class="ic" src="assets/icons/battery.svg" alt="" /><b data-es="Datos locales" data-en="Local data">Datos locales</b><span data-es="Todo se guarda en tu móvil" data-en="Everything stays on your phone">Todo se guarda en tu móvil</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" /><b data-es="Sin publicidad" data-en="No ads">Sin publicidad</b><span data-es="Cero anuncios, para siempre" data-en="Zero ads, forever">Cero anuncios, para siempre</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/globe.svg" alt="" /><b data-es="Sin internet" data-en="No internet">Sin internet</b><span data-es="La app no pide permiso de red" data-en="The app never requests network access">La app no pide permiso de red</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/check.svg" alt="" /><b data-es="Sin cuentas" data-en="No accounts">Sin cuentas</b><span data-es="Nada que registrar ni rastrear" data-en="Nothing to sign up or track">Nada que registrar ni rastrear</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/battery.svg" alt="" /><b data-es="Datos locales" data-en="Local data">Datos locales</b><span data-es="Todo se guarda en tu móvil" data-en="Everything stays on your phone">Todo se guarda en tu móvil</span></div>
       </div>
     </div>
   </section>
 
-  <!-- SOPORTE / KO-FI -->
+  <!-- SOPORTE -->
   <section>
-    <div class="wrap center">
-      <p class="kicker" data-es="Apoya el proyecto" data-en="Support the project">Apoya el proyecto</p>
-      <h2 data-es="¿Te gusta TENSIO? Invítanos un café ☕" data-en="Enjoying TENSIO? Buy us a coffee ☕">¿Te gusta TENSIO? Invítanos un café ☕</h2>
-      <p class="lead" style="margin:0 auto" data-es="TENSIO es un proyecto independiente de EMJ Apps. Tu apoyo ayuda a seguir puliendo cada detalle."
-         data-en="TENSIO is an independent EMJ Apps project. Your support helps us keep polishing every detail.">TENSIO es un proyecto independiente de EMJ Apps. Tu apoyo ayuda a seguir puliendo cada detalle.</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Invítame un café ☕" data-en="Buy me a coffee ☕">Invítame un café ☕</a>
+    <div class="wrap">
+      <div class="support reveal">
+        <p class="kicker" data-es="Apoya el proyecto" data-en="Support the project">Apoya el proyecto</p>
+        <h2 data-es="¿Te gusta TENSIO? Invítanos un café ☕" data-en="Enjoying TENSIO? Buy us a coffee ☕">¿Te gusta TENSIO? Invítanos un café ☕</h2>
+        <p class="lead" data-es="TENSIO es un proyecto independiente de EMJ Apps. Tu apoyo ayuda a seguir puliendo cada detalle."
+           data-en="TENSIO is an independent EMJ Apps project. Your support helps us keep polishing every detail.">TENSIO es un proyecto independiente de EMJ Apps. Tu apoyo ayuda a seguir puliendo cada detalle.</p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Invítame un café ☕" data-en="Buy me a coffee ☕">Invítame un café ☕</a>
+        </div>
       </div>
     </div>
   </section>
 
 </main>
 
+<!-- IDENTIDAD: TENSIO + EMJ juntos al final -->
 <footer>
   <div class="wrap">
-    <img class="emj" src="assets/logos/EMJ_degradado.png" alt="EMJ Apps" />
+    <p class="kicker reveal" data-es="Identidad de marca" data-en="Brand identity">Identidad de marca</p>
+    <div class="lockup reveal">
+      <img src="assets/logos/logo_principal_dark.svg" alt="TENSIO" class="lockup-tensio" />
+      <span class="lockup-x">×</span>
+      <img src="assets/logos/EMJ_degradado.png" alt="EMJ Apps" class="lockup-emj" />
+    </div>
+    <p class="lead center reveal" style="margin:10px auto 0" data-es="Dos marcas, una visión: ideas que se convierten en aplicaciones."
+       data-en="Two brands, one vision: ideas that become applications.">Dos marcas, una visión: ideas que se convierten en aplicaciones.</p>
+
+    <div class="logo-grid">
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/logo_principal_dark.svg" alt="TENSIO principal" /></div><div class="meta"><b>TENSIO</b><span data-es="Principal" data-en="Primary">Principal</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/logo_vertical.svg" alt="TENSIO vertical" /></div><div class="meta"><b>TENSIO</b><span data-es="Vertical" data-en="Vertical">Vertical</span></div></div>
+      <div class="logo-card light reveal"><div class="frame"><img src="assets/logos/wordmark.svg" alt="TENSIO wordmark" /></div><div class="meta"><b>TENSIO</b><span data-es="Fondo claro" data-en="Light bg">Fondo claro</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/logo_mono_white.svg" alt="TENSIO mono" /></div><div class="meta"><b>TENSIO</b><span data-es="Monocromo" data-en="Monochrome">Monocromo</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/EMJ_degradado.png" alt="EMJ degradado" /></div><div class="meta"><b>EMJ Apps</b><span data-es="Degradado" data-en="Gradient">Degradado</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/EMJ_orbital.png" alt="EMJ orbital" /></div><div class="meta"><b>EMJ Apps</b><span data-es="Orbital" data-en="Orbital">Orbital</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/EMJ_avatar.png" alt="EMJ avatar" /></div><div class="meta"><b>EMJ Apps</b><span data-es="Avatar" data-en="Avatar">Avatar</span></div></div>
+      <div class="logo-card reveal"><div class="frame"><img src="assets/logos/launcher_icon.png" alt="Icono de la app" /></div><div class="meta"><b>TENSIO</b><span data-es="Icono de app" data-en="App icon">Icono de app</span></div></div>
+    </div>
+
     <p class="credit">Designed by EMJ Apps</p>
     <p class="note" data-es="Ideas that become applications · TENSIO Battery Monitor 2026"
        data-en="Ideas that become applications · TENSIO Battery Monitor 2026">Ideas that become applications · TENSIO Battery Monitor 2026</p>
-    <p class="note"><a href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" style="color:var(--champagne)">ko-fi.com/emjapps</a></p>
+    <p class="note"><a href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" style="color:var(--champagne)">ko-fi.com/emjapps</a> · <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor" target="_blank" rel="noopener" style="color:var(--champagne)">GitHub</a></p>
   </div>
 </footer>
 
