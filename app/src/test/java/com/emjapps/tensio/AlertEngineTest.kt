@@ -139,6 +139,82 @@ class AlertEngineTest {
 
     // ---------- Robustez ----------
 
+    // ---------- Los 10 estados (10..100 de 10 en 10) ----------
+
+    @Test
+    fun losDiezEstadosSeDisparanAlCruzarAlSubir() {
+        for (p in 10..90 step 10) {
+            val store = FakeStore()
+            store.putInt(Prefs.LAST_PERCENT, p - 1)
+            store.putInt(Prefs.LAST_PLUGGED, 1)
+            store.putBool(Prefs.levelKey(p), true)   // nivel activado
+            val engine = AlertEngine(store)
+            val hit = engine.evaluate(snap(p)).filter { it.type == AlertType.LEVEL }
+            assertEquals(
+                "debe disparar $p al subir",
+                listOf(AlertType.LEVEL to p), hit.map { it.type to it.value }
+            )
+        }
+        // El estado 100 se dispara como FULL («Fully charged»)
+        val store = FakeStore()
+        store.putInt(Prefs.LAST_PERCENT, 99)
+        store.putInt(Prefs.LAST_PLUGGED, 1)
+        val hit = AlertEngine(store).evaluate(snap(100))
+            .filter { it.type == AlertType.FULL }
+        assertEquals(listOf(AlertType.FULL to 100), hit.map { it.type to it.value })
+    }
+
+    @Test
+    fun losDiezEstadosSeDisparanAlCruzarAlBajar() {
+        for (p in 10..90 step 10) {
+            val store = FakeStore()
+            store.putInt(Prefs.LAST_PERCENT, p + 1)
+            store.putInt(Prefs.LAST_PLUGGED, 1)
+            store.putBool(Prefs.levelKey(p), true)   // nivel activado
+            val engine = AlertEngine(store)
+            val hit = engine.evaluate(snap(p)).filter { it.type == AlertType.LEVEL }
+            assertEquals(
+                "debe disparar $p al bajar",
+                listOf(AlertType.LEVEL to p), hit.map { it.type to it.value }
+            )
+        }
+    }
+
+    @Test
+    fun cadaEstadoSoloUnaVezPorCruce() {
+        val store = FakeStore()
+        store.putInt(Prefs.LAST_PERCENT, 75)
+        store.putInt(Prefs.LAST_PLUGGED, 1)
+        val engine = AlertEngine(store)
+        assertEquals(listOf(80), engine.evaluate(snap(85)).map { it.value })
+        assertTrue(engine.evaluate(snap(88)).isEmpty())      // sin nuevo cruce
+        assertEquals(listOf(80), engine.evaluate(snap(79)).map { it.value })
+    }
+
+    @Test
+    fun saltosGrandesDisparanTodosLosEstadosCruzados() {
+        val store = FakeStore()
+        store.putInt(Prefs.LAST_PERCENT, 5)
+        store.putInt(Prefs.LAST_PLUGGED, 1)
+        for (p in 10..90 step 10) store.putBool(Prefs.levelKey(p), true)  // todos activos
+        val hit = AlertEngine(store).evaluate(snap(95))
+            .filter { it.type == AlertType.LEVEL }.map { it.value }.sorted()
+        assertEquals((10..90 step 10).toList(), hit)
+    }
+
+    @Test
+    fun primeEvitaCrucesFantasmaTrasReinicio() {
+        // El servicio murió al 90 % y revive con el 71 %: NO debe
+        // anunciar «80 %» tarde (cruce fantasma); solo sincroniza.
+        val store = FakeStore()
+        store.putInt(Prefs.LAST_PERCENT, 90)
+        store.putInt(Prefs.LAST_PLUGGED, 1)
+        val engine = AlertEngine(store)
+        engine.prime(snap(71))
+        assertTrue(engine.evaluate(snap(71)).isEmpty())
+        assertEquals(listOf(80), engine.evaluate(snap(81)).map { it.value })
+    }
+
     @Test
     fun vozEligeElAvisoMasRelevante() {
         // Con varios avisos a la vez: FULL manda; si solo hay niveles,

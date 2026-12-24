@@ -204,6 +204,7 @@
     <string name="channel_levels_desc">Alert when a enabled percentage is reached (every 10 %, from 10 % to 100 %).</string>
     <string name="notif_level_title">You reached %1$d%%</string>
     <string name="notif_level_body">The battery is at %1$d%%. Your percentage alerts are still active.</string>
+    <string name="notif_level_body_actual">Crossed %1$d%% · current level %2$d%%</string>
 
     <!-- Data (premium mockup «Charging Insights») -->
     <string name="data_title">Statistics</string>

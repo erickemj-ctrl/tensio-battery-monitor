@@ -185,7 +185,10 @@ object NotificationHelper {
 
     private fun texts(context: Context, a: Alert): Pair<String, String> = when (a.type) {
         AlertType.LEVEL -> context.getString(R.string.notif_level_title, a.value) to
-            context.getString(R.string.notif_level_body, a.value)
+            if (a.current >= 0 && a.current != a.value)
+                context.getString(R.string.notif_level_body_actual, a.value, a.current)
+            else
+                context.getString(R.string.notif_level_body, a.value)
         AlertType.FULL -> context.getString(R.string.notif_full_title) to
             context.getString(R.string.notif_full_body, a.value)
         AlertType.PLUGGED -> context.getString(R.string.notif_plug_title) to

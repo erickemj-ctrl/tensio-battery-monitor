@@ -33,11 +33,21 @@ class BatteryMonitorService : Service() {
 
     // Receiver en vivo: mientras el servicio viva, cada cambio de batería
     // llega aquí aunque la app esté cerrada y la pantalla apagada.
+    // El primer evento tras (re)arrancar solo sincroniza el % (prime):
+    // evita cruces fantasma con un LAST_PERCENT viejo.
+    private var primed = false
     private val receiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action != Intent.ACTION_BATTERY_CHANGED) return
             val snapshot = BatterySnapshot.from(intent) ?: return
-            val alerts = AlertEngine(PrefsStore(Prefs.get(context))).evaluate(snapshot)
+            val engine = AlertEngine(PrefsStore(Prefs.get(context)))
+            val alerts = if (primed) {
+                engine.evaluate(snapshot)
+            } else {
+                primed = true
+                engine.prime(snapshot)
+                emptyList()
+            }
             // Home: sesión de carga + muestras para la ETA (local, sin red)
             SessionTracker.onBattery(context, snapshot)
             // Widgets de inicio: actualización en vivo con datos reales

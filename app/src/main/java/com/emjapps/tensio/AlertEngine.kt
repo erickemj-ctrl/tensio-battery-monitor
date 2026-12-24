@@ -22,7 +22,7 @@ import android.os.BatteryManager
 enum class AlertType { LEVEL, FULL, PLUGGED, UNPLUGGED, TEMP }
 
 /** value: porcentaje para LEVEL/FULL, décimas de °C para TEMP. */
-data class Alert(val type: AlertType, val value: Int = 0)
+data class Alert(val type: AlertType, val value: Int = 0, val current: Int = -1)
 
 data class BatterySnapshot(
     val percent: Int,
@@ -51,6 +51,16 @@ data class BatterySnapshot(
 
 class AlertEngine(private val store: StateStore) {
 
+    /**
+     * Sincroniza el % sin alertar (arranque/reinicio del servicio).
+     * Evita los cruces fantasma: si el servicio estuvo muerto mientras
+     * la batería cambiaba, no se anuncian niveles «cruzados» tarde
+     * (p. ej. «80 %» estando al 71 %).
+     */
+    fun prime(s: BatterySnapshot) {
+        if (s.percent >= 0) store.putInt(Prefs.LAST_PERCENT, s.percent)
+    }
+
     fun evaluate(s: BatterySnapshot): List<Alert> {
         val out = mutableListOf<Alert>()
 
@@ -64,7 +74,7 @@ class AlertEngine(private val store: StateStore) {
                 } else {
                     last > p && p >= s.percent    // bajando
                 }
-                if (crossed) out += Alert(AlertType.LEVEL, p)
+                if (crossed) out += Alert(AlertType.LEVEL, p, current = s.percent)
             }
         }
         if (s.percent >= 0) store.putInt(Prefs.LAST_PERCENT, s.percent)
