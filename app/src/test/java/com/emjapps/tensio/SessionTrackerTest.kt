@@ -128,4 +128,43 @@ class SessionTrackerTest {
         assertEquals(2, count)
         assertEquals(50, avg) // (40+60)/2
     }
+
+    // ---------- Datos (gráficas) ----------
+
+    @Test
+    fun totalesPorDiaSumanSesionesYRellenanCeros() {
+        val day = 24L * 3600_000L
+        val entries = listOf(
+            SessionTracker.SessionUi(false, 30, 10, now - day),           // ayer
+            SessionTracker.SessionUi(false, 15, 5, now - day - 3600_000L) // ayer, otra
+        )
+        val totals = SessionTracker.dailyTotals(entries, 3, now)
+        assertEquals(3, totals.size)                     // hace2 días, ayer, hoy
+        assertEquals(0, totals[0].second)                // sin sesiones
+        assertEquals(45, totals[1].second)               // 30+15
+        assertEquals(0, totals[2].second)                // hoy sin sesiones
+    }
+
+    @Test
+    fun totalesPorSemanaAgrupanCorrectamente() {
+        val week = 7L * 24 * 3600_000L
+        val entries = listOf(
+            SessionTracker.SessionUi(false, 50, 10, now - 3 * 24 * 3600_000L), // semana actual
+            SessionTracker.SessionUi(false, 20, 10, now - 10 * 24 * 3600_000L) // semana anterior
+        )
+        val totals = SessionTracker.weeklyTotals(entries, 2, now)
+        assertEquals(2, totals.size)
+        assertEquals(20, totals[0].second) // semana vieja
+        assertEquals(50, totals[1].second) // semana reciente
+        assertEquals(week, totals[1].first - totals[0].first)
+    }
+
+    @Test
+    fun incrementoMedioNuloSinDatos() {
+        assertNull(SessionTracker.avgPoints(emptyList()))
+        assertEquals(20, SessionTracker.avgPoints(listOf(
+            SessionTracker.SessionUi(false, 10, 30, now),
+            SessionTracker.SessionUi(false, 10, 10, now)
+        )))
+    }
 }

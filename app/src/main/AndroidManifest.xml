@@ -57,6 +57,13 @@
             android:label="@string/tab_alerts"
             android:theme="@style/Theme.Tensio" />
 
+        <!-- F3g: pestaña Datos (estadísticas de carga) -->
+        <activity
+            android:name=".DataActivity"
+            android:exported="false"
+            android:label="@string/tab_data"
+            android:theme="@style/Theme.Tensio" />
+
         <!-- F2: servicio en primer plano (aprobado por el usuario).
              Android 8+ no entrega BATTERY_CHANGED a receivers del
              manifiesto: este servicio mantiene el receiver en vivo
@@ -81,5 +88,17 @@
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
             </intent-filter>
         </receiver>
+
+        <!-- F4: FileProvider para compartir el CSV exportado (privado) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
+
 </manifest>

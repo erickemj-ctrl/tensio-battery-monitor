@@ -65,6 +65,10 @@ object Prefs {
     const val LAST_PERCENT = "last_percent"  // último % observado (cruces)
     const val ALERT_SOUND = "alert_sound"
     const val ALERT_VIBRATE = "alert_vibrate"
+    const val DATA_PERIOD = "data_period"    // periodo de Datos: 7/30/90
+    const val NIGHT_MODE = "night_mode"      // Configuración: alertas silenciosas
+    const val VOICE_ENABLED = "voice_enabled" // Configuración: aviso por voz
+    const val VOICE_GENDER = "voice_gender"  // Configuración: "female" | "male"
 
     /** Clave del interruptor de un nivel (10, 20, … 100). */
     fun levelKey(percent: Int): String = "alert_level_$percent"

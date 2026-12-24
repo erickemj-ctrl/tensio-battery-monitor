@@ -119,13 +119,23 @@ propio idioma; no hay que cambiar el sistema) y auto-guardado.
   **Ajustes → Estilo de inicio** (Anillo/Batería) — ver informe F3c.
 - **Páginas del proyecto (una a una)** ✅ **Historial** (mockup
   premium `05_history.svg`: resumen semanal + sesiones con anillo de
-  progreso) y **Alertas** (mockup premium «Smart Alerts»: **10 niveles
-  del10 % al100 % de10 en10**, próximo aviso, sonido/vibración) —
-  ver informes F3c/F3f. El motor de alertas evolucionó de tope/mínimo
-  al modelo de niveles por cruce.
-- **Páginas restantes:** Datos (agregados + lecturas detalladas).
-- **F4 — Personalización:** voz, historial avanzado
-  (solo funciones aprobadas), preferencias avanzadas.
+  progreso; **filtro por día** con el botón calendario: selector de
+  fecha, chip «Día: N» y «Quitar filtro»; **Gantt de carga** con línea
+  de tiempo0–24 h por sesión: horario, duración, temperatura y color
+  por % final), **Alertas** (mockup premium «Smart Alerts»: **10 niveles
+  del10 % al100 % de10 en10**, próximo aviso, sonido/vibración) y
+  **Datos** (mockup premium «Charging Insights»: periodo7/30/90 días,
+  gráfica de duración de carga con barra destacada, incremento medio)
+  — ver informes F3c/F3f/F3g. El motor de alertas evolucionó de
+  tope/mínimo al modelo de niveles por cruce. **Las5 pestañas están
+  completas.**
+- **F4 — Personalización** ✅ pantalla **Configuración** completa
+  (mockup premium): Idioma, **Modo nocturno** (alertas silenciosas),
+  **Aviso por voz** con **selector Femenina/Masculina** (56 MP3 del
+  `TENSIO_VOICE_KIT` integrados), Widgets/estilos, **Exportar CSV**,
+  Borrar historial, Privacidad y Acerca de. Sonidos del
+  `TENSIO_SOUND_KIT` por evento + separadores en Alertas — ver
+  informe F4.
 - **F4 — Personalización:** sonidos, vibración, preferencias y
   evaluación de voz/historial (solo lo aprobado).
 - **F5 — QA y release candidata:** pruebas en Pixel y Xiaomi, consumo,

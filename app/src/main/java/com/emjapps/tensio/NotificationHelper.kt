@@ -88,26 +88,42 @@ object NotificationHelper {
         }
     }
 
+    /** Sonido TENSIO por tipo de aviso (kit de sonido en res/raw). */
+    private fun soundResFor(channelId: String): Int = when (channelId) {
+        CH_LEVELS -> R.raw.charge_threshold
+        CH_FULL -> R.raw.charge_complete
+        CH_CONNECT -> R.raw.power_connect
+        CH_TEMP -> R.raw.thermal_warning
+        else -> R.raw.notification
+    }
+
+    private fun rawUri(context: Context, resId: Int) =
+        android.net.Uri.parse("android.resource://${context.packageName}/$resId")
+
     /**
-     * Aplica los ajustes de sonido/vibración de las alertas a todos los
-     * canales de aviso (el sistema permite cambiarlos por canal).
+     * Aplica sonido/vibración de los avisos según las preferencias:
+     * el **modo nocturno** silencia todo; si está desactivado, cada
+     * canal usa su sonido del kit TENSIO (o silencio con el toggle de
+     * sonido apagado).
      */
-    fun applyFeedback(context: Context, sound: Boolean, vibrate: Boolean) {
+    fun applyFeedback(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
-        val channels = listOf(CH_LEVELS, CH_TARGET, CH_LOW, CH_FULL, CH_CONNECT, CH_TEMP)
-        for (id in channels) {
+        val prefs = Prefs.get(context)
+        val night = prefs.getBoolean(Prefs.NIGHT_MODE, true)
+        val soundOn = prefs.getBoolean(Prefs.ALERT_SOUND, true) && !night
+        val vibrateOn = prefs.getBoolean(Prefs.ALERT_VIBRATE, false) && !night
+
+        val audio = android.media.AudioAttributes.Builder()
+            .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+
+        for (id in listOf(CH_LEVELS, CH_TARGET, CH_LOW, CH_FULL, CH_CONNECT, CH_TEMP)) {
             val ch = nm.getNotificationChannel(id) ?: continue
-            ch.setSound(
-                if (sound) android.provider.Settings.System.DEFAULT_NOTIFICATION_URI else null,
-                if (sound) android.media.AudioAttributes.Builder()
-                    .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
-                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                    .build()
-                else null
-            )
-            ch.enableVibration(vibrate)
-            ch.vibrationPattern = if (vibrate) longArrayOf(0, 250, 200, 250) else null
+            ch.setSound(if (soundOn) rawUri(context, soundResFor(id)) else null, if (soundOn) audio else null)
+            ch.enableVibration(vibrateOn)
+            ch.vibrationPattern = if (vibrateOn) longArrayOf(0, 250, 200, 250) else null
             nm.createNotificationChannel(ch) // actualizar el canal existente
         }
     }

@@ -171,6 +171,14 @@
     <string name="hist_avg">Media de %1$d min</string>
     <string name="hist_recent">Sesiones recientes</string>
     <string name="hist_empty">Aún no hay sesiones de carga. Conecta el cargador y desconéctalo para registrar la primera.</string>
+    <string name="hist_selected_day">Día seleccionado</string>
+    <string name="hist_filter_day">Día: %1$s</string>
+    <string name="hist_clear_filter">Quitar filtro</string>
+    <string name="hist_no_sessions_day">Sin sesiones este día.</string>
+    <string name="gantt_title">Línea de tiempo de carga</string>
+    <string name="gantt_sub">Carga y temperatura por sesión</string>
+    <string name="gantt_row_info">%1$d min · %2$s</string>
+    <string name="gantt_row_info_pp">%1$d min · %2$s · +%3$d pp</string>
     <string name="date_today">Hoy</string>
     <string name="date_yesterday">Ayer</string>
 
@@ -185,4 +193,51 @@
     <string name="channel_levels_desc">Aviso al alcanzar un porcentaje activado (de 10 en 10, del 10 % al 100 %).</string>
     <string name="notif_level_title">Has alcanzado el %1$d %%</string>
     <string name="notif_level_body">La batería está al %1$d %%. Tus alertas de porcentaje siguen activas.</string>
+
+    <!-- Datos (mockup premium «Charging Insights») -->
+    <string name="data_title">Estadísticas</string>
+    <string name="data_subtitle">Tus hábitos de carga</string>
+    <string name="period_7">7 días</string>
+    <string name="period_30">30 días</string>
+    <string name="period_90">90 días</string>
+    <string name="data_sessions">Sesiones</string>
+    <string name="data_avg_label">Media</string>
+    <string name="data_per_session">Por sesión</string>
+    <string name="data_period_sub">Últimos %1$d días</string>
+    <string name="data_chart_title">Duración de carga</string>
+    <string name="data_chart_sub">Minutos por día</string>
+    <string name="data_increment_label">Incremento medio observado</string>
+    <string name="data_pp">+%1$d pp</string>
+    <string name="data_pp_sub">Puntos porcentuales por sesión</string>
+    <string name="data_disclaimer">Datos de las sesiones registradas.</string>
+    <string name="data_week_label">S%1$d</string>
+
+    <!-- Configuración (mockup premium) -->
+    <string name="settings_subtitle">Personaliza TENSIO</string>
+    <string name="section_preferences">PREFERENCIAS</string>
+    <string name="section_data">DATOS Y PRIVACIDAD</string>
+    <string name="row_night">Modo nocturno</string>
+    <string name="row_night_sub">Alertas silenciosas</string>
+    <string name="row_voice">Aviso por voz</string>
+    <string name="row_voice_sub">Lectura opcional</string>
+    <string name="row_voice_type">Tipo de voz</string>
+    <string name="voice_female">Femenina</string>
+    <string name="voice_male">Masculina</string>
+    <string name="row_widgets">Widgets</string>
+    <string name="row_widgets_sub">Estilos de batería</string>
+    <string name="row_export">Exportar historial</string>
+    <string name="row_export_sub">Archivo CSV</string>
+    <string name="row_delete">Borrar historial</string>
+    <string name="row_delete_sub">Datos locales</string>
+    <string name="row_privacy">Privacidad</string>
+    <string name="row_privacy_sub">Sin cuentas ni rastreo</string>
+    <string name="row_about">Acerca de TENSIO</string>
+    <string name="row_about_sub">Versión conceptual 1.0</string>
+    <string name="export_done">Historial exportado</string>
+    <string name="share">Compartir</string>
+    <string name="delete_confirm_title">¿Borrar el historial?</string>
+    <string name="delete_confirm_msg">Se eliminarán todas las sesiones guardadas de este dispositivo. Esta acción no se puede deshacer.</string>
+    <string name="delete_done">Historial borrado</string>
+    <string name="about_text">TENSIO Battery Monitor · versión 0.1.0 (conceptual)\nDesigned by EMJ Apps.\n\nAplicación local y privada: sin cuentas, sin rastreo y sin conexión a Internet.\nLicencia Apache-2.0.</string>
+    <string name="section_more_alerts">Otros avisos</string>
 </resources>

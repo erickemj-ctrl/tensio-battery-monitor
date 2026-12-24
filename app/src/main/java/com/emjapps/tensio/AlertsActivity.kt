@@ -13,6 +13,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.SeekBar
 import android.widget.Switch
 import android.widget.TextView
 import android.content.IntentFilter
@@ -35,7 +36,36 @@ class AlertsActivity : Activity() {
 
         BottomNav.bind(this, R.id.nav_alerts)
         buildLevelRows()
+        bindMoreAlerts()
         bindFeedback()
+    }
+
+    /** Otros avisos: umbral de temperatura y conexión/desconexión. */
+    private fun bindMoreAlerts() {
+        val prefs = Prefs.get(this)
+        val tvTemp = findViewById<TextView>(R.id.tv_alerts_temp)
+        val seek = findViewById<SeekBar>(R.id.seek_alerts_temp)
+        seek.progress = prefs.getInt(Prefs.TEMP_THRESHOLD_C, Prefs.DEFAULT_TEMP_C).coerceIn(35, 50)
+        tvTemp.text = getString(R.string.value_temp, seek.progress)
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar, value: Int, fromUser: Boolean) {
+                prefs.edit().putInt(Prefs.TEMP_THRESHOLD_C, value).apply()
+                tvTemp.text = getString(R.string.value_temp, value)
+            }
+            override fun onStartTrackingTouch(sb: SeekBar) {}
+            override fun onStopTrackingTouch(sb: SeekBar) {}
+        })
+        bindPrefSwitch(R.id.switch_temp, Prefs.ENABLE_TEMP, true)
+        bindPrefSwitch(R.id.switch_plug, Prefs.ENABLE_PLUG, true)
+        bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
+    }
+
+    private fun bindPrefSwitch(id: Int, key: String, def: Boolean) {
+        val sw = findViewById<Switch>(id)
+        sw.isChecked = Prefs.get(this).getBoolean(key, def)
+        sw.setOnCheckedChangeListener { _, checked ->
+            Prefs.get(this).edit().putBoolean(key, checked).apply()
+        }
     }
 
     override fun onResume() {
@@ -52,12 +82,7 @@ class AlertsActivity : Activity() {
         val list = findViewById<LinearLayout>(R.id.level_list)
         val inflater = LayoutInflater.from(this)
         val store = PrefsStore(Prefs.get(this))
-        var first = true
         for (level in 10..100 step 10) {
-            if (!first) {
-                addDivider(list)
-            }
-            first = false
             val row = inflater.inflate(R.layout.item_alert_level, list, false)
             row.findViewById<TextView>(R.id.tv_level_label).text = "$level%"
             val sw = row.findViewById<Switch>(R.id.switch_level)
@@ -67,6 +92,8 @@ class AlertsActivity : Activity() {
                 refreshNext()
             }
             list.addView(row)
+            // Separador bajo cada porcentaje (10…90; el del100 cierra la tarjeta)
+            if (level < 100) addDivider(list)
         }
     }
 
@@ -75,7 +102,7 @@ class AlertsActivity : Activity() {
         divider.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(1)
         )
-        divider.setBackgroundColor(0x282D30)
+        divider.setBackgroundColor(0xFF282D30.toInt()) // opaco #282D30
         list.addView(divider)
     }
 
@@ -94,7 +121,7 @@ class AlertsActivity : Activity() {
                 .putBoolean(Prefs.ALERT_SOUND, sound.isChecked)
                 .putBoolean(Prefs.ALERT_VIBRATE, vibrate.isChecked)
                 .apply()
-            NotificationHelper.applyFeedback(this, sound.isChecked, vibrate.isChecked)
+            NotificationHelper.applyFeedback(this)
             Unit
         }
         sound.setOnCheckedChangeListener { _, _ -> apply() }

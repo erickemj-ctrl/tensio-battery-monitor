@@ -19,6 +19,7 @@ package com.emjapps.tensio
 import android.content.Context
 import android.content.SharedPreferences
 import org.json.JSONArray
+import java.util.Calendar
 
 object SessionTracker {
 
@@ -66,6 +67,54 @@ object SessionTracker {
         } else {
             (10..100 step 10).filter { it < percent }.maxOrNull()?.takeIf(enabled)
         }
+
+    // ---------- Datos (mockup «Charging Insights») ----------
+
+    /**
+     * Minutos de carga por día de los últimos `days` días (el último es
+     * «hoy»): lista (inicioDelDía, minutos) — días sin sesiones = 0.
+     * Función pura.
+     */
+    fun dailyTotals(entries: List<SessionUi>, days: Int, now: Long): List<Pair<Long, Int>> {
+        val out = mutableListOf<Pair<Long, Int>>()
+        for (offset in days - 1 downTo 0) {
+            val day = Calendar.getInstance().apply {
+                timeInMillis = now
+                add(Calendar.DAY_OF_YEAR, -offset)
+                set(Calendar.HOUR_OF_DAY, 0)
+                set(Calendar.MINUTE, 0)
+                set(Calendar.SECOND, 0)
+                set(Calendar.MILLISECOND, 0)
+            }
+            val start = day.timeInMillis
+            val end = start + DAY_MS
+            out += start to entries.filter { it.startMs in start until end }.sumOf { it.minutes }
+        }
+        return out
+    }
+
+    /**
+     * Minutos por semana (ventanas de7 días hacia atrás, la última
+     * termina hoy): lista (inicioDeSemana, minutos). Función pura.
+     */
+    fun weeklyTotals(entries: List<SessionUi>, weeks: Int, now: Long): List<Pair<Long, Int>> {
+        val out = mutableListOf<Pair<Long, Int>>()
+        for (k in weeks downTo 1) {
+            val end = now - (k - 1) * WEEK_MS
+            val start = end - WEEK_MS
+            out += start to entries.filter { it.startMs in start until end }.sumOf { it.minutes }
+        }
+        return out
+    }
+
+    /** Puntos porcentuales medios por sesión (null si no hay datos). */
+    fun avgPoints(entries: List<SessionUi>): Int? {
+        if (entries.isEmpty()) return null
+        return entries.map { it.points }.average().toInt()
+    }
+
+    private const val DAY_MS = 24L * 3600_000L
+    private const val WEEK_MS = 7L * DAY_MS
     /** (minutos, puntos) de una sesión. */
     fun sessionSummary(startMs: Long, startPct: Int, nowMs: Long, nowPct: Int): Pair<Int, Int> {
         val minutes = ((nowMs - startMs) / 60_000L).toInt().coerceAtLeast(0)

@@ -84,6 +84,34 @@ variantes), `SettingsActivity` (chips de estilo + `paintChip`),
   premium `05_history.svg`): resumen «Últimos7 días», sesiones con
   anillo de progreso y datos reales (48 min,87→88 %,33,8 °C).
 - `F3e_pill_descargando_2026-12-24.png` — pill «Discharging» corregido.
+- `F3g_hist_datepicker_2026-12-24.png` — botón calendario → selector de
+  fecha del sistema sobre Historial.
+- `F3g_hist_filtro_dia_2026-12-24.png` — filtro por día aplicado: chip
+  «Day: 24 Dec», «Clear filter» y solo las sesiones de ese día.
+- `F3g_hist_gantt_7d_2026-12-24.png` — **Gantt de7 días**: barras por
+  sesión sobre el eje0–24 h con duración y temperatura.
+- `F3g_hist_gantt_dia_2026-12-24.png` — **Gantt del día seleccionado**
+  (etiquetas HH:mm, solo las sesiones de ese día).
+
+## Filtro por fecha del botón calendario (mejora)
+
+El botón calendario de Historial abre un `DatePickerDialog`; al elegir
+un día, la lista y el resumen muestran **solo las sesiones de ese día**
+(etiqueta «Día seleccionado») y aparece un chip con «Quitar filtro».
+Verificado en dispositivo con datos reales (5 sesiones el24/12).
+
+## Gantt de carga (mejora)
+
+El nuevo **gráfico tipo Gantt** (`DayGanttView`, «Charging timeline /
+Charging and temperature per session») muestra una fila por sesión
+visible con la **barra posicionada sobre un eje de24 horas**
+(inicio→fin real), horario a la izquierda (fecha+hora en7 días; solo
+hora con día seleccionado), **duración + temperatura** (+`pp` si hay
+ganancia) a la derecha, y color semántico por % final (verde100 %,
+ámbar ≥80 %, cian resto), coherente con los anillos. Sin filtro →
+sesiones de los últimos7 días; con día seleccionado → sesiones de ese
+día. Verificado con datos reales: la sesión de383 min (01:27→07:50)
+aparece como barra que abarca exactamente ese tramo.
 
 ## Decisiones y desviaciones
 

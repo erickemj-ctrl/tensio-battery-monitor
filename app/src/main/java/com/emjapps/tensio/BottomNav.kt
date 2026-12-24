@@ -22,7 +22,7 @@ object BottomNav {
             R.id.nav_home to MainActivity::class.java,
             R.id.nav_history to HistoryActivity::class.java,
             R.id.nav_alerts to AlertsActivity::class.java,
-            R.id.nav_data to null,
+            R.id.nav_data to DataActivity::class.java,
             R.id.nav_settings to SettingsActivity::class.java
         )
 

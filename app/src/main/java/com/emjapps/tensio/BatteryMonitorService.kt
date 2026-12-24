@@ -46,6 +46,10 @@ class BatteryMonitorService : Service() {
             if (alerts.isNotEmpty()) {
                 Log.i(TAG, "ALERTAS: $alerts")
                 NotificationHelper.show(context, alerts)
+                // Aviso por voz (si el usuario lo activó): primer aviso
+                if (Prefs.get(context).getBoolean(Prefs.VOICE_ENABLED, false)) {
+                    VoicePlayer.play(context, VoicePlayer.keyFor(alerts.first()))
+                }
             }
         }
     }
@@ -53,6 +57,8 @@ class BatteryMonitorService : Service() {
     override fun onCreate() {
         super.onCreate()
         NotificationHelper.ensureChannels(this)
+        // Sonido/vibración según preferencias (modo nocturno silencia)
+        NotificationHelper.applyFeedback(this)
         // La notificación del servicio es obligatoria y no es dismissable
         startForeground(NOTIF_ID, buildForegroundNotification())
 

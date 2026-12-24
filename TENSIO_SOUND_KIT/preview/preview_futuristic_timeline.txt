@@ -1,0 +1,14 @@
+0:00.30  power_connect
+0:01.60  power_disconnect
+0:02.91  charge_threshold
+0:04.31  charge_complete
+0:06.30  battery_low
+0:07.95  battery_critical
+0:09.87  thermal_warning
+0:11.48  ui_confirm
+0:12.49  ui_toggle_on
+0:13.47  ui_toggle_off
+0:14.44  notification
+0:15.81  app_startup
+0:18.27  night_alert
+0:20.14  error

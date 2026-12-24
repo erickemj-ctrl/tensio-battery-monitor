@@ -171,6 +171,14 @@
     <string name="hist_avg">Average %1$d min</string>
     <string name="hist_recent">Recent sessions</string>
     <string name="hist_empty">No charging sessions yet. Plug in and unplug the charger to record the first one.</string>
+    <string name="hist_selected_day">Selected day</string>
+    <string name="hist_filter_day">Day: %1$s</string>
+    <string name="hist_clear_filter">Clear filter</string>
+    <string name="hist_no_sessions_day">No sessions this day.</string>
+    <string name="gantt_title">Charging timeline</string>
+    <string name="gantt_sub">Charging and temperature per session</string>
+    <string name="gantt_row_info">%1$d min · %2$s</string>
+    <string name="gantt_row_info_pp">%1$d min · %2$s · +%3$d pp</string>
     <string name="date_today">Today</string>
     <string name="date_yesterday">Yesterday</string>
 
@@ -185,4 +193,51 @@
     <string name="channel_levels_desc">Alert when a enabled percentage is reached (every 10 %, from 10 % to 100 %).</string>
     <string name="notif_level_title">You reached %1$d%%</string>
     <string name="notif_level_body">The battery is at %1$d%%. Your percentage alerts are still active.</string>
+
+    <!-- Data (premium mockup «Charging Insights») -->
+    <string name="data_title">Statistics</string>
+    <string name="data_subtitle">Your charging habits</string>
+    <string name="period_7">7 days</string>
+    <string name="period_30">30 days</string>
+    <string name="period_90">90 days</string>
+    <string name="data_sessions">Sessions</string>
+    <string name="data_avg_label">Average</string>
+    <string name="data_per_session">Per session</string>
+    <string name="data_period_sub">Last %1$d days</string>
+    <string name="data_chart_title">Charging duration</string>
+    <string name="data_chart_sub">Minutes per day</string>
+    <string name="data_increment_label">Average observed gain</string>
+    <string name="data_pp">+%1$d pp</string>
+    <string name="data_pp_sub">Percentage points per session</string>
+    <string name="data_disclaimer">Data from recorded sessions.</string>
+    <string name="data_week_label">W%1$d</string>
+
+    <!-- Settings (premium mockup) -->
+    <string name="settings_subtitle">Customize TENSIO</string>
+    <string name="section_preferences">PREFERENCES</string>
+    <string name="section_data">DATA &amp; PRIVACY</string>
+    <string name="row_night">Night mode</string>
+    <string name="row_night_sub">Silent alerts</string>
+    <string name="row_voice">Voice alerts</string>
+    <string name="row_voice_sub">Optional spoken alerts</string>
+    <string name="row_voice_type">Voice type</string>
+    <string name="voice_female">Female</string>
+    <string name="voice_male">Male</string>
+    <string name="row_widgets">Widgets</string>
+    <string name="row_widgets_sub">Battery styles</string>
+    <string name="row_export">Export history</string>
+    <string name="row_export_sub">CSV file</string>
+    <string name="row_delete">Delete history</string>
+    <string name="row_delete_sub">Local data</string>
+    <string name="row_privacy">Privacy</string>
+    <string name="row_privacy_sub">No accounts, no tracking</string>
+    <string name="row_about">About TENSIO</string>
+    <string name="row_about_sub">Concept version 1.0</string>
+    <string name="export_done">History exported</string>
+    <string name="share">Share</string>
+    <string name="delete_confirm_title">Delete history?</string>
+    <string name="delete_confirm_msg">All saved sessions will be removed from this device. This cannot be undone.</string>
+    <string name="delete_done">History deleted</string>
+    <string name="about_text">TENSIO Battery Monitor · version 0.1.0 (concept)\nDesigned by EMJ Apps.\n\nLocal and private app: no accounts, no tracking, no internet connection.\nApache-2.0 license.</string>
+    <string name="section_more_alerts">More alerts</string>
 </resources>
