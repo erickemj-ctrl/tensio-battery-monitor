@@ -13,8 +13,15 @@ import android.content.Intent
 
 class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_BOOT_COMPLETED) {
-            BatteryMonitorService.start(context)
+        android.util.Log.i("TensioBattery", "BootReceiver: ${intent.action}")
+        if (intent.action == Intent.ACTION_BOOT_COMPLETED ||
+            intent.action == Intent.ACTION_MY_PACKAGE_REPLACED
+        ) {
+            runCatching {
+                BatteryMonitorService.start(context)
+            }.onFailure {
+                android.util.Log.e("TensioBattery", "BootReceiver: no pudo arrancar", it)
+            }
         }
     }
 }
