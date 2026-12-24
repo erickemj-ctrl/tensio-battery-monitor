@@ -263,6 +263,13 @@ class SettingsActivity : Activity() {
             startActivity(Intent(this, SoundsActivity::class.java))
         }
 
+        // --- Apoya el proyecto (Ko-fi) ---
+        findViewById<View>(R.id.row_support).setOnClickListener {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(getString(R.string.support_url)))
+            )
+        }
+
         // --- Exportar historial (CSV local + compartir) ---
         findViewById<View>(R.id.row_export).setOnClickListener { exportHistory() }
 

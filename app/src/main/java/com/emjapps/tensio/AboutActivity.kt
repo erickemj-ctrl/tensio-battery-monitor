@@ -7,7 +7,9 @@ package com.emjapps.tensio
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 
 class AboutActivity : Activity() {
@@ -20,6 +22,13 @@ class AboutActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
         findViewById<TextView>(R.id.btn_back).setOnClickListener { finish() }
+
+        // Apoya el proyecto (Ko-fi)
+        findViewById<View>(R.id.btn_support).setOnClickListener {
+            startActivity(
+                Intent(Intent.ACTION_VIEW, android.net.Uri.parse(getString(R.string.support_url)))
+            )
+        }
 
         // Versión real de la APK (consistente siempre)
         val version = runCatching {

@@ -314,6 +314,13 @@
     <string name="popup_grant">Conceder permiso</string>
     <string name="cd_popup_close">Cerrar aviso</string>
 
+    <!-- Apoya el proyecto (Ko-fi) -->
+    <string name="support_title">Apoya el proyecto</string>
+    <string name="support_sub">Invítanos un café en Ko-fi</string>
+    <string name="support_cta">Invítame un café ☕</string>
+    <string name="support_url">https://ko-fi.com/emjapps</string>
+    <string name="cd_support">Apoya el proyecto en Ko-fi</string>
+
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>
     <string name="sess_gained">Carga ganada</string>

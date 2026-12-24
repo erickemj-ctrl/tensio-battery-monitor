@@ -314,6 +314,13 @@
     <string name="popup_grant">Grant permission</string>
     <string name="cd_popup_close">Close alert</string>
 
+    <!-- Support the project (Ko-fi) -->
+    <string name="support_title">Support the project</string>
+    <string name="support_sub">Buy us a coffee on Ko-fi</string>
+    <string name="support_cta">Buy me a coffee ☕</string>
+    <string name="support_url">https://ko-fi.com/emjapps</string>
+    <string name="cd_support">Support the project on Ko-fi</string>
+
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>
     <string name="sess_gained">Charge gained</string>
