@@ -263,6 +263,11 @@ class SettingsActivity : Activity() {
             startActivity(Intent(this, SoundsActivity::class.java))
         }
 
+        // --- Reloj (Wear OS) ---
+        findViewById<View>(R.id.row_watch).setOnClickListener {
+            startActivity(Intent(this, WatchActivity::class.java))
+        }
+
         // --- Apoya el proyecto (Ko-fi) ---
         findViewById<View>(R.id.row_support).setOnClickListener {
             startActivity(

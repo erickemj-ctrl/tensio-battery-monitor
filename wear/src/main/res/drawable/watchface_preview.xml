@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO Dial — vista previa de la esfera (miniatura) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="450dp"
+    android:height="450dp"
+    android:viewportWidth="450"
+    android:viewportHeight="450">
+    <!-- Fondo AMOLED -->
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M225,225m-225,0a225,225 0,1 1,450 0a225,225 0,1 1,-450 0" />
+    <!-- Anillo de batería del móvil (75% demo) -->
+    <path
+        android:strokeColor="#FF29B6D8"
+        android:strokeWidth="14"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M225,45 A180,180 0,1 1,58.6 135.5" />
+    <!-- Pista del anillo -->
+    <path
+        android:strokeColor="#FF282D30"
+        android:strokeWidth="14"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M58.6,135.5 A180,180 0,0 1,225 45" />
+    <!-- Hora -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M148,238 L156,238 L156,216 L172,216 L172,209 L156,209 L156,196 L172,196 L172,189 L156,189 L156,180 L148,180 Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M180,238 L188,238 L188,180 L204,180 L204,189 L188,189 L188,209 L204,209 L204,216 L188,216 L188,238 Z" />
+    <!-- Dos puntos -->
+    <path
+        android:fillColor="#FFF2CA81"
+        android:pathData="M222,192m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <path
+        android:fillColor="#FFF2CA81"
+        android:pathData="M222,216m-4,0a4,4 0,1 1,8 0a4,4 0,1 1,-8 0" />
+    <!-- 42 (minutos) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M242,238 L242,189 L258,189 L258,180 L242,180 L242,174 L266,174 L266,180 L250,180 L250,189 L258,189 L266,189 L266,238 Z" />
+    <!-- % del móvil abajo -->
+    <path
+        android:fillColor="#FF29B6D8"
+        android:pathData="M205,282 L213,282 L213,262 L225,262 L225,282 Z" />
+</vector>

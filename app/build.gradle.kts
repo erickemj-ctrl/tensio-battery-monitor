@@ -65,6 +65,7 @@ android {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(libs.play.services.wear)
     testImplementation(libs.junit)
     testImplementation("org.json:json:20240303")
 }

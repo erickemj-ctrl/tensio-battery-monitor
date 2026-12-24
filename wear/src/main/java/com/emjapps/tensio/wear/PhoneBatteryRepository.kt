@@ -1,0 +1,80 @@
+// TENSIO Wear — recibe la batería del móvil por el Data Layer local
+// (Bluetooth/Wi-Fi entre dispositivos; sin Internet).
+package com.emjapps.tensio.wear
+
+import android.content.Context
+import android.util.Log
+import com.google.android.gms.wearable.DataClient
+import com.google.android.gms.wearable.DataEvent
+import com.google.android.gms.wearable.DataMapItem
+import com.google.android.gms.wearable.Wearable
+
+class PhoneBatteryRepository(
+    private val context: Context,
+    private val onUpdated: () -> Unit
+) {
+
+    data class PhoneBattery(
+        val level: Int,
+        val charging: Boolean,
+        val tempTenths: Int,
+        val status: Int
+    )
+
+    @Volatile
+    var latest: PhoneBattery? = null
+        private set
+
+    private val listener = DataClient.OnDataChangedListener { events ->
+        for (event in events) {
+            if (event.type != DataEvent.TYPE_CHANGED) continue
+            val item = event.dataItem
+            if (item.uri.path != PATH) continue
+            try {
+                val map = DataMapItem.fromDataItem(item).dataMap
+                latest = PhoneBattery(
+                    level = map.getInt("level"),
+                    charging = map.getBoolean("charging"),
+                    tempTenths = map.getInt("tempTenths"),
+                    status = map.getInt("status")
+                )
+                onUpdated()
+            } catch (e: Exception) {
+                Log.w(TAG, "no se pudo leer el dato del móvil", e)
+            }
+        }
+    }
+
+    fun start() {
+        Wearable.getDataClient(context).addListener(listener)
+        // Valor ya sincronizado (si el móvil ya envió alguno)
+        Wearable.getDataClient(context).dataItems
+            .addOnSuccessListener { buffer ->
+                for (item in buffer) {
+                    if (item.uri.path != PATH) continue
+                    try {
+                        val map = DataMapItem.fromDataItem(item).dataMap
+                        latest = PhoneBattery(
+                            level = map.getInt("level"),
+                            charging = map.getBoolean("charging"),
+                            tempTenths = map.getInt("tempTenths"),
+                            status = map.getInt("status")
+                        )
+                        onUpdated()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "dato inicial ilegible", e)
+                    }
+                }
+                buffer.release()
+            }
+    }
+
+    fun stop() {
+        Wearable.getDataClient(context).removeListener(listener)
+    }
+
+    companion object {
+        private const val TAG = "TensioWear"
+        const val PATH = "/tensio/battery"
+    }
+}

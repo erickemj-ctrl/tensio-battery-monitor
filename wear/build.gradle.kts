@@ -1,0 +1,50 @@
+// TENSIO Battery Monitor — módulo wear (Galaxy Watch 4 / Wear OS)
+// Fase 1: esfera «TENSIO Dial» (Kotlin Watch Face API, render propio en
+// Canvas con el ADN visual de la app). Sin permiso de INTERNET: la
+// sincronización móvil→reloj usa el Data Layer local de Wear OS.
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace = "com.emjapps.tensio.wear"
+    compileSdk = 37
+
+    defaultConfig {
+        applicationId = "com.emjapps.tensio.wear"
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 1
+        versionName = "1.0"
+    }
+
+    buildTypes {
+        release {
+            isMinifyEnabled = false
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
+    }
+}
+
+dependencies {
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.wear.wear)
+    implementation(libs.androidx.wear.watchface)
+    implementation(libs.play.services.wear)
+}

@@ -22,3 +22,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "TENSIO Battery Monitor"
 include(":app")
+include(":wear")

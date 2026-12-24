@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO Wear — cadenas ES (idioma por defecto) -->
+<resources>
+    <string name="app_name">TENSIO</string>
+    <string name="watchface_name">TENSIO Dial</string>
+    <string name="label_phone">MÓVIL</string>
+    <string name="label_watch">RELOJ</string>
+    <string name="label_charging">CARGANDO</string>
+    <string name="label_no_data">SIN DATOS</string>
+</resources>

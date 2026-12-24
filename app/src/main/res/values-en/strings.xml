@@ -321,6 +321,20 @@
     <string name="support_url">https://ko-fi.com/emjapps</string>
     <string name="cd_support">Support the project on Ko-fi</string>
 
+    <!-- Watch (Wear OS) -->
+    <string name="watch_back">‹ Settings</string>
+    <string name="watch_title">Watch</string>
+    <string name="watch_sub">Connect your Galaxy Watch and see your phone battery on your wrist</string>
+    <string name="watch_status_title">CONNECTION STATUS</string>
+    <string name="watch_status_checking">Looking for a watch…</string>
+    <string name="watch_status_connected">✓ Watch connected:</string>
+    <string name="watch_status_none">No connected watch detected.\nPair your Galaxy Watch with the Galaxy Wearable app and keep Bluetooth on.</string>
+    <string name="watch_sync_now">Sync now</string>
+    <string name="watch_sync_ok">Battery sent to the watch</string>
+    <string name="watch_install_title">INSTALL THE WATCH FACE ON THE WATCH</string>
+    <string name="watch_install_guide">1. On the watch: Settings → About watch → Software info → tap "Software version" 5 times to enable developer options.\n2. Settings → Debugging → enable "ADB debugging" and "Debug over Wi-Fi" (watch and PC on the same network).\n3. From the PC:\n   adb connect WATCH_IP:5555\n   adb install tensio-wear.apk\n4. Accept the RSA fingerprint on the watch.\n\nOnce TENSIO is published on Google Play, the watch app will install automatically with the phone app.</string>
+    <string name="watch_note">Sync uses the local Bluetooth/Wi-Fi connection between your devices. The app does not use the Internet.</string>
+
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>
     <string name="sess_gained">Charge gained</string>

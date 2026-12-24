@@ -53,6 +53,8 @@ class BatteryMonitorService : Service() {
             SessionTracker.onBattery(context, snapshot)
             // Widgets de inicio: actualización en vivo con datos reales
             TensioWidgets.updateAll(context)
+            // Reloj (Wear OS): bateria del movil al reloj (Data Layer local)
+            WatchSync.push(context, snapshot)
             // Registro local en logcat (solo diagnóstico; nada sale del móvil)
             Log.d(TAG, "eval p=${snapshot.percent} st=${snapshot.status} " +
                 "plugged=${snapshot.plugged} temp=${snapshot.tempTenths} -> $alerts")
