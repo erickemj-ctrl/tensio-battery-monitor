@@ -244,6 +244,29 @@ object SessionTracker {
         }.getOrDefault(emptyList())
     }
 
+    /** Elimina la sesión con ese inicio del JSON del historial (pura). */
+    fun removeSessionJson(raw: String, startMs: Long): String {
+        val arr = JSONArray(raw)
+        val out = JSONArray()
+        var removed = false
+        for (i in 0 until arr.length()) {
+            val o = arr.getJSONObject(i)
+            if (!removed && o.optLong("s", 0L) == startMs) {
+                removed = true
+                continue
+            }
+            out.put(o)
+        }
+        return out.toString()
+    }
+
+    /** Borra una sesión del historial local (detalle de sesión). */
+    fun deleteSession(context: Context, startMs: Long) {
+        val p = prefs(context)
+        val raw = p.getString(Prefs.HISTORY, "[]") ?: "[]"
+        p.edit().putString(Prefs.HISTORY, removeSessionJson(raw, startMs)).apply()
+    }
+
     /**
      * Resumen «Últimos7 días» del mockup: (sesiones, duración media en
      * min o null si no hay datos). Función pura (testeable en JVM).

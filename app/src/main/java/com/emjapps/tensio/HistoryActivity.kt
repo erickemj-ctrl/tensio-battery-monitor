@@ -161,8 +161,18 @@ class HistoryActivity : Activity() {
                 getString(R.string.eta_minutes, session.minutes)
             item.findViewById<SessionRingView>(R.id.sess_ring).setEndPercent(session.endPct)
 
-            val soon = Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT)
-            item.setOnClickListener { soon.show() }
+            item.setOnClickListener {
+                startActivity(
+                    Intent(this, SessionDetailActivity::class.java).apply {
+                        putExtra("startMs", session.startMs)
+                        putExtra("minutes", session.minutes)
+                        putExtra("points", session.points)
+                        putExtra("startPct", session.startPct)
+                        putExtra("endPct", session.endPct)
+                        putExtra("tempTenths", session.tempTenths)
+                    }
+                )
+            }
             sessionList.addView(item)
         }
     }

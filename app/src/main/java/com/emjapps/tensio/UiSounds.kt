@@ -48,6 +48,21 @@ object UiSounds {
     fun toggle(context: Context, checked: Boolean) =
         play(context, if (checked) "on" else "off")
 
+    /**
+     * Reproduce un raw concreto (probador de sonidos, splash). Explota
+     * a propósito aunque haya modo nocturno: son pruebas/arranque
+     * decididos por el usuario.
+     */
+    fun playRaw(context: Context, resId: Int, volume: Float = 0.35f, force: Boolean = false) {
+        if (!force && Prefs.get(context).getBoolean(Prefs.NIGHT_MODE, true)) return
+        runCatching {
+            val mp = android.media.MediaPlayer.create(context.applicationContext, resId) ?: return
+            mp.setVolume(volume, volume)
+            mp.setOnCompletionListener { it.release() }
+            mp.start()
+        }
+    }
+
     fun release() {
         runCatching { pool?.release() }
         pool = null

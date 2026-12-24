@@ -287,6 +287,46 @@
     <string name="label_battery">Battery</string>
     <string name="row_widgets_add">Home widgets</string>
     <string name="row_widgets_add_sub">Gallery and how to add them</string>
+
+    <!-- Splash (mockup 01) -->
+    <string name="splash_brand">TENSIO</string>
+
+    <!-- Session detail -->
+    <string name="sess_detail_title">Charging session</string>
+    <string name="sess_gained">Charge gained</string>
+    <string name="sess_level">Level</string>
+    <string name="sess_start">Start</string>
+    <string name="sess_end">End</string>
+    <string name="sess_delete">Delete session</string>
+    <string name="sess_delete_title">Delete this session?</string>
+    <string name="sess_delete_msg">It will be removed from the local history. This action cannot be undone.</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_delete">Delete</string>
+
+    <!-- Sound tester -->
+    <string name="row_sounds">Sounds &amp; vibration</string>
+    <string name="row_sounds_sub">Try the alerts</string>
+    <string name="sounds_title">Sounds &amp; vibration</string>
+    <string name="sounds_sub">All system alerts</string>
+    <string name="sounds_note">Local samples of the sounds included in the app (TENSIO_SOUND_KIT). They play even with night mode on: this is a manual test.</string>
+    <string name="sounds_vibrate">Test vibration</string>
+    <string name="sounds_play">Play</string>
+    <string-array name="sound_names">
+        <item>App startup</item>
+        <item>Level reached</item>
+        <item>Charge complete</item>
+        <item>Charger connected</item>
+        <item>Charger disconnected</item>
+        <item>Temperature warning</item>
+        <item>Battery low</item>
+        <item>Battery critical</item>
+        <item>Night alert</item>
+        <item>Notification</item>
+        <item>Error</item>
+        <item>UI confirm</item>
+        <item>Toggle ON</item>
+        <item>Toggle OFF</item>
+    </string-array>
     <string name="row_widgets">Widgets</string>
     <string name="row_widgets_sub">Battery styles</string>
     <string name="row_export">Export history</string>

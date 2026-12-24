@@ -31,8 +31,15 @@
         <!-- F1: pantalla única con el estado de batería informado por Android -->
         <activity
             android:name=".MainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- Splash de marca (mockup 01) que abre el home -->
+        <activity
+            android:name=".SplashActivity"
             android:exported="true"
-            android:theme="@style/Theme.Tensio">
+            android:theme="@style/Theme.Tensio"
+            android:noHistory="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -107,6 +114,20 @@
             android:name=".WidgetsActivity"
             android:exported="false"
             android:label="@string/widgets_gallery_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Detalle de sesión del historial -->
+        <activity
+            android:name=".SessionDetailActivity"
+            android:exported="false"
+            android:label="@string/sess_detail_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Probador de sonidos y vibración -->
+        <activity
+            android:name=".SoundsActivity"
+            android:exported="false"
+            android:label="@string/sounds_title"
             android:theme="@style/Theme.Tensio" />
 
         <!-- Widgets de pantalla de inicio (5 formatos del brand kit) -->

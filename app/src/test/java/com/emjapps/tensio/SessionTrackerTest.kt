@@ -106,6 +106,23 @@ class SessionTrackerTest {
         assertEquals(80, SessionTracker.nextLevel(95, charging = false, enabled = defaults))
     }
 
+    @Test
+    fun eliminarSesionQuitaSoloLaElegida() {
+        val raw = """[{"s":1000,"d":10,"a":20,"b":50,"p":30},{"s":2000,"d":20,"a":40,"b":80,"p":40}]"""
+        val out = org.json.JSONArray(SessionTracker.removeSessionJson(raw, 1000L))
+        assertEquals(1, out.length())
+        assertEquals(2000L, out.getJSONObject(0).optLong("s"))
+    }
+
+    @Test
+    fun eliminarSesionInexistenteNoCambiaElHistorial() {
+        val raw = """[{"s":1000,"d":10,"a":20,"b":50,"p":30}]"""
+        val out = org.json.JSONArray(SessionTracker.removeSessionJson(raw, 9999L))
+        assertEquals(1, out.length())
+        assertEquals(1000L, out.getJSONObject(0).optLong("s"))
+        assertEquals(30, out.getJSONObject(0).optInt("p"))
+    }
+
     // ---------- Muestras ----------
 
     @Test

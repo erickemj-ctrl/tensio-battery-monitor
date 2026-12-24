@@ -165,7 +165,9 @@ propio idioma; no hay que cambiar el sistema) y auto-guardado.
   previa** en el selector del launcher y **redimensionables** —
   galería en Configuración → «Widgets de inicio». **4 estilos de
   indicador en el home** (Anillo, Batería, Cápsula segmentada y
-  Círculo líquido) según el mockup «Estados de carga».
+  Círculo líquido) según el mockup «Estados de carga». **Splash de
+  marca** (mockup 01) con sonido de inicio, **detalle de sesión** con
+  borrado en el Historial y **probador de sonidos y vibración**.
 - **F4 — Personalización:** sonidos, vibración, preferencias y
   evaluación de voz/historial (solo lo aprobado).
 - **F5 — QA y release candidata:** pruebas en Pixel y Xiaomi, consumo,

@@ -258,6 +258,11 @@ class SettingsActivity : Activity() {
             startActivity(Intent(this, WidgetsActivity::class.java))
         }
 
+        // --- Sonidos y vibración: probador local ---
+        findViewById<View>(R.id.row_sounds).setOnClickListener {
+            startActivity(Intent(this, SoundsActivity::class.java))
+        }
+
         // --- Exportar historial (CSV local + compartir) ---
         findViewById<View>(R.id.row_export).setOnClickListener { exportHistory() }
 

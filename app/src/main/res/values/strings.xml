@@ -287,6 +287,46 @@
     <string name="label_battery">Batería</string>
     <string name="row_widgets_add">Widgets de inicio</string>
     <string name="row_widgets_add_sub">Galería y cómo añadirlos</string>
+
+    <!-- Splash (mockup 01) -->
+    <string name="splash_brand">TENSIO</string>
+
+    <!-- Detalle de sesión -->
+    <string name="sess_detail_title">Sesión de carga</string>
+    <string name="sess_gained">Carga ganada</string>
+    <string name="sess_level">Nivel</string>
+    <string name="sess_start">Inicio</string>
+    <string name="sess_end">Fin</string>
+    <string name="sess_delete">Eliminar sesión</string>
+    <string name="sess_delete_title">¿Eliminar esta sesión?</string>
+    <string name="sess_delete_msg">Se borrará del historial local. Esta acción no se puede deshacer.</string>
+    <string name="btn_cancel">Cancelar</string>
+    <string name="btn_delete">Eliminar</string>
+
+    <!-- Probador de sonidos -->
+    <string name="row_sounds">Sonidos y vibración</string>
+    <string name="row_sounds_sub">Probar los avisos</string>
+    <string name="sounds_title">Sonidos y vibración</string>
+    <string name="sounds_sub">Todos los avisos del sistema</string>
+    <string name="sounds_note">Muestra en local de los sonidos incluidos en la app (TENSIO_SOUND_KIT). Suena aunque el modo nocturno esté activo: es una prueba manual.</string>
+    <string name="sounds_vibrate">Probar vibración</string>
+    <string name="sounds_play">Reproducir</string>
+    <string-array name="sound_names">
+        <item>Inicio de la app</item>
+        <item>Nivel alcanzado</item>
+        <item>Carga completa</item>
+        <item>Cargador conectado</item>
+        <item>Cargador desconectado</item>
+        <item>Aviso de temperatura</item>
+        <item>Batería baja</item>
+        <item>Batería crítica</item>
+        <item>Alerta nocturna</item>
+        <item>Notificación</item>
+        <item>Error</item>
+        <item>Confirmación UI</item>
+        <item>Interruptor ON</item>
+        <item>Interruptor OFF</item>
+    </string-array>
     <string name="row_widgets">Widgets</string>
     <string name="row_widgets_sub">Estilos de batería</string>
     <string name="row_export">Exportar historial</string>

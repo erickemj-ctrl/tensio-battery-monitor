@@ -265,6 +265,21 @@ Dos pantallas de detalle nuevas, abribles desde el home:
    oleaje/burbujas y chip %, paleta fluida). Selector de 4 opciones
    en Configuración → Widgets. Ver `F5_home_capsula_EN` y
    `F5_home_circulo_EN`.
+1q. **Splash + detalle de sesión + borrado + probador de sonidos**:
+   - **Splash premium** (mockup 01, el último sin implementar):
+   `SplashActivity` con halo cálido, wordmark, tagline, filete
+   champagne y crédito EMJ, entrada animada + sonido `app_startup`
+   del kit. Es ahora el launcher de la app. Ver `F5_splash_EN`.
+   - **Detalle de sesión** (`SessionDetailActivity`): sustituye al
+   toast «próximamente» del Historial — duración, +pp, nivel
+   inicial→final, temperatura, inicio/fin con datos reales. Ver
+   `F5_sesion_detalle_EN`.
+   - **Borrar sesiones**: botón con confirmación + `removeSessionJson`
+   (pura, con tests) — el historial se refresca al volver.
+   - **Probador de sonidos** (`SoundsActivity`, Ajustes → Sonidos y
+   vibración): los 14 avisos del SOUND_KIT con Play + prueba de
+   vibración. Ver `F5_sonidos_EN`.
+   - Dependencia `org.json:json` para tests JVM (JSON real en tests).
 2. **Hueco inferior relleno**: tarjeta «Próximo aviso» (nivel + estado,
    abre Alertas… en la práctica muestra el dato y sirve de resumen),
    tarjeta «Sesión actual» (minutos · +puntos) con «Ver detalle» →
