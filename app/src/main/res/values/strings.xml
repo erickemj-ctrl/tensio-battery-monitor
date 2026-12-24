@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">IGNIS battery</string>
+    <string name="app_name">TENSIO Battery Monitor</string>
+    <string name="wordmark">TENSIO</string>
 
     <!-- Estado de carga (BatteryManager.EXTRA_STATUS) -->
     <string name="status_charging">Cargando</string>
@@ -34,7 +35,7 @@
     <string name="label_technology">Tecnología</string>
 
     <!-- Textos -->
-    <string name="subtitle">Health, charge alarm</string>
+    <string name="subtitle">Tu energía bajo control.</string>
     <string name="disclaimer">Lectura del sensor de batería informada por Android. No es un diagnóstico del dispositivo.</string>
     <string name="footer_credit">Designed by EMJ Apps</string>
 
@@ -59,7 +60,8 @@
     <string name="channel_temp_desc">Aviso cuando el sensor de batería supera el umbral configurado.</string>
 
     <!-- F2: textos de notificación -->
-    <string name="notif_target_title">Tope de carga alcanzado</string>    <string name="notif_target_body">Has llegado al tope del %1$d%%. Puedes desconectar el cargador.</string>
+    <string name="notif_target_title">Tope de carga alcanzado</string>
+    <string name="notif_target_body">Has llegado al tope del %1$d%%. Puedes desconectar el cargador.</string>
     <string name="notif_low_title">Batería baja</string>
     <string name="notif_low_body">Queda un %1$d%% de batería. Conviene cargar el teléfono.</string>
     <string name="notif_full_title">Carga completa</string>
@@ -74,6 +76,113 @@
     <!-- F2: servicio en primer plano (notificación permanente) -->
     <string name="channel_service_name">Vigilancia de batería</string>
     <string name="channel_service_desc">Notificación permanente del servicio que vigila la batería para emitir tus alertas.</string>
-    <string name="service_notif_title">IGNIS battery</string>
+    <string name="service_notif_title">TENSIO Battery Monitor</string>
     <string name="service_notif_body">Vigilando el estado de la batería para emitir alertas</string>
+
+    <!-- F3: ajustes -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_back">‹ Atrás</string>
+    <string name="btn_back_home">Volver</string>
+    <string name="settings_thresholds">Umbrales</string>
+    <string name="settings_alerts">Alertas</string>
+    <string name="label_target">Tope de carga</string>
+    <string name="label_low">Mínimo de batería</string>
+    <string name="label_temp">Umbral de temperatura</string>
+    <string name="switch_target">Aviso al llegar al tope</string>
+    <string name="switch_low">Aviso de batería baja</string>
+    <string name="switch_full">Aviso de carga completa</string>
+    <string name="switch_plug">Aviso al conectar el cargador</string>
+    <string name="switch_unplug">Aviso al desconectar el cargador</string>
+    <string name="switch_temp">Aviso de temperatura elevada</string>
+    <string name="value_percent">%1$d %%</string>
+    <string name="value_temp">%1$d °C</string>
+
+    <!-- F3: pantalla principal (resumen y accesos) -->
+    <string name="btn_settings">Ajustes</string>
+    <string name="btn_privacy">Privacidad</string>
+    <string name="summary_thresholds">Tope %1$d %% · Mínimo %2$d %% · Temp %3$d °C</string>
+    <string name="summary_all_on">Todas las alertas activas</string>
+    <string name="summary_disabled">Desactivadas: %1$s</string>
+    <string name="short_target">Tope</string>
+    <string name="short_low">Mínima</string>
+    <string name="short_full">Completa</string>
+    <string name="short_plug">Conexión</string>
+    <string name="short_unplug">Desconexión</string>
+    <string name="short_temp">Temperatura</string>
+
+    <!-- F3: permiso de notificaciones (Android 13+) -->
+    <string name="perm_warning">Los avisos están desactivados: la app no puede mostrar notificaciones.</string>
+    <string name="perm_allow">Permitir avisos</string>
+    <string name="perm_open_settings">Abrir ajustes de la app</string>
+
+    <!-- F3: privacidad -->
+    <string name="privacy_title">Privacidad</string>
+    <string name="privacy_text">TENSIO Battery Monitor consulta el estado de batería que Android proporciona al teléfono para mostrar información y generar las alertas que configures. Tus preferencias permanecen en este dispositivo. La aplicación no necesita una cuenta ni conexión a Internet.</string>
+
+    <!-- F3: idioma de la aplicación (ES/EN, sin cambiar el sistema) -->
+    <string name="settings_language">Idioma</string>
+    <string name="lang_es">Español</string>
+    <string name="lang_en">English</string>
+
+    <!-- Home (mockup «Inicio») -->
+    <string name="home_eta">%1$d min estimados al %2$d%%</string>
+    <string name="home_eta_hint">Según el ritmo de carga observado</string>
+    <string name="home_level_label">Nivel actual</string>
+    <string name="next_alert_label">Próximo aviso</string>
+    <string name="next_alert_value">%1$d%% de batería</string>
+    <string name="next_alert_none">Sin avisos próximos</string>
+    <string name="session_label">Sesión actual</string>
+    <string name="session_last_label">Última sesión</string>
+    <string name="session_value">%1$d min · +%2$d puntos</string>
+    <string name="btn_session_detail">Ver detalle</string>
+    <string name="voltage_sub">Lectura actual</string>
+    <string name="celsius_sub">Celsius</string>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_history">Historial</string>
+    <string name="tab_alerts">Alertas</string>
+    <string name="tab_data">Datos</string>
+    <string name="soon">Próximamente</string>
+
+    <!-- Home variante «Batería» (segundo mockup) + selector en Ajustes -->
+    <string name="settings_home_style">Estilo de inicio</string>
+    <string name="style_ring">Anillo</string>
+    <string name="style_battery">Batería</string>
+    <string name="battery_title">Batería</string>
+    <string name="battery_subtitle">Lecturas del dispositivo</string>
+    <string name="label_current">Corriente</string>
+    <string name="current_sub">Instantánea</string>
+    <string name="voltage_device_sub">Dispositivo</string>
+    <string name="source_connected_sub">Conectado</string>
+    <string name="source_connected">%1$s conectado</string>
+    <string name="source_usb">USB</string>
+    <string name="source_ac">AC</string>
+    <string name="source_wireless">Inalámbrico</string>
+    <string name="source_dock">Dock</string>
+    <string name="source_none">Sin fuente</string>
+    <string name="eta_card_label">Estimación al %1$d%%</string>
+    <string name="eta_minutes">%1$d min</string>
+    <string name="disclaimer_precision">La precisión depende del dispositivo.</string>
+
+    <!-- Historial (mockup premium 05_history) -->
+    <string name="hist_subtitle">Sesiones guardadas</string>
+    <string name="hist_last7">Últimos7 días</string>
+    <string name="hist_sessions_word">sesiones</string>
+    <string name="hist_session_singular">sesión</string>
+    <string name="hist_avg">Media de %1$d min</string>
+    <string name="hist_recent">Sesiones recientes</string>
+    <string name="hist_empty">Aún no hay sesiones de carga. Conecta el cargador y desconéctalo para registrar la primera.</string>
+    <string name="date_today">Hoy</string>
+    <string name="date_yesterday">Ayer</string>
+
+    <!-- Alertas (mockup premium «Smart Alerts») -->
+    <string name="alerts_subtitle">Tu energía, tus umbrales</string>
+    <string name="alerts_active">Activo</string>
+    <string name="alerts_inactive">Inactivo</string>
+    <string name="alerts_percent_section">Alertas de porcentaje</string>
+    <string name="alerts_sound">Sonido del aviso</string>
+    <string name="alerts_vibration">Vibración</string>
+    <string name="channel_levels_name">Alertas de porcentaje</string>
+    <string name="channel_levels_desc">Aviso al alcanzar un porcentaje activado (de 10 en 10, del 10 % al 100 %).</string>
+    <string name="notif_level_title">Has alcanzado el %1$d %%</string>
+    <string name="notif_level_body">La batería está al %1$d %%. Tus alertas de porcentaje siguen activas.</string>
 </resources>

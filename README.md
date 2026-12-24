@@ -1,15 +1,23 @@
-# IGNIS battery
+# TENSIO Battery Monitor
 
-**Alertas de carga sencillas, privadas y personalizables.**
+**Tu energía bajo control.**
 
 Aplicación Android de EMJ Apps: muestra el estado de la batería que
 Android expone al sistema y emite alertas configurables por tope de
 carga, mínimo de batería, carga completa, conexión/desconexión y
 temperatura — también con la app cerrada.
 
-- **Tagline:** `Your battery, your way.`
+- **Tagline:** `Tu energía bajo control.` / `Energy under control.`
+- **Identidad:** brand kit TENSIO (Voltage Orange `#FF7A24` +
+  acentos semánticos; icono adaptativo de la T angular)
 - **Crédito:** `Designed by EMJ Apps`
-- **Estado:** F2 (motor de alertas) completada. Sin publicar.
+- **Estado:** F3b (rediseño del home TENSIO) completada. Sin publicar.
+- **Historia del nombre:** Aurora Charge → IGNIS battery → **TENSIO
+  Battery Monitor** (decisiones del usuario; `applicationId`
+  `com.emjapps.tensio`).
+- **Diseño:** línea visual del brand kit TENSIO; el home sigue el
+  mockup «Inicio» (gauge circular, pill, ETA, tarjetas, próximo aviso,
+  sesión, barra de5 pestañas). Resto de páginas: una a una.
 
 ## Principios
 
@@ -23,8 +31,8 @@ temperatura — también con la app cerrada.
 7. **Bilingüe:** ES/EN en todas las cadenas visibles.
 8. **Código abierto:** Apache-2.0 (ver `LICENSE`).
 
-> IGNIS battery informa y alerta; **no** controla el circuito de carga ni
-> promete protección física de la batería.
+> TENSIO Battery Monitor informa y alerta; **no** controla el circuito
+> de carga ni promete protección física de la batería.
 
 ## Compilación
 
@@ -46,7 +54,7 @@ adb install -r app\build\outputs\apk\debug\app-debug.apk
 ## Estructura
 
 ```
-app/src/main/java/com/emjapps/ignisbattery/   Código Kotlin (F1/F2)
+app/src/main/java/com/emjapps/tensio/       Código Kotlin (F1–F3)
 app/src/main/res/values/                      Cadenas ES (idioma por defecto)
 app/src/main/res/values-en/                   Cadenas EN
 docs/PRIVACIDAD.md                            Permisos y privacidad
@@ -58,13 +66,13 @@ evidencias/                                   Capturas y pruebas locales (no pub
 
 | Decisión | Valor |
 |---|---|
-| `applicationId` | `com.emjapps.ignisbattery` (nombre visible: **IGNIS battery**; antes Aurora Charge) |
+| `applicationId` | `com.emjapps.tensio` (nombre visible: **TENSIO Battery Monitor**) |
 | `minSdk` | 26 (Android 8.0) |
 | `targetSdk` | 36 |
 | `compileSdk` | 37 |
 | UI | Activities + XML (sin Compose) |
 | Permisos | Sin `INTERNET`; F2 añade `POST_NOTIFICATIONS` (runtime en 13+), `RECEIVE_BOOT_COMPLETED` y los del servicio en primer plano |
-| Icono | Pendiente: se usará el recurso original aprobado por el usuario |
+| Icono | ✅ Icono adaptativo del brand kit (T angular, `mipmap-anydpi-v26/v33`) |
 
 ## Estado de la pantalla
 
@@ -72,7 +80,15 @@ Pantalla única con la batería animada del spec `ChargingBattery v1.0`
 (vista `BatteryView`): relleno con el porcentaje real del sistema, rayo
 con glow solo al cargar, estado completo en verde al 100 %, porcentaje
 (42 sp), estado y fuente, tarjeta de datos del sensor (temperatura,
-salud, voltaje, tecnología), aviso honesto y crédito.
+salud, voltaje, tecnología), **resumen de alertas activas**, accesos a
+Ajustes y Privacidad, aviso honesto y crédito.
+
+## Ajustes (F3)
+
+Segunda pantalla con SeekBars de tope (50–100 %, default80), mínimo
+(5–50 %, default20) y temperatura (35–50 °C, default40), 6
+interruptores de alerta, **selector de idioma ES/EN** (la app tiene su
+propio idioma; no hay que cambiar el sistema) y auto-guardado.
 
 ## Fases
 
@@ -86,9 +102,30 @@ salud, voltaje, tecnología), aviso honesto y crédito.
   alertas funcionen con la app cerrada — Android 8+ no entrega
   `BATTERY_CHANGED` a receivers del manifiesto. 10 tests unitarios +
   batería de pruebas en dispositivo (ver informe F2).
-- **F3 — Interfaz:** pantalla de ajustes para tope, mínimo, temperatura
-  y toggles de alerta (los defaults ya gobiernan el motor), integración
-  con el diseño existente y capturas ES/EN.
+- **F3 — Interfaz** ✅ pantalla de ajustes (umbrales + interruptores +
+  idioma), resumen de alertas, accesos Ajustes/Privacidad, aviso de
+  permiso 13+, **renombre a TENSIO Battery Monitor**, identidad del
+  brand kit (Voltage Orange + icono adaptativo) y toggle ES/EN interno
+  (ver informe F3).
+- **F3b — Rediseño del home** ✅ home fiel al mockup TENSIO:
+  `RingGaugeView` (escala + arco semántico), pill de estado, ETA con
+  ritmo observado, tarjetas de temperatura/voltaje, próximo aviso,
+  sesión actual con historial local listo, y barra de5 pestañas
+  (Inicio/Ajustes reales; Historial/Alertas/Datos «próximamente»).
+ 12 tests nuevos de SessionTracker (ver informe F3b).
+- **F3c — Segunda variante de home** ✅ variante «Batería»
+  (hero con batería vertical + marcas, rejilla con **corriente
+  instantánea**, fuente y tarjeta de estimación) seleccionable desde
+  **Ajustes → Estilo de inicio** (Anillo/Batería) — ver informe F3c.
+- **Páginas del proyecto (una a una)** ✅ **Historial** (mockup
+  premium `05_history.svg`: resumen semanal + sesiones con anillo de
+  progreso) y **Alertas** (mockup premium «Smart Alerts»: **10 niveles
+  del10 % al100 % de10 en10**, próximo aviso, sonido/vibración) —
+  ver informes F3c/F3f. El motor de alertas evolucionó de tope/mínimo
+  al modelo de niveles por cruce.
+- **Páginas restantes:** Datos (agregados + lecturas detalladas).
+- **F4 — Personalización:** voz, historial avanzado
+  (solo funciones aprobadas), preferencias avanzadas.
 - **F4 — Personalización:** sonidos, vibración, preferencias y
   evaluación de voz/historial (solo lo aprobado).
 - **F5 — QA y release candidata:** pruebas en Pixel y Xiaomi, consumo,

@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.emjapps.ignisbattery"
+    namespace = "com.emjapps.tensio"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.emjapps.ignisbattery"
+        applicationId = "com.emjapps.tensio"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

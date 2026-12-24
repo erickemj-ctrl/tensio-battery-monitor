@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "IGNIS battery"
+rootProject.name = "TENSIO Battery Monitor"
 include(":app")

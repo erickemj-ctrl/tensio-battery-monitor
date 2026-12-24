@@ -3,11 +3,11 @@
     <!-- Tema oscuro propio (F1): fondo AMOLED puro (#000000) según el
          spec ChargingBattery v1.0. Sin Material Components: se usa
          DeviceDefault como en Aurora NotiVault. -->
-    <style name="Theme.Ignis" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+    <style name="Theme.Tensio" parent="@android:style/Theme.DeviceDefault.NoActionBar">
         <item name="android:windowBackground">@color/amoled_bg</item>
         <item name="android:statusBarColor">@color/amoled_bg</item>
         <item name="android:navigationBarColor">@color/amoled_bg</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:colorAccent">@color/aurora_accent</item>
+        <item name="android:colorAccent">@color/brand_orange</item>
     </style>
 </resources>

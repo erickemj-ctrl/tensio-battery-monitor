@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO · símbolo de marca para cabecera (brand kit svg/logo/simbolo.svg)
+     La T angular de dos conductores con degradado ámbar→naranja.
+     Coordenadas SVG transformadas: translate(6,6). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="32dp" android:height="32dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:pathData="M14,22 L94,22 L82,40 L62,40 L42,94 L21,94 L41,40 L14,40 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="14" android:startY="22"
+                android:endX="82" android:endY="94"
+                android:startColor="#FFB547" android:endColor="#FF7A24" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M67,51 L87,51 L71,94 L51,94 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="51" android:startY="51"
+                android:endX="71" android:endY="94"
+                android:startColor="#FFB547" android:endColor="#FF7A24" />
+        </aapt:attr>
+    </path>
+</vector>

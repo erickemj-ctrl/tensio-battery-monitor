@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- IGNIS battery — manifiesto (F1/F2)
+<!-- TENSIO Battery Monitor — manifiesto (F1/F2/F3)
      SIN PERMISOS de red: no se declara INTERNET. allowBackup=false.
      Sin cuentas, sin backend, sin telemetría.
      F2: POST_NOTIFICATIONS (solo Android 13+; se solicita en runtime
@@ -19,20 +19,43 @@
 
     <application
         android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Ignis">
+        android:theme="@style/Theme.Tensio">
 
         <!-- F1: pantalla única con el estado de batería informado por Android -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.Ignis">
+            android:theme="@style/Theme.Tensio">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- F3: ajustes de umbrales y alertas (segunda pantalla) -->
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F3d: pestaña Historial (sesiones de carga locales) -->
+        <activity
+            android:name=".HistoryActivity"
+            android:exported="false"
+            android:label="@string/tab_history"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F3e: pestaña Alertas (niveles10..100 de10 en10) -->
+        <activity
+            android:name=".AlertsActivity"
+            android:exported="false"
+            android:label="@string/tab_alerts"
+            android:theme="@style/Theme.Tensio" />
 
         <!-- F2: servicio en primer plano (aprobado por el usuario).
              Android 8+ no entrega BATTERY_CHANGED a receivers del

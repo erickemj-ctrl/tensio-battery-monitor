@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO Battery Monitor — pantalla de ajustes (F3)
+     Umbrales con SeekBar (auto-guardado) e interruptores por alerta.
+     Diseño oscuro consistente con la pantalla principal. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/amoled_bg"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="32dp">
+
+        <!-- Cabecera: volver + título -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="?android:attr/selectableItemBackground"
+                android:padding="8dp"
+                android:text="@string/settings_back"
+                android:textColor="@color/battery_text_muted"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:gravity="center"
+                android:text="@string/settings_title"
+                android:textColor="@color/brand_orange"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.06" />
+        </LinearLayout>
+
+        <!-- Umbrales -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/settings_thresholds"
+            android:textColor="@color/brand_orange"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- Tope de carga -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_target"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_target_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/brand_orange"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="80 %"
+                    xmlns:tools="http://schemas.android.com/tools" />
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seek_target"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:min="50"
+                android:max="100"
+                android:progress="80"
+                android:progressTint="@color/brand_orange"
+                android:thumbTint="@color/brand_orange" />
+        </LinearLayout>
+
+        <!-- Mínimo de batería -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_low"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_low_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/brand_orange"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="20 %"
+                    xmlns:tools="http://schemas.android.com/tools" />
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seek_low"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:min="5"
+                android:max="50"
+                android:progress="20"
+                android:progressTint="@color/brand_orange"
+                android:thumbTint="@color/brand_orange" />
+        </LinearLayout>
+
+        <!-- Umbral de temperatura -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/label_temp"
+                    android:textColor="@color/aurora_text"
+                    android:textSize="15sp" />
+                <TextView
+                    android:id="@+id/tv_temp_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/brand_orange"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    tools:text="40 °C"
+                    xmlns:tools="http://schemas.android.com/tools" />
+            </LinearLayout>
+            <SeekBar
+                android:id="@+id/seek_temp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:min="35"
+                android:max="50"
+                android:progress="40"
+                android:progressTint="@color/brand_orange"
+                android:thumbTint="@color/brand_orange" />
+        </LinearLayout>
+
+        <!-- Alertas -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/settings_alerts"
+            android:textColor="@color/brand_orange"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Switch
+            android:id="@+id/switch_target"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_target"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <Switch
+            android:id="@+id/switch_low"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_low"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <Switch
+            android:id="@+id/switch_full"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_full"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <Switch
+            android:id="@+id/switch_plug"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_plug"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <Switch
+            android:id="@+id/switch_unplug"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_unplug"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <Switch
+            android:id="@+id/switch_temp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="@string/switch_temp"
+            android:textColor="@color/aurora_text"
+            android:textSize="15sp"
+            android:trackTint="@color/battery_border"
+            android:thumbTint="@color/brand_orange" />
+
+        <!-- F3: idioma de la app (ES/EN) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:text="@string/settings_language"
+            android:textColor="@color/brand_orange"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_lang_es"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/lang_es"
+                android:textColor="@color/aurora_muted"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_lang_en"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_button"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/lang_en"
+                android:textColor="@color/aurora_muted"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Estilo del home (variante Anillo / Batería) -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/settings_home_style"
+            android:textColor="@color/brand_orange"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btn_style_ring"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_button"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/style_ring"
+                android:textColor="@color/aurora_muted"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btn_style_battery"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:background="@drawable/bg_button"
+                android:paddingStart="28dp"
+                android:paddingEnd="28dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:text="@string/style_battery"
+                android:textColor="@color/aurora_muted"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- F3: privacidad (movida desde el home) -->
+        <TextView
+            android:id="@+id/btn_privacy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/bg_button"
+            android:padding="14dp"
+            android:gravity="center_vertical"
+            android:text="@string/btn_privacy"
+            android:textColor="@color/battery_text_muted"
+            android:textSize="15sp"
+            android:drawableStart="@drawable/ic_privacy"
+            android:drawablePadding="10dp"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <!-- Crédito -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/footer_credit"
+            android:textColor="@color/aurora_muted"
+            android:textSize="12sp"
+            android:alpha="0.8" />
+    </LinearLayout>
+</ScrollView>

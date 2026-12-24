@@ -11,6 +11,23 @@
 
     <!-- Paleta del spec ChargingBattery v1.0 -->
     <color name="amoled_bg">#000000</color>
+    <!-- TENSIO · Identidad visual: acento de marca -->
+    <color name="brand_orange">#FF7A24</color>
+    <!-- Home (mockup): pista y marcas del gauge + pestaña activa -->
+    <color name="ring_track">#1F252B</color>
+    <color name="ring_tick">#39414A</color>
+    <!-- Kit premium: navegación champagne/grafito -->
+    <color name="nav_active_amber">#F2CA81</color>
+    <color name="nav_active_bg">#362A1A</color>
+    <color name="nav_bg">#111416</color>
+    <color name="nav_border">#303437</color>
+    <color name="hist_accent">#E9BD77</color>
+    <color name="hist_icon_bg">#101316</color>
+    <color name="hist_icon_border">#303538</color>
+    <color name="hist_ring_bg">#090C0D</color>
+    <color name="hist_ring_border">#2B3033</color>
+    <color name="text_primary">#F6F5F1</color>
+    <color name="brand_surface2">#1F252B</color>
     <color name="battery_border">#30343B</color>
     <color name="battery_surface">#15191D</color>
     <color name="battery_fill_primary">#19D3A2</color>

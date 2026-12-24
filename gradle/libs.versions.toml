@@ -1,8 +1,8 @@
 # ============================================================
-# IGNIS battery — Catálogo de versiones
+# TENSIO Battery Monitor — Catálogo de versiones
 # F1: mínimo real. Mismo stack verificado en la familia Aurora
 # (AGP 9.5.3 / Kotlin 2.4.21 / Gradle 9.6.0 / JDK 21).
-# Sin red: IGNIS battery NO declara INTERNET.
+# Sin red: TENSIO Battery Monitor NO declara INTERNET.
 # ============================================================
 
 [versions]

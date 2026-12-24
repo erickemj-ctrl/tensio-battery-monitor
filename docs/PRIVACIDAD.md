@@ -1,10 +1,10 @@
-# Privacidad — IGNIS battery
+# Privacidad — TENSIO Battery Monitor
 
 **Última revisión:** 2026-12-23 (F1/F2)
 
 ## Texto para el usuario
 
-> IGNIS battery consulta el estado de batería que Android proporciona al
+> TENSIO Battery Monitor consulta el estado de batería que Android proporciona al
 > teléfono para mostrar información y generar las alertas que configures.
 > Tus preferencias y, si activas el historial, tus registros permanecen en
 > este dispositivo. La aplicación no necesita una cuenta ni conexión a
@@ -28,7 +28,7 @@ Comprobación: `aapt dump permissions` muestra `POST_NOTIFICATIONS`,
 interno `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (generado por
 androidx). No hay permisos de ubicación, red ni especiales. La app no
 declara `INTERNET`.
-Paquete: `com.emjapps.ignisbattery`.
+Paquete: `com.emjapps.tensio`.
 
 ## Canales de notificación (F2)
 
@@ -44,7 +44,7 @@ notificaciones de la app, el motor no intenta notificar.
 las alertas funcionen con la pantalla apagada y la app cerrada: Android 8+
 no entrega `ACTION_BATTERY_CHANGED` a receivers declarados en el
 manifiesto, y un receiver en código muere con el proceso. Muestra una
-**notificación permanente de baja prioridad** —«IGNIS battery · Vigilando
+**notificación permanente de baja prioridad** —«TENSIO Battery Monitor · Vigilando
 el estado de la batería para emitir alertas»— sin sonido ni cabezal. No
 hace polling: solo reacciona a eventos del sistema. **No se transmite
 ningún dato**: el servicio solo lee el estado local de batería.
