@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO · atajos del icono (long-press en el launcher) -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <shortcut
+        android:shortcutId="shortcut_temperature"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/temp_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.emjapps.tensio"
+            android:targetClass="com.emjapps.tensio.TemperatureActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_timeline"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/timeline_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.emjapps.tensio"
+            android:targetClass="com.emjapps.tensio.TimelineActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="shortcut_widgets"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/widgets_gallery_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.emjapps.tensio"
+            android:targetClass="com.emjapps.tensio.WidgetsActivity" />
+    </shortcut>
+</shortcuts>

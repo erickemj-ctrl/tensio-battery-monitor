@@ -280,6 +280,20 @@ Dos pantallas de detalle nuevas, abribles desde el home:
    vibración): los 14 avisos del SOUND_KIT con Play + prueba de
    vibración. Ver `F5_sonidos_EN`.
    - Dependencia `org.json:json` para tests JVM (JSON real en tests).
+1r. **Retoques finales pre-QA**:
+   - **Versión consistente**: `versionName = 1.0` y la pantalla Acerca
+   de lee la versión **dinámica** de la APK (ya no puede desincronizarse).
+   - **Atajos de app** (`res/xml/shortcuts.xml`): long-press en el
+   icono → Temperatura · Línea de tiempo · Widgets (verificados con
+   `cmd shortcut`).
+   - **Auditoría ES/EN**: paridad completa de traducciones (0 claves
+   faltantes en ambos idiomas).
+   - **Limpieza**: `bg_dial.xml` sin uso, import Toast suelto y
+   `about_text` obsoleto, eliminados.
+   - **Accesibilidad**: descripciones de contenido en los indicadores
+   nuevos (Cápsula/Círculo).
+   - **Sonido del splash** como jingle de marca (suena al abrir la app
+   aunque el modo nocturno esté activo — acción explícita del usuario).
 2. **Hueco inferior relleno**: tarjeta «Próximo aviso» (nivel + estado,
    abre Alertas… en la práctica muestra el dato y sirve de resumen),
    tarjeta «Sesión actual» (minutos · +puntos) con «Ver detalle» →

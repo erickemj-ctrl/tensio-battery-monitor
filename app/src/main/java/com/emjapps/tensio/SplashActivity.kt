@@ -40,8 +40,9 @@ class SplashActivity : Activity() {
         tagline.animate().alpha(1f).setStartDelay(450).setDuration(450).start()
         rule.animate().alpha(1f).setStartDelay(650).setDuration(450).start()
 
-        // Sonido de inicio del kit (silencio en modo nocturno)
-        UiSounds.playRaw(this, R.raw.app_startup, 0.35f)
+        // Sonido de inicio del kit (jingle de marca: suena al abrir,
+        // aunque haya modo nocturno — es una acción explícita del usuario)
+        UiSounds.playRaw(this, R.raw.app_startup, 0.35f, force = true)
 
         Handler(Looper.getMainLooper()).postDelayed({
             if (!isFinishing) {

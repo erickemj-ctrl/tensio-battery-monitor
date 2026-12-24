@@ -342,11 +342,11 @@
     <string name="delete_confirm_title">Delete history?</string>
     <string name="delete_confirm_msg">All saved sessions will be removed from this device. This cannot be undone.</string>
     <string name="delete_done">History deleted</string>
-    <string name="about_text">TENSIO Battery Monitor · version 0.1.0 (concept)\nDesigned by EMJ Apps.\n\nLocal and private app: no accounts, no tracking, no internet connection.\nApache-2.0 license.</string>
 
     <!-- Acerca de (mockup «Acerca de») -->
     <string name="about_title">About TENSIO</string>
     <string name="about_version">VERSION 1.0</string>
+    <string name="about_version_fmt">VERSION %1$s</string>
     <string name="about_tagline">Energy under control.</string>
     <string name="about_privacy_title">Privacy by design</string>
     <string name="about_privacy_1">No ads · No accounts</string>

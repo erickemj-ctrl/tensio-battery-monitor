@@ -342,11 +342,11 @@
     <string name="delete_confirm_title">¿Borrar el historial?</string>
     <string name="delete_confirm_msg">Se eliminarán todas las sesiones guardadas de este dispositivo. Esta acción no se puede deshacer.</string>
     <string name="delete_done">Historial borrado</string>
-    <string name="about_text">TENSIO Battery Monitor · versión 0.1.0 (conceptual)\nDesigned by EMJ Apps.\n\nAplicación local y privada: sin cuentas, sin rastreo y sin conexión a Internet.\nLicencia Apache-2.0.</string>
 
     <!-- Acerca de (mockup «Acerca de») -->
     <string name="about_title">Acerca de TENSIO</string>
     <string name="about_version">VERSIÓN 1.0</string>
+    <string name="about_version_fmt">VERSIÓN %1$s</string>
     <string name="about_tagline">Tu energía bajo control.</string>
     <string name="about_privacy_title">Privacidad por diseño</string>
     <string name="about_privacy_1">Sin publicidad · Sin cuentas</string>

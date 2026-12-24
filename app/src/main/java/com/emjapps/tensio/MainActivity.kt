@@ -294,6 +294,8 @@ class MainActivity : Activity() {
         // Variante «Batería»: batería vertical + etiquetas del hero
         batteryViewB.setLevel(percent, charging, full)
         batteryViewB.contentDescription = ringGauge.contentDescription
+        capsuleGauge.contentDescription = ringGauge.contentDescription
+        circleGauge.contentDescription = ringGauge.contentDescription
         heroPercent.text = tvGaugePercent.text
         batteryPercentB.text = tvGaugePercent.text
 

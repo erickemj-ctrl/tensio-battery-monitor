@@ -20,5 +20,12 @@ class AboutActivity : Activity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_about)
         findViewById<TextView>(R.id.btn_back).setOnClickListener { finish() }
+
+        // Versión real de la APK (consistente siempre)
+        val version = runCatching {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        }.getOrDefault("1.0")
+        findViewById<TextView>(R.id.tv_about_version).text =
+            getString(R.string.about_version_fmt, version)
     }
 }
