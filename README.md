@@ -1,4 +1,11 @@
-# TENSIO Battery Monitor
+# TENSIO Battery Monitor — Tu energía bajo control
+
+[![Web](https://img.shields.io/badge/Web-TENSIO%20Oficial-e79b77?style=flat-square)](https://erickemj-ctrl.github.io/tensio-battery-monitor/)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Us-29b6d8?style=flat-square)](https://ko-fi.com/emjapps)
+[![Tests](https://img.shields.io/badge/Tests-38%20en%20verde-42d66b?style=flat-square)](docs/informes)
+[![License](https://img.shields.io/badge/License-Apache%202.0-282d30?style=flat-square)](LICENSE)
+
+**Web oficial:** https://erickemj-ctrl.github.io/tensio-battery-monitor/ · **Apoya:** https://ko-fi.com/emjapps
 
 **Tu energía bajo control.**
 
