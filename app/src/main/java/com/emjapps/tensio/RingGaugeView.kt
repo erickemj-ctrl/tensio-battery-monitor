@@ -385,12 +385,14 @@ class RingGaugeView @JvmOverloads constructor(
         if (style == "fluid") {
             val clip = Path().apply { addCircle(cx, cy, innerR, Path.Direction.CW) }
             val surfaceY = (cy + innerR) - 2 * innerR * (shownLevel / 100f)
+            val texPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 38 }
             FluidFx.draw(
                 canvas, clip,
                 cx - innerR, cx + innerR, surfaceY, cy + innerR,
                 fluidPhase, dp(5f),
                 fluidPaint, fluidCrestPaint, fluidBubblePaint,
-                charging && !full
+                charging && !full,
+                FluidFx.texture(context), texPaint
             )
         }
 

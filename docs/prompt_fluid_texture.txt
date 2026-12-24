@@ -1,0 +1,25 @@
+# Prompt para generar la textura de fluido (opcional)
+
+Genera esta imagen con ChatGPT (DALL·E / GPT Image) y guárdala en:
+
+    app\src\main\res\drawable-nodpi\fluid_texture.png
+
+La app la detecta sola y la superpone en todas las superficies fluidas
+(batería fluida, círculo fluido del home y widgets, cápsula fluida).
+
+------------------------------------------------------------------
+PROMPT (cópialo tal cual):
+
+Genera una imagen PNG cuadrada de 1024×1024 px: textura de caústicas
+de agua estilo AMOLED premium. Fondo negro puro (#000000), ondas de
+agua luminosas muy sutiles en cian (#29B6D8) y blanco, con opacidad
+baja (15–25 %), distribuidas en bandas horizontales. Patrón continuo
+horizontalmente (repetible en X sin costura visible). Minimalista,
+oscuro, sin objetos, sin texto, sin colores cálidos ni reflejos
+fuertes. Pensado para animación de líquido dentro de una batería.
+
+------------------------------------------------------------------
+NOTAS:
+- Nombre exacto del fichero: fluid_texture.png
+- Tamaño recomendado: 1024×1024 (se escala solo)
+- Si no la añades, la app funciona igual (la textura es opcional)

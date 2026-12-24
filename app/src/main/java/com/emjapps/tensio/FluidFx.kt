@@ -7,6 +7,7 @@
 // rojo ≤29 %.
 package com.emjapps.tensio
 
+import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
@@ -16,6 +17,22 @@ import kotlin.math.PI
 import kotlin.math.sin
 
 object FluidFx {
+
+    // Textura opcional (fluid_texture.png si se aporta al proyecto)
+    private var textureCache: Bitmap? = null
+    private var textureLoaded = false
+
+    /** Carga fluid_texture una sola vez; null si no existe. */
+    fun texture(ctx: Context): Bitmap? {
+        if (!textureLoaded) {
+            textureLoaded = true
+            val id = ctx.resources.getIdentifier("fluid_texture", "drawable", ctx.packageName)
+            textureCache =
+                if (id == 0) null
+                else android.graphics.BitmapFactory.decodeResource(ctx.resources, id)
+        }
+        return textureCache
+    }
 
     /** Paleta de estados del fluido. */
     fun colorFor(

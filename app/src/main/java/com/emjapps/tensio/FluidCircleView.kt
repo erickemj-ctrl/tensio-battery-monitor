@@ -136,9 +136,11 @@ class FluidCircleView @JvmOverloads constructor(
         // Fluido recortado al círculo
         val clip = Path().apply { addCircle(cx, cy, r, Path.Direction.CW) }
         val surfaceY = (cy + r) - 2 * r * shownLevel / 100f
+        val texPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 38 }
         FluidFx.draw(
             canvas, clip, cx - r, cx + r, surfaceY, cy + r,
-            phase, dp(5f), bodyPaint, crestPaint, bubblePaint, charging && !full
+            phase, dp(5f), bodyPaint, crestPaint, bubblePaint, charging && !full,
+            FluidFx.texture(context), texPaint
         )
 
         canvas.drawCircle(cx, cy, r, strokePaint)

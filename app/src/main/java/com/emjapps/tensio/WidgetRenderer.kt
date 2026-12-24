@@ -305,9 +305,11 @@ object WidgetRenderer {
         }
         val clip = Path().apply { addCircle(cx, cy, r, Path.Direction.CW) }
         val surfaceY = (cy + r) - 2 * r * level.coerceIn(0, 100) / 100f
+        val texPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 38 }
         FluidFx.draw(
             c, clip, cx - r, cx + r, surfaceY, cy + r,
-            0.9f, dp(ctx, 5f), body, crest, bubbles, charging && !full
+            0.9f, dp(ctx, 5f), body, crest, bubbles, charging && !full,
+            FluidFx.texture(ctx), texPaint
         )
 
         // Borde sutil
@@ -442,9 +444,11 @@ object WidgetRenderer {
         val fillW = rect.width() * level.coerceIn(0, 100) / 100f
         if (fillW > 1f) {
             val surfaceY = top + pillH / 2f
+            val texPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 38 }
             FluidFx.draw(
                 c, clip, 0f, fillW, surfaceY, top + pillH,
-                0.6f, dp(ctx, 3f), body, crest, bubbles, charging && !full
+                0.6f, dp(ctx, 3f), body, crest, bubbles, charging && !full,
+                FluidFx.texture(ctx), texPaint
             )
         }
 
