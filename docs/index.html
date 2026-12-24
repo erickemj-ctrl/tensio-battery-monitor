@@ -4,9 +4,53 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TENSIO Battery Monitor — Tu energía bajo control</title>
-<meta name="description" content="TENSIO Battery Monitor: app premium para monitorear la batería de tu Android. Privacidad total, alertas inteligentes, widgets y un lenguaje visual impecable." />
+<meta name="description" content="TENSIO Battery Monitor: app premium para monitorear la batería de tu Android. Privacidad total, alertas inteligentes, 9 widgets y voz asistente. Descarga gratis el APK." />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href="https://erickemj-ctrl.github.io/tensio-battery-monitor/" />
+<link rel="alternate" hreflang="es" href="https://erickemj-ctrl.github.io/tensio-battery-monitor/" />
+<link rel="alternate" hreflang="x-default" href="https://erickemj-ctrl.github.io/tensio-battery-monitor/" />
+
+<!-- Favicons -->
 <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="assets/logos/favicon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="assets/logos/apple-touch-icon.png" />
+<link rel="manifest" href="site.webmanifest" />
+
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="TENSIO Battery Monitor" />
+<meta property="og:url" content="https://erickemj-ctrl.github.io/tensio-battery-monitor/" />
+<meta property="og:title" content="TENSIO Battery Monitor — Tu energía bajo control" />
+<meta property="og:description" content="App premium para monitorear la batería de tu Android: alertas inteligentes, 9 widgets y voz asistente. Sin cuentas, sin rastreo, sin internet." />
+<meta property="og:image" content="https://erickemj-ctrl.github.io/tensio-battery-monitor/assets/og_tensio.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="TENSIO Battery Monitor — Tu energía bajo control" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="TENSIO Battery Monitor — Tu energía bajo control" />
+<meta name="twitter:description" content="App premium para monitorear la batería: alertas inteligentes, 9 widgets y voz asistente. Sin cuentas, sin rastreo, sin internet." />
+<meta name="twitter:image" content="https://erickemj-ctrl.github.io/tensio-battery-monitor/assets/og_tensio.png" />
+
 <link rel="stylesheet" href="styles.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TENSIO Battery Monitor",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "UtilitiesApplication",
+  "url": "https://erickemj-ctrl.github.io/tensio-battery-monitor/",
+  "downloadUrl": "https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk",
+  "softwareVersion": "1.0",
+  "fileSize": "9MB",
+  "releaseNotes": "https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/tag/v1.0",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Organization", "name": "EMJ Apps" }
+}
+</script>
 </head>
 <body>
 
@@ -15,7 +59,7 @@
 <header id="header">
   <div class="wrap nav">
     <a class="brand" href="#top">
-      <img src="assets/logos/monogram.svg" alt="TENSIO" />
+      <img src="assets/logos/monogram.svg" alt="TENSIO" width="32" height="32" />
       <span>TENSIO</span>
     </a>
     <nav class="nav-links">
@@ -23,9 +67,10 @@
       <a href="#diseno" data-es="Diseño" data-en="Design">Diseño</a>
       <a href="#widgets" data-es="Widgets" data-en="Widgets">Widgets</a>
       <a href="#capturas" data-es="Capturas" data-en="Screens">Capturas</a>
+      <a href="#descarga" data-es="Descarga" data-en="Download">Descarga</a>
       <a href="#privacidad" data-es="Privacidad" data-en="Privacy">Privacidad</a>
     </nav>
-    <a class="btn btn-gold" style="padding:8px 18px;font-size:12.5px" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Apóyanos ☕" data-en="Support us ☕">Apóyanos ☕</a>
+    <a class="btn btn-gold" style="padding:8px 18px;font-size:12.5px" href="#descarga" data-es="Descargar ⬇" data-en="Download ⬇">Descargar ⬇</a>
     <button class="lang-btn" id="langToggle">EN</button>
   </div>
 </header>
@@ -39,17 +84,19 @@
     <div class="float-chip chip-2"><span class="dot" style="background:var(--champagne);box-shadow:0 0 12px var(--champagne)"></span><b data-es="Aviso al 85%" data-en="Alert at 85%">Aviso al 85%</b></div>
     <div class="float-chip chip-3"><span class="dot" style="background:var(--green);box-shadow:0 0 12px var(--green)"></span><b>100%</b> · <span data-es="completa" data-en="complete">completa</span></div>
     <div class="wrap">
-      <img class="hero-logo" src="assets/logos/logo_principal_dark.svg" alt="TENSIO" />
-      <h1>TENSIO</h1>
-      <p class="tag" data-es="Tu energía bajo control." data-en="Energy under control.">Tu energía bajo control.</p>
+      <img class="hero-logo" src="assets/logos/logo_principal_dark.svg" alt="TENSIO — Tu energía bajo control" width="420" height="138" />
+      <h1 class="tag" data-es="Tu energía bajo control." data-en="Energy under control.">Tu energía bajo control.</h1>
       <p class="sub" data-es="App premium para monitorear la batería de tu Android: alertas inteligentes, widgets, voces asistentes y un lenguaje visual impecable — sin cuentas, sin rastreo, sin internet."
          data-en="A premium Android battery monitor: smart alerts, widgets, assistant voices and a flawless visual language — no accounts, no tracking, no internet.">
         App premium para monitorear la batería de tu Android: alertas inteligentes, widgets, voces asistentes y un lenguaje visual impecable — sin cuentas, sin rastreo, sin internet.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#capturas" data-es="Ver la app" data-en="See the app">Ver la app</a>
+        <a class="btn btn-gold" href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk" data-es="Descargar gratis ⬇" data-en="Download free ⬇">Descargar gratis ⬇</a>
         <a class="btn btn-ghost" href="#features" data-es="Descubrir funciones" data-en="Explore features">Descubrir funciones</a>
         <a class="btn btn-ghost" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Invítame un café ☕" data-en="Buy me a coffee ☕">Invítame un café ☕</a>
       </div>
+      <p class="trust" data-es="Gratis · Android 8.0+ · 9 MB · APK firmado · Sin permiso de red"
+         data-en="Free · Android 8.0+ · 9 MB · Signed APK · No network permission">Gratis · Android 8.0+ · 9 MB · APK firmado · Sin permiso de red</p>
+      <img class="hero-shot" src="assets/preview/app_overview.png" alt="TENSIO Battery Monitor — pantallas de la app" width="1510" height="1480" fetchpriority="high" />
       <div class="stats">
         <div class="stat"><b data-count="9">0</b><span data-es="widgets" data-en="widgets">widgets</span></div>
         <div class="stat"><b data-count="4">0</b><span data-es="estilos de indicador" data-en="indicator styles">estilos de indicador</span></div>
@@ -59,14 +106,39 @@
     </div>
   </section>
 
+  <!-- PRUEBA SOCIAL (en vivo desde GitHub) -->
+  <section class="proof-sec">
+    <div class="wrap proof">
+      <div class="proof-item">
+        <b id="statDownloads">—</b>
+        <span data-es="descargas del APK" data-en="APK downloads">descargas del APK</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <b id="statStars">—</b>
+        <span data-es="estrellas en GitHub" data-en="stars on GitHub">estrellas en GitHub</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <img id="statVisits" src="https://api.visitorbadge.io/api/combined?path=erickemj-ctrl.github.io%2Ftensio-battery-monitor&label=Visitas&labelColor=282d30&textColor=9aa3aa&countColor=f2ca81" alt="Visitas a esta página" height="30" loading="lazy" />
+        <span data-es="visitas a esta página" data-en="visits to this page">visitas a esta página</span>
+      </div>
+      <div class="proof-divider"></div>
+      <div class="proof-item">
+        <b data-count="38">0</b>
+        <span data-es="tests en verde" data-en="tests green">tests en verde</span>
+      </div>
+    </div>
+  </section>
+
   <!-- MARQUEE -->
   <div class="marquee">
     <div class="marquee-track" id="marquee">
-      <img src="assets/icons/battery_amber.svg" alt="" /><img src="assets/icons/charging_amber.svg" alt="" />
-      <img src="assets/icons/temperature_amber.svg" alt="" /><img src="assets/icons/alerts_amber.svg" alt="" />
-      <img src="assets/icons/widget_amber.svg" alt="" /><img src="assets/icons/voice_amber.svg" alt="" />
-      <img src="assets/icons/voltage_amber.svg" alt="" /><img src="assets/icons/statistics_amber.svg" alt="" />
-      <img src="assets/icons/clock_amber.svg" alt="" /><img src="assets/icons/privacy_amber.svg" alt="" />
+      <img src="assets/icons/battery_amber.svg" alt="" width="26" height="26" /><img src="assets/icons/charging_amber.svg" alt="" width="26" height="26" />
+      <img src="assets/icons/temperature_amber.svg" alt="" width="26" height="26" /><img src="assets/icons/alerts_amber.svg" alt="" width="26" height="26" />
+      <img src="assets/icons/widget_amber.svg" alt="" width="26" height="26" /><img src="assets/icons/voice_amber.svg" alt="" width="26" height="26" />
+      <img src="assets/icons/voltage_amber.svg" alt="" width="26" height="26" /><img src="assets/icons/statistics_amber.svg" alt="" width="26" height="26" />
+      <img src="assets/icons/clock_amber.svg" alt="" width="26" height="26" /><img src="assets/icons/privacy_amber.svg" alt="" width="26" height="26" />
     </div>
   </div>
 
@@ -78,15 +150,15 @@
       <p class="lead reveal" data-es="Diseñado con el brand kit premium de TENSIO y probado en dispositivos reales (Xiaomi y Pixel)."
          data-en="Built with the TENSIO premium brand kit and tested on real devices (Xiaomi and Pixel).">Diseñado con el brand kit premium de TENSIO y probado en dispositivos reales (Xiaomi y Pixel).</p>
       <div class="grid grid-3">
-        <div class="card reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" /><h3 data-es="Privacidad total" data-en="Total privacy">Privacidad total</h3><p data-es="Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo." data-en="No accounts, no analytics, no internet. Everything stays on your device.">Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/alerts.svg" alt="" /><h3 data-es="Alertas inteligentes" data-en="Smart alerts">Alertas inteligentes</h3><p data-es="10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla." data-en="10 configurable levels, temperature, full charge and connection — with a popup over any screen.">10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/voice.svg" alt="" /><h3 data-es="Voz asistente" data-en="Assistant voice">Voz asistente</h3><p data-es="Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable." data-en="Sarah and James announce every alert in Spanish and English, with a configurable greeting.">Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/widget.svg" alt="" /><h3 data-es="9 widgets" data-en="9 widgets">9 widgets</h3><p data-es="Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables." data-en="Dial, battery, capsule, fluid circle, temperature, status panel… with previews and resizable.">Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/battery.svg" alt="" /><h3 data-es="Estilos animados" data-en="Animated styles">Estilos animados</h3><p data-es="Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste." data-en="Neon, segmented and fluids with caustics texture. Pick your favorite indicator.">Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/notifications_off.svg" alt="" /><h3 data-es="Funciona en silencio" data-en="Works on silent">Funciona en silencio</h3><p data-es="El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos." data-en="The visual popup alerts you even with sounds off or the phone on silent.">El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/temperature.svg" alt="" /><h3 data-es="Temperatura y salud" data-en="Temperature & health">Temperatura y salud</h3><p data-es="Evolución en vivo, pico marcado, ciclos de carga y apps más activas." data-en="Live evolution, marked peak, charge cycles and most active apps.">Evolución en vivo, pico marcado, ciclos de carga y apps más activas.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/statistics.svg" alt="" /><h3 data-es="Datos reales" data-en="Real data">Datos reales</h3><p data-es="Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo." data-en="Session history, timeline and statistics — always with real device data.">Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo.</p></div>
-        <div class="card reveal"><img class="ic" src="assets/icons/sound.svg" alt="" /><h3 data-es="Sonidos premium" data-en="Premium sounds">Sonidos premium</h3><p data-es="Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento." data-en="TENSIO sound kit with a built-in tester: choose how each event sounds.">Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" width="36" height="36" /><h3 data-es="Privacidad total" data-en="Total privacy">Privacidad total</h3><p data-es="Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo." data-en="No accounts, no analytics, no internet. Everything stays on your device.">Sin cuentas, sin analítica, sin internet. Todo se guarda en tu dispositivo.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/alerts.svg" alt="" width="36" height="36" /><h3 data-es="Alertas inteligentes" data-en="Smart alerts">Alertas inteligentes</h3><p data-es="10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla." data-en="10 configurable levels, temperature, full charge and connection — with a popup over any screen.">10 niveles configurables, temperatura, carga completa y conexión — con popup sobre cualquier pantalla.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/voice.svg" alt="" width="36" height="36" /><h3 data-es="Voz asistente" data-en="Assistant voice">Voz asistente</h3><p data-es="Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable." data-en="Sarah and James announce every alert in Spanish and English, with a configurable greeting.">Sarah y James te anuncian cada alerta en español e inglés, con saludo configurable.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/widget.svg" alt="" width="36" height="36" /><h3 data-es="9 widgets" data-en="9 widgets">9 widgets</h3><p data-es="Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables." data-en="Dial, battery, capsule, fluid circle, temperature, status panel… with previews and resizable.">Dial, batería, cápsula, círculo fluido, temperatura, panel de estado… con vista previa y redimensionables.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/battery.svg" alt="" width="36" height="36" /><h3 data-es="Estilos animados" data-en="Animated styles">Estilos animados</h3><p data-es="Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste." data-en="Neon, segmented and fluids with caustics texture. Pick your favorite indicator.">Neón, segmentado y fluidos con textura de caústicas. Elige el indicador que más te guste.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/notifications_off.svg" alt="" width="36" height="36" /><h3 data-es="Funciona en silencio" data-en="Works on silent">Funciona en silencio</h3><p data-es="El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos." data-en="The visual popup alerts you even with sounds off or the phone on silent.">El popup visual te avisa aunque tengas el teléfono en silencio o sin sonidos.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/temperature.svg" alt="" width="36" height="36" /><h3 data-es="Temperatura y salud" data-en="Temperature & health">Temperatura y salud</h3><p data-es="Evolución en vivo, pico marcado, ciclos de carga y apps más activas." data-en="Live evolution, marked peak, charge cycles and most active apps.">Evolución en vivo, pico marcado, ciclos de carga y apps más activas.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/statistics.svg" alt="" width="36" height="36" /><h3 data-es="Datos reales" data-en="Real data">Datos reales</h3><p data-es="Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo." data-en="Session history, timeline and statistics — always with real device data.">Historial de sesiones, línea de tiempo y estadísticas — siempre con datos del dispositivo.</p></div>
+        <div class="card reveal"><img class="ic" src="assets/icons/sound.svg" alt="" width="36" height="36" /><h3 data-es="Sonidos premium" data-en="Premium sounds">Sonidos premium</h3><p data-es="Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento." data-en="TENSIO sound kit with a built-in tester: choose how each event sounds.">Kit de sonido TENSIO con probador integrado: elige cómo suena cada evento.</p></div>
       </div>
     </div>
   </section>
@@ -107,13 +179,13 @@
           <span class="pill"><b data-es="Umbral" data-en="Threshold">Umbral</b> 81–99%</span>
           <span class="pill"><b data-es="Completa" data-en="Complete">Completa</b> 100%</span>
         </div>
-        <div class="fluid-demo reveal">
+        <div class="fluid-demo reveal" aria-hidden="true">
           <div class="wave"></div>
           <div class="wave w2"></div>
           <div class="label"><b>75%</b><span>BATERÍA</span></div>
         </div>
       </div>
-      <img class="reveal" src="assets/preview/battery_states.png" alt="Estados de carga" style="border-radius:18px;border:1px solid #282d30" />
+      <img class="reveal" src="assets/preview/battery_states.png" alt="Estados de carga de TENSIO: crítica, baja, intermedia, avanzada, umbral y completa" width="1440" height="1050" loading="lazy" style="border-radius:18px;border:1px solid #282d30" />
     </div>
   </section>
 
@@ -125,14 +197,14 @@
       <p class="lead reveal" data-es="Cada pantalla sigue el brand kit premium: AMOLED negro, acentos champagne y datos siempre reales."
          data-en="Every screen follows the premium brand kit: AMOLED black, champagne accents and always-real data.">Cada pantalla sigue el brand kit premium: AMOLED negro, acentos champagne y datos siempre reales.</p>
       <div class="showcase">
-        <div class="shot reveal"><img src="assets/mockups/01_splash.png" alt="Splash" /><div class="cap" data-es="Splash" data-en="Splash">Splash</div></div>
-        <div class="shot reveal"><img src="assets/mockups/02_home.png" alt="Home" /><div class="cap" data-es="Inicio" data-en="Home">Inicio</div></div>
-        <div class="shot reveal"><img src="assets/mockups/04_charging.png" alt="Charging" /><div class="cap" data-es="Cargando" data-en="Charging">Cargando</div></div>
-        <div class="shot reveal"><img src="assets/mockups/07_temperature.png" alt="Temperature" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
-        <div class="shot reveal"><img src="assets/mockups/05_history.png" alt="History" /><div class="cap" data-es="Historial" data-en="History">Historial</div></div>
-        <div class="shot reveal"><img src="assets/mockups/06_alerts.png" alt="Alerts" /><div class="cap" data-es="Alertas" data-en="Alerts">Alertas</div></div>
-        <div class="shot reveal"><img src="assets/mockups/08_statistics.png" alt="Statistics" /><div class="cap" data-es="Datos" data-en="Data">Datos</div></div>
-        <div class="shot reveal"><img src="assets/mockups/10_about.png" alt="About" /><div class="cap" data-es="Acerca de" data-en="About">Acerca de</div></div>
+        <div class="shot reveal"><img src="assets/mockups/01_splash.png" alt="TENSIO — pantalla de inicio" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Splash" data-en="Splash">Splash</div></div>
+        <div class="shot reveal"><img src="assets/mockups/02_home.png" alt="TENSIO — pantalla principal" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Inicio" data-en="Home">Inicio</div></div>
+        <div class="shot reveal"><img src="assets/mockups/04_charging.png" alt="TENSIO — sesión de carga" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Cargando" data-en="Charging">Cargando</div></div>
+        <div class="shot reveal"><img src="assets/mockups/07_temperature.png" alt="TENSIO — temperatura" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
+        <div class="shot reveal"><img src="assets/mockups/05_history.png" alt="TENSIO — historial de sesiones" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Historial" data-en="History">Historial</div></div>
+        <div class="shot reveal"><img src="assets/mockups/06_alerts.png" alt="TENSIO — alertas" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Alertas" data-en="Alerts">Alertas</div></div>
+        <div class="shot reveal"><img src="assets/mockups/08_statistics.png" alt="TENSIO — datos y estadísticas" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Datos" data-en="Data">Datos</div></div>
+        <div class="shot reveal"><img src="assets/mockups/10_about.png" alt="TENSIO — acerca de" width="1008" height="2000" loading="lazy" /><div class="cap" data-es="Acerca de" data-en="About">Acerca de</div></div>
       </div>
     </div>
   </section>
@@ -140,7 +212,7 @@
   <!-- POPUP -->
   <section>
     <div class="wrap split">
-      <img class="reveal" src="assets/mockups/TENSIO_Premium_Popup.png" alt="Popup de alerta" style="border-radius:18px;border:1px solid #282d30" />
+      <img class="reveal" src="assets/mockups/TENSIO_Premium_Popup.png" alt="TENSIO — popup de alerta sobre cualquier pantalla" width="1008" height="1812" loading="lazy" style="border-radius:18px;border:1px solid #282d30" />
       <div>
         <p class="kicker reveal" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</p>
         <h2 class="reveal" data-es="Te avisa estés donde estés" data-en="Alerts you wherever you are">Te avisa estés donde estés</h2>
@@ -163,7 +235,7 @@
       <h2 class="reveal" data-es="Tu batería, de un vistazo" data-en="Your battery at a glance">Tu batería, de un vistazo</h2>
       <p class="lead reveal" data-es="Nueve widgets para la pantalla de inicio: con vista previa, redimensionables y actualizándose solos con datos reales."
          data-en="Nine home-screen widgets: with previews, resizable and self-updating with real data.">Nueve widgets para la pantalla de inicio: con vista previa, redimensionables y actualizándose solos con datos reales.</p>
-      <div class="hero-shot reveal"><img src="assets/preview/widgets_overview.png" alt="Widgets TENSIO" /></div>
+      <div class="hero-shot reveal"><img src="assets/preview/widgets_overview.png" alt="Los nueve widgets de TENSIO" width="1142" height="540" loading="lazy" /></div>
       <div class="pill-row reveal" style="justify-content:center">
         <span class="pill">dial 2x2</span><span class="pill">vertical 2x2</span>
         <span class="pill">capsule 2x2</span><span class="pill">fluid circle 2x2</span>
@@ -171,7 +243,7 @@
         <span class="pill">temperature 4x1</span><span class="pill">charging 4x2</span>
         <span class="pill">status 4x4</span>
       </div>
-      <div class="hero-shot reveal"><img src="assets/mockups/android_home.png" alt="Widgets en el launcher" /></div>
+      <div class="hero-shot reveal"><img src="assets/mockups/android_home.png" alt="Widgets de TENSIO en la pantalla de inicio de Android" width="1008" height="2000" loading="lazy" /></div>
     </div>
   </section>
 
@@ -181,16 +253,66 @@
       <p class="kicker reveal" data-es="Capturas reales" data-en="Real screenshots">Capturas reales</p>
       <h2 class="reveal" data-es="Probada en un dispositivo real" data-en="Tested on a real device">Probada en un dispositivo real</h2>
       <p class="lead reveal" data-es="Capturas del Pixel 7 Pro con datos reales del dispositivo (cambia el idioma con el botón superior)."
-         data-en="Screenshots from a Pixel 7 Pro with real device data (switch language with the top button).">Capturas del Pixel 7 Pro con datos reales del dispositivo.</p>
+         data-en="Screenshots from a Pixel 7 Pro with real device data (switch language with the top button).">Capturas del Pixel 7 Pro con datos reales del dispositivo (cambia el idioma con el botón superior).</p>
       <div class="showcase" id="gallery">
-        <div class="shot reveal"><img data-src-es="assets/shots/02_home_anillo.png" data-src-en="assets/shots/EN_02_home_anillo.png" src="assets/shots/02_home_anillo.png" alt="Home" /><div class="cap" data-es="Anillo" data-en="Ring">Anillo</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/04_home_capsula.png" data-src-en="assets/shots/EN_04_home_capsula.png" src="assets/shots/04_home_capsula.png" alt="Cápsula" /><div class="cap" data-es="Cápsula" data-en="Capsule">Cápsula</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/05_home_circulo.png" data-src-en="assets/shots/EN_05_home_circulo.png" src="assets/shots/05_home_circulo.png" alt="Círculo fluido" /><div class="cap" data-es="Círculo fluido" data-en="Fluid circle">Círculo fluido</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/06_charging.png" data-src-en="assets/shots/EN_06_charging.png" src="assets/shots/06_charging.png" alt="Charging" /><div class="cap" data-es="Sesión en curso" data-en="Live session">Sesión en curso</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/07_temperatura.png" data-src-en="assets/shots/EN_07_temperatura.png" src="assets/shots/07_temperatura.png" alt="Temperatura" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/10_timeline.png" data-src-en="assets/shots/EN_10_timeline.png" src="assets/shots/10_timeline.png" alt="Timeline" /><div class="cap" data-es="Línea de tiempo" data-en="Timeline">Línea de tiempo</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/13_apps_y_salud.png" data-src-en="assets/shots/EN_13_apps_y_salud.png" src="assets/shots/13_apps_y_salud.png" alt="Apps y salud" /><div class="cap" data-es="Apps y salud" data-en="Apps & health">Apps y salud</div></div>
-        <div class="shot reveal"><img data-src-es="assets/shots/20_popup_alerta.png" data-src-en="assets/shots/EN_20_popup_alerta.png" src="assets/shots/20_popup_alerta.png" alt="Popup" /><div class="cap" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/02_home_anillo.png" data-src-en="assets/shots/EN_02_home_anillo.png" src="assets/shots/02_home_anillo.png" alt="TENSIO — indicador Anillo" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Anillo" data-en="Ring">Anillo</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/04_home_capsula.png" data-src-en="assets/shots/EN_04_home_capsula.png" src="assets/shots/04_home_capsula.png" alt="TENSIO — indicador Cápsula" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Cápsula" data-en="Capsule">Cápsula</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/05_home_circulo.png" data-src-en="assets/shots/EN_05_home_circulo.png" src="assets/shots/05_home_circulo.png" alt="TENSIO — indicador Círculo fluido" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Círculo fluido" data-en="Fluid circle">Círculo fluido</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/06_charging.png" data-src-en="assets/shots/EN_06_charging.png" src="assets/shots/06_charging.png" alt="TENSIO — sesión de carga en curso" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Sesión en curso" data-en="Live session">Sesión en curso</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/07_temperatura.png" data-src-en="assets/shots/EN_07_temperatura.png" src="assets/shots/07_temperatura.png" alt="TENSIO — pantalla de temperatura" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Temperatura" data-en="Temperature">Temperatura</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/10_timeline.png" data-src-en="assets/shots/EN_10_timeline.png" src="assets/shots/10_timeline.png" alt="TENSIO — línea de tiempo" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Línea de tiempo" data-en="Timeline">Línea de tiempo</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/13_apps_y_salud.png" data-src-en="assets/shots/EN_13_apps_y_salud.png" src="assets/shots/13_apps_y_salud.png" alt="TENSIO — apps y salud de la batería" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Apps y salud" data-en="Apps & health">Apps y salud</div></div>
+        <div class="shot reveal"><img data-src-es="assets/shots/20_popup_alerta.png" data-src-en="assets/shots/EN_20_popup_alerta.png" src="assets/shots/20_popup_alerta.png" alt="TENSIO — popup de alerta" width="1080" height="2340" loading="lazy" /><div class="cap" data-es="Popup de alerta" data-en="Alert popup">Popup de alerta</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESCARGA E INSTALACIÓN -->
+  <section id="descarga">
+    <div class="wrap">
+      <p class="kicker reveal" data-es="Descarga" data-en="Download">Descarga</p>
+      <h2 class="reveal" data-es="Instálala en un minuto" data-en="Install it in a minute">Instálala en un minuto</h2>
+      <p class="lead reveal" data-es="APK firmado y verificable, alojado en GitHub Releases. Gratis, sin cuentas y sin permiso de red."
+         data-en="A signed, verifiable APK hosted on GitHub Releases. Free, no accounts and no network permission.">APK firmado y verificable, alojado en GitHub Releases. Gratis, sin cuentas y sin permiso de red.</p>
+      <div class="split dl-split">
+        <div class="dl-card reveal">
+          <img src="assets/preview/launcher_icon.png" alt="Icono de TENSIO Battery Monitor" width="512" height="512" loading="lazy" class="dl-icon" />
+          <h3>TENSIO Battery Monitor</h3>
+          <p class="dl-tag" data-es="Tu energía bajo control" data-en="Energy under control">Tu energía bajo control</p>
+          <a class="btn btn-gold btn-lg" href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk" data-es="Descargar APK ⬇" data-en="Download APK ⬇">Descargar APK ⬇</a>
+          <div class="meta-grid">
+            <div class="meta-item"><span data-es="Versión" data-en="Version">Versión</span><b>1.0</b></div>
+            <div class="meta-item"><span data-es="Tamaño" data-en="Size">Tamaño</span><b>9 MB</b></div>
+            <div class="meta-item"><span data-es="Requisito" data-en="Requires">Requisito</span><b>Android 8.0+</b></div>
+            <div class="meta-item"><span data-es="Fecha" data-en="Released">Fecha</span><b>24 dic 2026</b></div>
+          </div>
+          <div class="sha-row">
+            <span class="sha-label">SHA-256</span>
+            <code class="sha" id="shaValue">a9524fd49e9550989a120418534d0024c00027f7984f4c0d42aa610e72d735a4</code>
+            <button class="copy-btn" id="copySha" type="button" data-es="Copiar" data-en="Copy">Copiar</button>
+          </div>
+          <p class="dl-links">
+            <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/tag/v1.0" target="_blank" rel="noopener" data-es="Notas de la versión" data-en="Release notes">Notas de la versión</a>
+            ·
+            <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor" target="_blank" rel="noopener" data-es="Código en GitHub" data-en="Code on GitHub">Código en GitHub</a>
+          </p>
+        </div>
+        <div class="reveal">
+          <h3 class="steps-title" data-es="Cómo instalarlo" data-en="How to install it">Cómo instalarlo</h3>
+          <ol class="steps">
+            <li data-es="Descarga el APK y ábrelo desde la barra de notificaciones o tu gestor de archivos."
+                data-en="Download the APK and open it from the notification bar or your file manager.">Descarga el APK y ábrelo desde la barra de notificaciones o tu gestor de archivos.</li>
+            <li data-es="Permite la instalación de orígenes desconocidos: Ajustes → Aplicaciones → Acceso especial → Instalar apps desconocidas → tu navegador → Permitir."
+                data-en="Allow unknown sources: Settings → Apps → Special access → Install unknown apps → your browser → Allow.">Permite la instalación de orígenes desconocidos: Ajustes → Aplicaciones → Acceso especial → Instalar apps desconocidas → tu navegador → Permitir.</li>
+            <li data-es="Vuelve a Instalar y listo. Recomendamos volver a desactivar ese permiso después."
+                data-en="Tap Install and you're done. We recommend disabling that permission afterwards.">Vuelve a Instalar y listo. Recomendamos volver a desactivar ese permiso después.</li>
+          </ol>
+          <div class="note-box">
+            <img src="assets/icons/privacy.svg" alt="" width="22" height="22" loading="lazy" />
+            <p data-es="El APK está firmado por EMJ Apps y puedes verificar su SHA-256. Pásalo por Play Protect o VirusTotal si lo deseas: no pide permiso de red, así que no puede enviar tus datos a ninguna parte."
+               data-en="The APK is signed by EMJ Apps and you can verify its SHA-256. Run it through Play Protect or VirusTotal if you like: it requests no network permission, so it cannot send your data anywhere.">El APK está firmado por EMJ Apps y puedes verificar su SHA-256. Pásalo por Play Protect o VirusTotal si lo deseas: no pide permiso de red, así que no puede enviar tus datos a ninguna parte.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -201,10 +323,45 @@
       <p class="kicker reveal" data-es="Privacidad" data-en="Privacy">Privacidad</p>
       <h2 class="reveal" data-es="Tus datos, solo tuyos" data-en="Your data, only yours">Tus datos, solo tuyos</h2>
       <div class="badges">
-        <div class="badge reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" /><b data-es="Sin publicidad" data-en="No ads">Sin publicidad</b><span data-es="Cero anuncios, para siempre" data-en="Zero ads, forever">Cero anuncios, para siempre</span></div>
-        <div class="badge reveal"><img class="ic" src="assets/icons/globe.svg" alt="" /><b data-es="Sin internet" data-en="No internet">Sin internet</b><span data-es="La app no pide permiso de red" data-en="The app never requests network access">La app no pide permiso de red</span></div>
-        <div class="badge reveal"><img class="ic" src="assets/icons/check.svg" alt="" /><b data-es="Sin cuentas" data-en="No accounts">Sin cuentas</b><span data-es="Nada que registrar ni rastrear" data-en="Nothing to sign up or track">Nada que registrar ni rastrear</span></div>
-        <div class="badge reveal"><img class="ic" src="assets/icons/battery.svg" alt="" /><b data-es="Datos locales" data-en="Local data">Datos locales</b><span data-es="Todo se guarda en tu móvil" data-en="Everything stays on your phone">Todo se guarda en tu móvil</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/privacy.svg" alt="" width="32" height="32" loading="lazy" /><b data-es="Sin publicidad" data-en="No ads">Sin publicidad</b><span data-es="Cero anuncios, para siempre" data-en="Zero ads, forever">Cero anuncios, para siempre</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/globe.svg" alt="" width="32" height="32" loading="lazy" /><b data-es="Sin internet" data-en="No internet">Sin internet</b><span data-es="La app no pide permiso de red" data-en="The app never requests network access">La app no pide permiso de red</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/check.svg" alt="" width="32" height="32" loading="lazy" /><b data-es="Sin cuentas" data-en="No accounts">Sin cuentas</b><span data-es="Nada que registrar ni rastrear" data-en="Nothing to sign up or track">Nada que registrar ni rastrear</span></div>
+        <div class="badge reveal"><img class="ic" src="assets/icons/battery.svg" alt="" width="32" height="32" loading="lazy" /><b data-es="Datos locales" data-en="Local data">Datos locales</b><span data-es="Todo se guarda en tu móvil" data-en="Everything stays on your phone">Todo se guarda en tu móvil</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <p class="kicker reveal" data-es="Preguntas frecuentes" data-en="FAQ">Preguntas frecuentes</p>
+      <h2 class="reveal" data-es="Antes de instalar" data-en="Before installing">Antes de instalar</h2>
+      <div class="faq">
+        <details class="reveal">
+          <summary data-es="¿Es segura la instalación desde un APK?" data-en="Is installing from an APK safe?">¿Es segura la instalación desde un APK?</summary>
+          <p data-es="Sí. El APK está firmado por EMJ Apps y publicado en GitHub Releases junto a su SHA-256, para que puedas verificar que es el mismo archivo que descargaste. Además, la app no pide permiso de Internet: no puede enviar datos a ningún servidor."
+             data-en="Yes. The APK is signed by EMJ Apps and published on GitHub Releases with its SHA-256, so you can verify it is the same file you downloaded. Plus, the app requests no Internet permission: it cannot send data to any server.">Sí. El APK está firmado por EMJ Apps y publicado en GitHub Releases junto a su SHA-256, para que puedas verificar que es el mismo archivo que descargaste.</p>
+        </details>
+        <details class="reveal">
+          <summary data-es="¿La app consume batería en segundo plano?" data-en="Does the app drain battery in the background?">¿La app consume batería en segundo plano?</summary>
+          <p data-es="TENSIO solo lee el estado del sistema cuando algo cambia (nivel, temperatura, carga) y no mantiene conexiones ni servicios pesados. Está pensada para ser invisible en el consumo."
+             data-en="TENSIO only reads system state when something changes (level, temperature, charging) and keeps no connections or heavy services. It is designed to be invisible in battery usage.">TENSIO solo lee el estado del sistema cuando algo cambia (nivel, temperatura, carga) y no mantiene conexiones ni servicios pesados.</p>
+        </details>
+        <details class="reveal">
+          <summary data-es="¿Qué permisos usa?" data-en="Which permissions does it use?">¿Qué permisos usa?</summary>
+          <p data-es="Solo los necesarios para mostrar el estado de la batería y avisarte: notificaciones, sobreventana para el popup de alertas (opcional) y acceso a estadísticas de uso si activas «Apps y salud». Nunca permiso de red."
+             data-en="Only those needed to show battery status and alert you: notifications, overlay window for the alert popup (optional) and usage access if you enable 'Apps & health'. Never network permission.">Solo los necesarios para mostrar el estado de la batería y avisarte: notificaciones, sobreventana para el popup de alertas (opcional) y acceso a estadísticas de uso si activas «Apps y salud». Nunca permiso de red.</p>
+        </details>
+        <details class="reveal">
+          <summary data-es="¿Funciona sin conexión a Internet?" data-en="Does it work offline?">¿Funciona sin conexión a Internet?</summary>
+          <p data-es="Completamente. Todo el historial, las alertas y los widgets funcionan sin conexión; los datos nunca salen de tu dispositivo."
+             data-en="Completely. All history, alerts and widgets work offline; your data never leaves your device.">Completamente. Todo el historial, las alertas y los widgets funcionan sin conexión; los datos nunca salen de tu dispositivo.</p>
+        </details>
+        <details class="reveal">
+          <summary data-es="¿Cómo la desinstalo?" data-en="How do I uninstall it?">¿Cómo la desinstalo?</summary>
+          <p data-es="Como cualquier app: mantén pulsado su icono → Desinstalar. No deja cuentas ni datos remotos que eliminar."
+             data-en="Like any app: long-press its icon → Uninstall. It leaves no accounts or remote data behind.">Como cualquier app: mantén pulsado su icono → Desinstalar. No deja cuentas ni datos remotos que eliminar.</p>
+        </details>
       </div>
     </div>
   </section>
@@ -219,6 +376,7 @@
            data-en="TENSIO is an independent EMJ Apps project. Your support helps us keep polishing every detail.">TENSIO es un proyecto independiente de EMJ Apps. Tu apoyo ayuda a seguir puliendo cada detalle.</p>
         <div class="cta-row">
           <a class="btn btn-gold" href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" data-es="Invítame un café ☕" data-en="Buy me a coffee ☕">Invítame un café ☕</a>
+          <a class="btn btn-ghost" href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk" data-es="Descargar APK ⬇" data-en="Download APK ⬇">Descargar APK ⬇</a>
         </div>
       </div>
     </div>
@@ -230,16 +388,23 @@
 <footer>
   <div class="wrap">
     <div class="lockup">
-      <img src="assets/logos/logo_principal_dark.svg" alt="TENSIO" class="lockup-tensio" />
-      <span class="lockup-x">×</span>
-      <img src="assets/logos/EMJ_degradado.png" alt="EMJ Apps" class="lockup-emj" />
+      <img src="assets/logos/logo_principal_dark.svg" alt="TENSIO" width="158" height="52" loading="lazy" class="lockup-tensio" />
+      <span class="lockup-x" aria-hidden="true">×</span>
+      <img src="assets/logos/EMJ_degradado.png" alt="EMJ Apps" width="62" height="62" loading="lazy" class="lockup-emj" />
     </div>
     <p class="credit">Designed by EMJ Apps</p>
     <p class="note" data-es="Ideas that become applications · TENSIO Battery Monitor 2026"
        data-en="Ideas that become applications · TENSIO Battery Monitor 2026">Ideas that become applications · TENSIO Battery Monitor 2026</p>
-    <p class="note"><a href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" style="color:var(--champagne)">ko-fi.com/emjapps</a> · <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor" target="_blank" rel="noopener" style="color:var(--champagne)">GitHub</a></p>
+    <p class="note"><a href="https://ko-fi.com/emjapps" target="_blank" rel="noopener" style="color:var(--champagne)">ko-fi.com/emjapps</a> · <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor" target="_blank" rel="noopener" style="color:var(--champagne)">GitHub</a> · <a href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/tag/v1.0" target="_blank" rel="noopener" style="color:var(--champagne)">v1.0</a></p>
   </div>
 </footer>
+
+<!-- Barra de descarga (móvil) -->
+<a class="sticky-dl" id="stickyDl" href="https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk">
+  <img src="assets/preview/launcher_icon.png" alt="" width="28" height="28" />
+  <span data-es="Descargar TENSIO gratis" data-en="Download TENSIO free">Descargar TENSIO gratis</span>
+  <b>⬇</b>
+</a>
 
 <script src="app.js"></script>
 </body>

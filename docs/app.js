@@ -1,4 +1,4 @@
-// TENSIO landing v2 — animaciones + toggle ES/EN
+// TENSIO landing v3 — animaciones, contadores en vivo, toggle ES/EN
 (function () {
   "use strict";
 
@@ -23,7 +23,7 @@
   });
   applyLang();
 
-  /* ---------- Reveal on scroll (con escalonado) ---------- */
+  /* ---------- Reveal on scroll (escalonado, 70ms) ---------- */
   const reveals = document.querySelectorAll(".reveal");
   const io = new IntersectionObserver(
     (entries) => {
@@ -34,17 +34,17 @@
             c.classList.contains("reveal")
           );
           const idx = Math.max(0, siblings.indexOf(el));
-          el.style.transitionDelay = Math.min(idx * 70, 420) + "ms";
+          el.style.transitionDelay = Math.min(idx * 80, 400) + "ms";
           el.classList.add("visible");
           io.unobserve(el);
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
   );
   reveals.forEach((el) => io.observe(el));
 
-  /* ---------- Contadores del hero ---------- */
+  /* ---------- Contadores animados ---------- */
   const counters = document.querySelectorAll("[data-count]");
   const cio = new IntersectionObserver(
     (entries) => {
@@ -56,7 +56,7 @@
         const t0 = performance.now();
         (function tick(now) {
           const p = Math.min(1, (now - t0) / dur);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
           if (p < 1) requestAnimationFrame(tick);
         })(t0);
         cio.unobserve(el);
@@ -66,17 +66,74 @@
   );
   counters.forEach((el) => cio.observe(el));
 
-  /* ---------- Barra de progreso + nav compacta ---------- */
+  /* ---------- Contadores REALES en vivo (API de GitHub) ---------- */
+  const fmt = (n) => n.toLocaleString();
+  const dlEl = document.getElementById("statDownloads");
+  const starEl = document.getElementById("statStars");
+
+  fetch("https://api.github.com/repos/erickemj-ctrl/tensio-battery-monitor/releases")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((releases) => {
+      const total = (Array.isArray(releases) ? releases : [])
+        .flatMap((rel) => rel.assets || [])
+        .reduce((sum, a) => sum + (a.download_count || 0), 0);
+      if (dlEl) dlEl.textContent = fmt(total);
+    })
+    .catch(() => {
+      // Fallback: badge shields.io (dato oficial de GitHub, renderizado como imagen)
+      if (dlEl)
+        dlEl.innerHTML =
+          '<img src="https://img.shields.io/github/downloads/erickemj-ctrl/tensio-battery-monitor/total?color=f2ca81&labelColor=282d30" alt="Descargas totales" height="28" />';
+    });
+
+  fetch("https://api.github.com/repos/erickemj-ctrl/tensio-battery-monitor")
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((repo) => {
+      if (starEl) starEl.textContent = fmt(repo.stargazers_count || 0);
+    })
+    .catch(() => {
+      if (starEl)
+        starEl.innerHTML =
+          '<img src="https://img.shields.io/github/stars/erickemj-ctrl/tensio-battery-monitor?color=f2ca81&labelColor=282d30&style=flat" alt="Estrellas en GitHub" height="28" />';
+    });
+
+  /* ---------- Barra de progreso + nav compacta + sticky download ---------- */
   const progress = document.getElementById("progress");
   const header = document.getElementById("header");
+  const sticky = document.getElementById("stickyDl");
   const onScroll = () => {
     const h = document.documentElement;
     const max = h.scrollHeight - h.clientHeight;
     progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
     header.classList.toggle("scrolled", h.scrollTop > 24);
+    if (sticky) sticky.classList.toggle("show", h.scrollTop > 700);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Copiar SHA-256 ---------- */
+  const copyBtn = document.getElementById("copySha");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", () => {
+      const sha = document.getElementById("shaValue").textContent.trim();
+      const done = () => {
+        const t = copyBtn.textContent;
+        copyBtn.textContent = "✓";
+        setTimeout(() => (copyBtn.textContent = t), 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sha).then(done, done);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = sha;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) { /* noop */ }
+        document.body.removeChild(ta);
+        done();
+      }
+    });
+  }
 
   /* ---------- Marquee: duplicar contenido para bucle continuo ---------- */
   const marquee = document.getElementById("marquee");
