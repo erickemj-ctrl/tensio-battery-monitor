@@ -1,6 +1,8 @@
 # TENSIO Battery Monitor — Tu energía bajo control
 
 [![Web](https://img.shields.io/badge/Web-TENSIO%20Oficial-e79b77?style=flat-square)](https://erickemj-ctrl.github.io/tensio-battery-monitor/)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.0-ff6b00?style=flat-square)](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk)
+[![Descargas](https://img.shields.io/github/downloads/erickemj-ctrl/tensio-battery-monitor/total?style=flat-square&label=Descargas&color=42d66b)](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Us-29b6d8?style=flat-square)](https://ko-fi.com/emjapps)
 [![Tests](https://img.shields.io/badge/Tests-38%20en%20verde-42d66b?style=flat-square)](docs/informes)
 [![License](https://img.shields.io/badge/License-Apache%202.0-282d30?style=flat-square)](LICENSE)
@@ -25,6 +27,26 @@ temperatura — también con la app cerrada.
 - **Diseño:** línea visual del brand kit TENSIO; el home sigue el
   mockup «Inicio» (gauge circular, pill, ETA, tarjetas, próximo aviso,
   sesión, barra de5 pestañas). Resto de páginas: una a una.
+
+## ⬇️ Descarga — APK v1.0
+
+**[Descargar TENSIO-v1.0.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk)**
+· [Notas de la release](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/tag/v1.0)
+· [Todas las releases](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases)
+
+| | |
+|---|---|
+| Versión | 1.0 (24 dic 2026) |
+| Tamaño | 9 MB |
+| Requisitos | Android 8.0+ (minSdk 26) |
+| Firma | EMJ Apps (keystore de release local) |
+| SHA-256 | `a9524fd49e9550989a120418534d0024c00027f7984f4c0d42aa610e72d735a4` |
+
+**Instalación:** descarga el APK y ábrelo; permite la instalación de
+orígenes desconocidos (Ajustes → Aplicaciones → Acceso especial →
+Instalar apps desconocidas) y vuelve a desactivarla después.
+Verificable con Play Protect o VirusTotal — la app **no pide permiso
+de red**.
 
 ## Principios
 
