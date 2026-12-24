@@ -7,7 +7,7 @@
 [![Tests](https://img.shields.io/badge/Tests-38%20en%20verde-42d66b?style=flat-square)](docs/informes)
 [![License](https://img.shields.io/badge/License-Apache%202.0-282d30?style=flat-square)](LICENSE)
 
-**Web oficial:** https://erickemj-ctrl.github.io/tensio-battery-monitor/ · **Apoya:** https://ko-fi.com/emjapps
+**Web oficial:** https://erickemj-ctrl.github.io/tensio-battery-monitor/ · **Feedback:** https://t.me/+aqNAxPRv4L0wZWIx · **Apoya:** https://ko-fi.com/emjapps
 
 **Tu energía bajo control.**
 
@@ -20,7 +20,8 @@ temperatura — también con la app cerrada.
 - **Identidad:** brand kit TENSIO (Voltage Orange `#FF7A24` +
   acentos semánticos; icono adaptativo de la T angular)
 - **Crédito:** `Designed by EMJ Apps`
-- **Estado:** F3b (rediseño del home TENSIO) completada. Sin publicar.
+- **Estado:** Publicado — repo público, web oficial en GitHub Pages y
+  APK v1.0 firmado en Releases (24 dic 2026).
 - **Historia del nombre:** Aurora Charge → IGNIS battery → **TENSIO
   Battery Monitor** (decisiones del usuario; `applicationId`
   `com.emjapps.tensio`).
