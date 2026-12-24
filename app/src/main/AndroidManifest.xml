@@ -16,6 +16,8 @@
     <!-- Base obligatoria para cualquier servicio en primer plano (API 28+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Popup de alerta sobre otras apps (opcional; lo concede el usuario) -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Apps y salud: tiempo en pantalla (concedido por el usuario) -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
@@ -214,6 +216,16 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_fluid_capsule_info" />
+        </receiver>
+        <receiver
+            android:name=".StatusWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_status_info" />
         </receiver>
 
         <!-- F2: servicio en primer plano (aprobado por el usuario).

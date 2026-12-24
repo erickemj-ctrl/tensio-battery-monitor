@@ -218,6 +218,22 @@
                     android:textSize="15sp"
                     android:thumbTint="@color/switch_thumb"
                     android:trackTint="@color/switch_track" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#282D30" />
+
+                <Switch
+                    android:id="@+id/switch_popup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="18dp"
+                    android:text="@string/switch_popup"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:thumbTint="@color/switch_thumb"
+                    android:trackTint="@color/switch_track" />
             </LinearLayout>
 
             <!-- Sonido y vibración -->

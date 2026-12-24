@@ -115,11 +115,18 @@ object WidgetRenderer {
         }
         c.drawText("$level%", cx, cy + dp(ctx, 6f), labelPaint)
 
-        // Estado
+        // Estado (autoajustable: nunca se sale del anillo; se reinicia
+        // el letterSpacing porque la marca lo cambia en cada frame)
         labelPaint.apply {
             color = ctx.getColor(R.color.battery_text_muted)
             textSize = dp(ctx, 11f)
             typeface = Typeface.DEFAULT
+            letterSpacing = 0f
+        }
+        val maxLabelW = 2 * (r - dp(ctx, 26f))
+        val labelW = labelPaint.measureText(centerLabel)
+        if (labelW > maxLabelW && labelW > 0f) {
+            labelPaint.textSize = dp(ctx, 11f) * maxLabelW / labelW
         }
         c.drawText(centerLabel, cx, cy + dp(ctx, 22f), labelPaint)
 

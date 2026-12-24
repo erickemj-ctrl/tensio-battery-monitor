@@ -276,6 +276,8 @@
     <string name="widget_capsule_name">capsule 2x2</string>
     <string name="widget_circle_name">fluid circle 2x2</string>
     <string name="widget_fluid_capsule_name">fluid capsule 4x1</string>
+    <string name="widget_status_name">status 4x4</string>
+    <string name="widget_status_desc">Full panel with status, estimated time, next alert and readings</string>
     <string name="widget_dial_desc">Circular gauge with level and status</string>
     <string name="widget_vertical_desc">Vertical battery with current level</string>
     <string name="widget_level_desc">Battery level with bar and status</string>
@@ -293,6 +295,24 @@
     <string name="splash_brand">TENSIO</string>
     <string name="service_warning">Alert service stopped (can happen after a reboot). On MIUI, enable “Auto-start” in the Security app.</string>
     <string name="service_restart">Restart</string>
+
+    <!-- Popup alert over any screen (Premium Popup mockup) -->
+    <string name="switch_popup">Popup alert</string>
+    <string name="popup_title_plug">Charger connected</string>
+    <string name="popup_title_unplug">Charger disconnected</string>
+    <string name="popup_title_level">Level reached: %1$d%%</string>
+    <string name="popup_title_full">Fully charged</string>
+    <string name="popup_title_temp">Temperature warning</string>
+    <string name="popup_eta_label">Estimated time</string>
+    <string name="popup_eta_until">Until %1$d%%</string>
+    <string name="popup_eta_note">Orientative estimate</string>
+    <string name="popup_next">Next alert</string>
+    <string name="popup_session_start">Session start</string>
+    <string name="popup_see_session">View session</string>
+    <string name="popup_note">Device data · real readings</string>
+    <string name="popup_permission">Permission needed to show the popup alert over other apps</string>
+    <string name="popup_grant">Grant permission</string>
+    <string name="cd_popup_close">Close alert</string>
 
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>

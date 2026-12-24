@@ -73,6 +73,7 @@ object Prefs {
     const val GREETING = "greeting_key"     // Saludo al conectar: "intro" | "welcome"
     const val RING_STYLE = "ring_style"     // Anillo: "classic" | "neon" | "segments"
     const val BATTERY_STYLE = "battery_style" // Batería: "classic" | "fluid"
+    const val ENABLE_POPUP = "enable_popup" // Popup visual sobre cualquier pantalla
 
     /** Clave del interruptor de un nivel (10, 20, … 100). */
     fun levelKey(percent: Int): String = "alert_level_$percent"

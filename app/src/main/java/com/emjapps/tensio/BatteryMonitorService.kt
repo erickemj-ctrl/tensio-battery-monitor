@@ -20,6 +20,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.os.BatteryManager
 import android.os.IBinder
 import android.util.Log
 import androidx.core.content.ContextCompat
@@ -58,6 +59,19 @@ class BatteryMonitorService : Service() {
             if (alerts.isNotEmpty()) {
                 Log.i(TAG, "ALERTAS: $alerts")
                 NotificationHelper.show(context, alerts)
+
+                // Popup visual sobre cualquier pantalla (aviso del
+                // usuario: también con sonidos apagados o en silencio)
+                val popupAlert = alerts.firstOrNull { it.type == AlertType.PLUGGED }
+                    ?: VoicePlayer.pickVoice(alerts, snapshot.percent)
+                popupAlert?.let {
+                    val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+                    val uA = runCatching {
+                        bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+                    }.getOrDefault(0L)
+                    AlertPopup.show(context, it, snapshot,
+                        intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1), uA)
+                }
                 // Aviso por voz (si el usuario lo activó): primer aviso.
                 // Al conectar el cargador suena el saludo elegido en
                 // Configuración (intro, welcome o ninguno).

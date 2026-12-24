@@ -17,7 +17,7 @@ import kotlin.math.min
 
 object TensioWidgets {
 
-    enum class Type { DIAL, VERTICAL, LEVEL, TEMP, CHARGING, CAPSULE, CIRCLE, FLUID_CAPSULE }
+    enum class Type { DIAL, VERTICAL, LEVEL, TEMP, CHARGING, CAPSULE, CIRCLE, FLUID_CAPSULE, STATUS }
 
     data class Data(
         val level: Int,
@@ -25,7 +25,14 @@ object TensioWidgets {
         val full: Boolean,
         val stateLabel: String,
         val tempText: String,
-        val nextLevel: Int?
+        val nextLevel: Int?,
+        val etaMinutes: Int? = null,
+        val voltageText: String = "—",
+        val currentText: String = "—",
+        val sessionMin: Int? = null,
+        val startPct: Int = 0,
+        val points: Int = 0,
+        val sourceText: String = ""
     )
 
     private fun providerClassOf(type: Type): Class<*> = when (type) {
@@ -37,6 +44,7 @@ object TensioWidgets {
         Type.CAPSULE -> CapsuleWidgetProvider::class.java
         Type.CIRCLE -> CircleWidgetProvider::class.java
         Type.FLUID_CAPSULE -> FluidCapsuleWidgetProvider::class.java
+        Type.STATUS -> StatusWidgetProvider::class.java
     }
 
     fun updateAll(context: Context) {
@@ -91,8 +99,44 @@ object TensioWidgets {
             p.getBoolean(Prefs.levelKey(lvl), lvl in Prefs.DEFAULT_LEVELS)
         }
         val next = SessionTracker.nextLevel(percent, charging, enabled)
+        val eta = if (charging && percent in 0..99 && next != null)
+            SessionTracker.computeEtaMinutes(
+                SessionTracker.etaSamples(context), next, System.currentTimeMillis()
+            )
+        else null
 
-        return Data(percent.coerceIn(0, 100), charging, full, stateLabel, tempText, next)
+        // Lecturas reales del dispositivo
+        val voltageMv = sticky?.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1) ?: -1
+        val microAmps = runCatching {
+            (context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager)
+                .getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+        }.getOrDefault(0L)
+        val session = SessionTracker.currentSession(context, percent.coerceIn(0, 100))
+        val sourceText = when {
+            plugged and BatteryManager.BATTERY_PLUGGED_AC != 0 -> context.getString(R.string.source_ac)
+            plugged and BatteryManager.BATTERY_PLUGGED_USB != 0 -> context.getString(R.string.source_usb)
+            plugged and BatteryManager.BATTERY_PLUGGED_WIRELESS != 0 -> context.getString(R.string.source_wireless)
+            plugged != 0 -> context.getString(R.string.source_dock)
+            else -> context.getString(R.string.source_none)
+        }
+
+        return Data(
+            percent.coerceIn(0, 100), charging, full, stateLabel, tempText, next,
+            etaMinutes = eta,
+            voltageText = if (voltageMv > 0)
+                String.format(java.util.Locale.getDefault(), "%.1f V", voltageMv / 1000.0)
+            else "-",
+            currentText = if (microAmps != 0L && microAmps != Long.MIN_VALUE)
+                String.format(
+                    java.util.Locale.getDefault(), "%.1f A",
+                    kotlin.math.abs(microAmps) / 1000000.0
+                )
+            else "-",
+            sessionMin = session?.minutes,
+            startPct = session?.startPct ?: 0,
+            points = session?.points ?: 0,
+            sourceText = sourceText
+        )
     }
 
     private fun buildViews(
@@ -195,6 +239,43 @@ object TensioWidgets {
                     R.id.widget_next,
                     d.nextLevel?.let { context.getString(R.string.widget_next, it) } ?: "—"
                 )
+                v.setOnClickPendingIntent(R.id.widget_root, pending)
+                v
+            }
+            Type.STATUS -> {
+                // Gemelo del popup premium de alerta
+                val v = RemoteViews(context.packageName, R.layout.widget_status)
+                v.setTextViewText(R.id.widget_state, d.stateLabel)
+                v.setTextViewText(R.id.widget_pill, "${d.stateLabel} · ${d.sourceText}")
+                v.setImageViewBitmap(
+                    R.id.widget_gauge,
+                    WidgetRenderer.dial(
+                        context, min(wPx, hPx) / 2, d.level, d.charging, d.full,
+                        context.getString(R.string.label_battery)
+                            .uppercase(java.util.Locale.getDefault())
+                    )
+                )
+                v.setTextViewText(
+                    R.id.widget_eta,
+                    d.etaMinutes?.let { context.getString(R.string.eta_minutes, it) } ?: "—"
+                )
+                v.setTextViewText(
+                    R.id.widget_eta_until,
+                    d.nextLevel?.let { context.getString(R.string.popup_eta_until, it) } ?: "—"
+                )
+                v.setTextViewText(
+                    R.id.widget_next,
+                    d.nextLevel?.let { context.getString(R.string.widget_next, it) } ?: "—"
+                )
+                v.setTextViewText(R.id.widget_temp_value, "${d.tempText} °C")
+                v.setTextViewText(R.id.widget_voltage, d.voltageText)
+                v.setTextViewText(R.id.widget_current, d.currentText)
+                v.setTextViewText(
+                    R.id.widget_session,
+                    d.sessionMin?.let { context.getString(R.string.eta_minutes, it) } ?: "—"
+                )
+                v.setTextViewText(R.id.widget_start, "${d.startPct}%")
+                v.setTextViewText(R.id.widget_pp, "+${d.points} pp")
                 v.setOnClickPendingIntent(R.id.widget_root, pending)
                 v
             }

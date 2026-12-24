@@ -469,21 +469,27 @@ class MainActivity : Activity() {
     // ---------- Permiso de notificaciones (Android 13+) ----------
 
     private fun refreshPermissionUi() {
-        val needed = Build.VERSION.SDK_INT >= 33 &&
+        val notifNeeded = Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
-        val serviceDown = !needed && !isServiceRunning()
+        val serviceDown = !notifNeeded && !isServiceRunning()
+        val overlayNeeded = !notifNeeded && !serviceDown && !Settings.canDrawOverlays(this)
 
-        tvPermWarning.visibility = if (needed || serviceDown) View.VISIBLE else View.GONE
-        btnPerm.visibility = if (needed || serviceDown) View.VISIBLE else View.GONE
+        val show = notifNeeded || serviceDown || overlayNeeded
+        tvPermWarning.visibility = if (show) View.VISIBLE else View.GONE
+        btnPerm.visibility = if (show) View.VISIBLE else View.GONE
         when {
-            needed -> {
+            notifNeeded -> {
                 val asked = Prefs.get(this).getBoolean(Prefs.NOTIF_ASKED, false)
                 btnPerm.setText(if (asked) R.string.perm_open_settings else R.string.perm_allow)
             }
             serviceDown -> {
                 tvPermWarning.setText(R.string.service_warning)
                 btnPerm.setText(R.string.service_restart)
+            }
+            overlayNeeded -> {
+                tvPermWarning.setText(R.string.popup_permission)
+                btnPerm.setText(R.string.popup_grant)
             }
         }
     }
@@ -498,10 +504,11 @@ class MainActivity : Activity() {
 
     private fun onPermissionClick() {
         val store = PrefsStore(Prefs.get(this))
+        val notifNeeded = Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
         when {
-            Build.VERSION.SDK_INT >= 33 &&
-                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
-                PackageManager.PERMISSION_GRANTED -> {
+            notifNeeded -> {
                 if (!store.getBool(Prefs.NOTIF_ASKED, false)) {
                     requestPermissions(
                         arrayOf(Manifest.permission.POST_NOTIFICATIONS),
@@ -514,12 +521,21 @@ class MainActivity : Activity() {
                     )
                 }
             }
-            else -> {
+            !isServiceRunning() -> {
                 // Servicio detenido (p. ej. tras reinicio): reactivar
                 ContextCompat.startForegroundService(
                     this, Intent(this, BatteryMonitorService::class.java)
                 )
                 tvPermWarning.postDelayed({ refreshPermissionUi() }, 800)
+            }
+            else -> {
+                // Permiso de popup sobre otras apps
+                startActivity(
+                    Intent(
+                        Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        android.net.Uri.parse("package:$packageName")
+                    )
+                )
             }
         }
     }

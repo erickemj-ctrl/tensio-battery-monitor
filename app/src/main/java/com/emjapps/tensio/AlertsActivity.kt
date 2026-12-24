@@ -57,6 +57,7 @@ class AlertsActivity : Activity() {
         })
         bindPrefSwitch(R.id.switch_temp, Prefs.ENABLE_TEMP, true)
         bindPrefSwitch(R.id.switch_plug, Prefs.ENABLE_PLUG, true)
+        bindPrefSwitch(R.id.switch_popup, Prefs.ENABLE_POPUP, true)
         bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
     }
 

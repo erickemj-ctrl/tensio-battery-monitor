@@ -137,6 +137,29 @@ class WidgetsActivity : Activity() {
                 WidgetRenderer.fluidCapsule(this, dpPx(240), dpPx(30), data.level, data.charging, data.full)
             )
         }
+
+        // status 4x4 (gemelo del popup premium)
+        addPreview(R.string.widget_status_name, R.layout.widget_status, 340) { v ->
+            v.findViewById<TextView>(R.id.widget_state).text = data.stateLabel
+            v.findViewById<TextView>(R.id.widget_pill).text = "${data.stateLabel} · ${data.sourceText}"
+            v.findViewById<ImageView>(R.id.widget_gauge).setImageBitmap(
+                WidgetRenderer.dial(this, dpPx(110), data.level, data.charging, data.full,
+                    getString(R.string.label_battery).uppercase())
+            )
+            v.findViewById<TextView>(R.id.widget_eta).text =
+                data.etaMinutes?.let { getString(R.string.eta_minutes, it) } ?: "—"
+            v.findViewById<TextView>(R.id.widget_eta_until).text =
+                data.nextLevel?.let { getString(R.string.popup_eta_until, it) } ?: "—"
+            v.findViewById<TextView>(R.id.widget_next).text =
+                data.nextLevel?.let { getString(R.string.widget_next, it) } ?: "—"
+            v.findViewById<TextView>(R.id.widget_temp_value).text = "${data.tempText} °C"
+            v.findViewById<TextView>(R.id.widget_voltage).text = data.voltageText
+            v.findViewById<TextView>(R.id.widget_current).text = data.currentText
+            v.findViewById<TextView>(R.id.widget_session).text =
+                data.sessionMin?.let { getString(R.string.eta_minutes, it) } ?: "—"
+            v.findViewById<TextView>(R.id.widget_start).text = "${data.startPct}%"
+            v.findViewById<TextView>(R.id.widget_pp).text = "+${data.points} pp"
+        }
     }
 
     /**

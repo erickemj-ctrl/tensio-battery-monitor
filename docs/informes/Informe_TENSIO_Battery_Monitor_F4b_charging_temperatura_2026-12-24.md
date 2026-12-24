@@ -294,6 +294,25 @@ Dos pantallas de detalle nuevas, abribles desde el home:
    nuevos (Cápsula/Círculo).
    - **Sonido del splash** como jingle de marca (suena al abrir la app
    aunque el modo nocturno esté activo — acción explícita del usuario).
+1s. **Popup premium de alerta + widget status (mockup Premium Popup)**:
+   - **Popup sobre cualquier pantalla** (`AlertPopup`, overlay
+   `SYSTEM_ALERT_WINDOW`): se muestra al llegar a un aviso (nivel,
+   completa, temperatura, conexión) **con o sin sonido/voz y con el
+   teléfono en silencio** — canal visual independiente. Réplica del
+   mockup: logo + ✕, título del aviso, pill «Charging · USB», gauge
+   real («BATTERY»), tiempo estimado honesto, próximo aviso, tarjetas
+   temperatura/voltaje/corriente/sesión, pie con inicio +pp y botón
+   «Ver sesión» (degradado champagne) → Charging Screen. Auto-cierre
+   a los 20 s. Interruptor «Aviso emergente» en Alertas + permiso
+   solicitado desde el home. Ver `F5_popup_alerta_EN`.
+   - **Widget `status 4x4`** gemelo del popup (el usuario lo pidió):
+   mismo panel con datos reales, actualización en vivo y preview
+   renderizado. Ya son 9 widgets. Ver `F5_widget_status_EN`.
+   - **Fix rótulo del gauge**: el `letterSpacing` de la marca se
+   filtraba al rótulo («CURRENT LEVEL» se ensanchaba) + autoajuste
+   del texto al anillo.
+   - Hallazgo MIUI: el permiso de overlay concedido por adb se revoca
+   a los ~20 s; el flujo real (Ajustes) persiste.
 2. **Hueco inferior relleno**: tarjeta «Próximo aviso» (nivel + estado,
    abre Alertas… en la práctica muestra el dato y sirve de resumen),
    tarjeta «Sesión actual» (minutos · +puntos) con «Ver detalle» →

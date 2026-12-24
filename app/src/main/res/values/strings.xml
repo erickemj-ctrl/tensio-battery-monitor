@@ -276,6 +276,8 @@
     <string name="widget_capsule_name">capsule 2x2</string>
     <string name="widget_circle_name">fluid circle 2x2</string>
     <string name="widget_fluid_capsule_name">fluid capsule 4x1</string>
+    <string name="widget_status_name">status 4x4</string>
+    <string name="widget_status_desc">Panel completo con estado, tiempo estimado, próximo aviso y lecturas</string>
     <string name="widget_dial_desc">Gauge circular con el nivel y el estado</string>
     <string name="widget_vertical_desc">Batería vertical con el nivel actual</string>
     <string name="widget_level_desc">Nivel de batería con barra y estado</string>
@@ -293,6 +295,24 @@
     <string name="splash_brand">TENSIO</string>
     <string name="service_warning">Servicio de alertas detenido (puede ocurrir tras reiniciar el móvil). En MIUI, activa «Autoarranque» en la app Seguridad.</string>
     <string name="service_restart">Reactivar</string>
+
+    <!-- Popup visual sobre cualquier pantalla (mockup Premium Popup) -->
+    <string name="switch_popup">Aviso emergente</string>
+    <string name="popup_title_plug">Cargador conectado</string>
+    <string name="popup_title_unplug">Cargador desconectado</string>
+    <string name="popup_title_level">Nivel alcanzado: %1$d %%</string>
+    <string name="popup_title_full">Carga completa</string>
+    <string name="popup_title_temp">Temperatura elevada</string>
+    <string name="popup_eta_label">Tiempo estimado</string>
+    <string name="popup_eta_until">Hasta el %1$d %%</string>
+    <string name="popup_eta_note">Estimación orientativa</string>
+    <string name="popup_next">Próximo aviso</string>
+    <string name="popup_session_start">Inicio de la sesión</string>
+    <string name="popup_see_session">Ver sesión</string>
+    <string name="popup_note">Datos del dispositivo · lecturas reales</string>
+    <string name="popup_permission">Se necesita permiso para mostrar el aviso emergente sobre otras apps</string>
+    <string name="popup_grant">Conceder permiso</string>
+    <string name="cd_popup_close">Cerrar aviso</string>
 
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>

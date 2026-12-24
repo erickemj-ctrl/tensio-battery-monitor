@@ -52,3 +52,7 @@ class CircleWidgetProvider : BaseWidgetProvider() {
 class FluidCapsuleWidgetProvider : BaseWidgetProvider() {
     override val type = TensioWidgets.Type.FLUID_CAPSULE
 }
+
+class StatusWidgetProvider : BaseWidgetProvider() {
+    override val type = TensioWidgets.Type.STATUS
+}
