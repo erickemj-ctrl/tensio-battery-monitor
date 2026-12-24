@@ -97,6 +97,15 @@ object NotificationHelper {
         else -> R.raw.notification
     }
 
+    /** Sonido correcto por EVENTO (plug ≠ unplug). */
+    private fun soundResForAlert(type: AlertType): Int = when (type) {
+        AlertType.LEVEL -> R.raw.charge_threshold
+        AlertType.FULL -> R.raw.charge_complete
+        AlertType.PLUGGED -> R.raw.power_connect
+        AlertType.UNPLUGGED -> R.raw.power_disconnect
+        AlertType.TEMP -> R.raw.thermal_warning
+    }
+
     private fun rawUri(context: Context, resId: Int) =
         android.net.Uri.parse("android.resource://${context.packageName}/$resId")
 
@@ -150,14 +159,28 @@ object NotificationHelper {
             Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
-        return Notification.Builder(context, channelFor(a.type))
+        // Sonido por EVENTO (el canal no distingue plug/unplug); se
+        // respeta silencio global (modo nocturno o sonido apagado)
+        val prefs = Prefs.get(context)
+        val night = prefs.getBoolean(Prefs.NIGHT_MODE, true)
+        val soundOn = prefs.getBoolean(Prefs.ALERT_SOUND, true) && !night
+        val builder = Notification.Builder(context, channelFor(a.type))
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setContentIntent(openApp)
             .setAutoCancel(true)
             .setCategory(Notification.CATEGORY_STATUS)
-            .build()
+        if (soundOn) {
+            builder.setSound(
+                rawUri(context, soundResForAlert(a.type)),
+                android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+        }
+        return builder.build()
     }
 
     private fun texts(context: Context, a: Alert): Pair<String, String> = when (a.type) {

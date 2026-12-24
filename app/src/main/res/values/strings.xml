@@ -290,6 +290,8 @@
 
     <!-- Splash (mockup 01) -->
     <string name="splash_brand">TENSIO</string>
+    <string name="service_warning">Servicio de alertas detenido (puede ocurrir tras reiniciar el móvil). En MIUI, activa «Autoarranque» en la app Seguridad.</string>
+    <string name="service_restart">Reactivar</string>
 
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>

@@ -290,6 +290,8 @@
 
     <!-- Splash (mockup 01) -->
     <string name="splash_brand">TENSIO</string>
+    <string name="service_warning">Alert service stopped (can happen after a reboot). On MIUI, enable “Auto-start” in the Security app.</string>
+    <string name="service_restart">Restart</string>
 
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>

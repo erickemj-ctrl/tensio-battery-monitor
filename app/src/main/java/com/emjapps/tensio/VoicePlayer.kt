@@ -84,4 +84,17 @@ object VoicePlayer {
         AlertType.UNPLUGGED -> "unplug"
         AlertType.TEMP -> "temp"
     }
+
+    /**
+     * Aviso más relevante para la voz cuando hay varios a la vez
+     * (p. ej. varios niveles cruzados): FULL > UNPLUGGED > TEMP y, si
+     * solo hay niveles, el más cercano al % actual (el recién cruzado).
+     */
+    fun pickVoice(alerts: List<Alert>, percent: Int): Alert? =
+        alerts.firstOrNull { it.type == AlertType.FULL }
+            ?: alerts.firstOrNull { it.type == AlertType.UNPLUGGED }
+            ?: alerts.firstOrNull { it.type == AlertType.TEMP }
+            ?: alerts.filter { it.type == AlertType.LEVEL }
+                .minByOrNull { kotlin.math.abs(it.value - percent) }
+            ?: alerts.firstOrNull()
 }

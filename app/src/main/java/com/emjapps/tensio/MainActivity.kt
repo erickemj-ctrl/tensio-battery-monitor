@@ -12,6 +12,7 @@ package com.emjapps.tensio
 
 import android.Manifest
 import android.app.Activity
+import android.app.ActivityManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -100,6 +101,11 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        // Autorreparación: al abrir la app, el servicio de alertas
+        // debe estar vivo (p. ej. tras actualizar la APK o si MIUI lo
+        // mató). Es idempotente si ya corre.
+        BatteryMonitorService.start(this)
 
         ringGauge = findViewById(R.id.ring_gauge)
         gaugeBolt = findViewById(R.id.gauge_bolt)
@@ -466,26 +472,55 @@ class MainActivity : Activity() {
         val needed = Build.VERSION.SDK_INT >= 33 &&
             checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
-        tvPermWarning.visibility = if (needed) View.VISIBLE else View.GONE
-        btnPerm.visibility = if (needed) View.VISIBLE else View.GONE
-        if (needed) {
-            val asked = Prefs.get(this).getBoolean(Prefs.NOTIF_ASKED, false)
-            btnPerm.setText(if (asked) R.string.perm_open_settings else R.string.perm_allow)
+        val serviceDown = !needed && !isServiceRunning()
+
+        tvPermWarning.visibility = if (needed || serviceDown) View.VISIBLE else View.GONE
+        btnPerm.visibility = if (needed || serviceDown) View.VISIBLE else View.GONE
+        when {
+            needed -> {
+                val asked = Prefs.get(this).getBoolean(Prefs.NOTIF_ASKED, false)
+                btnPerm.setText(if (asked) R.string.perm_open_settings else R.string.perm_allow)
+            }
+            serviceDown -> {
+                tvPermWarning.setText(R.string.service_warning)
+                btnPerm.setText(R.string.service_restart)
+            }
         }
+    }
+
+    /** ¿Está vivo el servicio de alertas? (tras reinicio MIUI puede no). */
+    private fun isServiceRunning(): Boolean {
+        val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+        @Suppress("DEPRECATION")
+        return am.getRunningServices(Int.MAX_VALUE)
+            .any { it.service.className == BatteryMonitorService::class.java.name }
     }
 
     private fun onPermissionClick() {
         val store = PrefsStore(Prefs.get(this))
-        if (!store.getBool(Prefs.NOTIF_ASKED, false)) {
-            requestPermissions(
-                arrayOf(Manifest.permission.POST_NOTIFICATIONS),
-                REQ_POST_NOTIFICATIONS
-            )
-        } else {
-            startActivity(
-                Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-            )
+        when {
+            Build.VERSION.SDK_INT >= 33 &&
+                checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+                PackageManager.PERMISSION_GRANTED -> {
+                if (!store.getBool(Prefs.NOTIF_ASKED, false)) {
+                    requestPermissions(
+                        arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                        REQ_POST_NOTIFICATIONS
+                    )
+                } else {
+                    startActivity(
+                        Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+                    )
+                }
+            }
+            else -> {
+                // Servicio detenido (p. ej. tras reinicio): reactivar
+                ContextCompat.startForegroundService(
+                    this, Intent(this, BatteryMonitorService::class.java)
+                )
+                tvPermWarning.postDelayed({ refreshPermissionUi() }, 800)
+            }
         }
     }
 

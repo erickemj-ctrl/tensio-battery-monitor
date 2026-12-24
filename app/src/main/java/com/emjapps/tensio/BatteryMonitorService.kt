@@ -52,13 +52,17 @@ class BatteryMonitorService : Service() {
                 // Al conectar el cargador suena el saludo elegido en
                 // Configuración (intro, welcome o ninguno).
                 if (Prefs.get(context).getBoolean(Prefs.VOICE_ENABLED, false)) {
-                    val first = alerts.first()
-                    if (first.type == AlertType.PLUGGED) {
+                    val plug = alerts.firstOrNull { it.type == AlertType.PLUGGED }
+                    if (plug != null) {
+                        // Al conectar: el saludo elegido (intro/welcome/ninguno)
                         val greeting = Prefs.get(context)
                             .getString(Prefs.GREETING, "intro") ?: "intro"
                         if (greeting != "none") VoicePlayer.play(context, greeting)
                     } else {
-                        VoicePlayer.play(context, VoicePlayer.keyFor(first))
+                        // Voz del aviso más relevante (no el primero)
+                        VoicePlayer.pickVoice(alerts, snapshot.percent)?.let {
+                            VoicePlayer.play(context, VoicePlayer.keyFor(it))
+                        }
                     }
                 }
             }

@@ -140,6 +140,24 @@ class AlertEngineTest {
     // ---------- Robustez ----------
 
     @Test
+    fun vozEligeElAvisoMasRelevante() {
+        // Con varios avisos a la vez: FULL manda; si solo hay niveles,
+        // el más cercano al % actual (el recién cruzado); los cambios
+        // de conexión mandan sobre los niveles
+        val many = listOf(
+            Alert(AlertType.LEVEL, 20), Alert(AlertType.LEVEL, 80), Alert(AlertType.FULL, 100)
+        )
+        assertEquals(AlertType.FULL, VoicePlayer.pickVoice(many, 100)?.type)
+
+        val levels = listOf(Alert(AlertType.LEVEL, 20), Alert(AlertType.LEVEL, 80))
+        assertEquals(80, VoicePlayer.pickVoice(levels, 100)?.value)
+        assertEquals(20, VoicePlayer.pickVoice(levels, 15)?.value)
+
+        val down = listOf(Alert(AlertType.LEVEL, 20), Alert(AlertType.UNPLUGGED))
+        assertEquals(AlertType.UNPLUGGED, VoicePlayer.pickVoice(down, 20)?.type)
+    }
+
+    @Test
     fun rachaSinRepeticiones() {
         val engine = engineWith() //50
         var fired = 0
