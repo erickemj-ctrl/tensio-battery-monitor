@@ -121,7 +121,7 @@ header.scrolled .nav { padding: 10px 0; }
   margin-top: 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--muted);
 }
-.hero .hero-shot { max-width: 840px; margin: 46px auto 0; }
+.hero .hero-shot { width: 100%; max-width: 840px; margin: 46px auto 0; }
 .cta-row { display: flex; gap: 16px; justify-content: center; margin-top: 38px; flex-wrap: wrap; }
 .stats { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin-top: 56px; }
 .stat b { display: block; font-size: 38px; font-weight: 800;
