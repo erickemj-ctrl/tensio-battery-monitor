@@ -40,15 +40,26 @@ class BatteryMonitorService : Service() {
             val alerts = AlertEngine(PrefsStore(Prefs.get(context))).evaluate(snapshot)
             // Home: sesión de carga + muestras para la ETA (local, sin red)
             SessionTracker.onBattery(context, snapshot)
+            // Widgets de inicio: actualización en vivo con datos reales
+            TensioWidgets.updateAll(context)
             // Registro local en logcat (solo diagnóstico; nada sale del móvil)
             Log.d(TAG, "eval p=${snapshot.percent} st=${snapshot.status} " +
                 "plugged=${snapshot.plugged} temp=${snapshot.tempTenths} -> $alerts")
             if (alerts.isNotEmpty()) {
                 Log.i(TAG, "ALERTAS: $alerts")
                 NotificationHelper.show(context, alerts)
-                // Aviso por voz (si el usuario lo activó): primer aviso
+                // Aviso por voz (si el usuario lo activó): primer aviso.
+                // Al conectar el cargador suena el saludo elegido en
+                // Configuración (intro, welcome o ninguno).
                 if (Prefs.get(context).getBoolean(Prefs.VOICE_ENABLED, false)) {
-                    VoicePlayer.play(context, VoicePlayer.keyFor(alerts.first()))
+                    val first = alerts.first()
+                    if (first.type == AlertType.PLUGGED) {
+                        val greeting = Prefs.get(context)
+                            .getString(Prefs.GREETING, "intro") ?: "intro"
+                        if (greeting != "none") VoicePlayer.play(context, greeting)
+                    } else {
+                        VoicePlayer.play(context, VoicePlayer.keyFor(first))
+                    }
                 }
             }
         }

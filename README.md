@@ -136,6 +136,36 @@ propio idioma; no hay que cambiar el sistema) y auto-guardado.
   Borrar historial, Privacidad y Acerca de. Sonidos del
   `TENSIO_SOUND_KIT` por evento + separadores en Alertas — ver
   informe F4.
+- **F4b — Pantallas de detalle** ✅ **Charging Screen** (batería con
+  halo ámbar, ETA, temperatura/duración, estado Cargando/Completa/
+  Descargando según lectura real) y **Temperatura** (dial, evolución
+  con `LineChartView` con máx/mín + hora del pico, alerta con umbral)
+  — abribles desde el home; ver informe F4b. Escala de alertas con
+  **campanas tocables** (vibración sutil + abren Alertas) en cada
+  nivel. **Voces de asistente Sarah/James** (intro + welcome al
+  conectar el cargador) con **selector moderno de tarjetas** en
+  Configuración. Pantalla **Acerca de TENSIO** premium con logo
+  **EMJ Apps** orbital (degradado cian/púrpura).
+- **F5 — Animaciones y Timeline** ✅ transiciones de color + destello
+  al conectar/desconectar y pulso del pill; **Timeline** en pantalla
+  propia con barras por sesión (sustituye al Gantt) y navegación por
+  día; **dial de Temperatura vivo** (arco temp/umbral + anillo
+  rotatorio). **Saludo al configurable** (Introducción/Bienvenida/
+  Ninguno, solo uno suena al conectar) y barras del Timeline con
+  animación de entrada. **Pico marcado en el dial** de Temperatura,
+  **sonidos UI** en chips/switches y pantalla **Apps y salud**
+  (ciclos de carga + apps más activas por tiempo en pantalla).
+  **Estilos animados**: anillo Clásico/Neón/Segmentado/Fluido y
+  batería Clásica/Fluido (oleaje + burbujas), con **colores por
+  estado** (azul cargando, verde >60 %, ámbar 30–59 %, rojo ≤29 %) y
+  **selectores premium** en Configuración. **Widgets de inicio** (8
+  formatos del brand kit: dial 2x2, vertical 2x2, capsule 2x2, fluid
+  circle 2x2, level 4x1, fluid capsule 4x1, temperature 4x1,
+  charging 4x2) con datos reales, actualización en vivo, **vista
+  previa** en el selector del launcher y **redimensionables** —
+  galería en Configuración → «Widgets de inicio». **4 estilos de
+  indicador en el home** (Anillo, Batería, Cápsula segmentada y
+  Círculo líquido) según el mockup «Estados de carga».
 - **F4 — Personalización:** sonidos, vibración, preferencias y
   evaluación de voz/historial (solo lo aprobado).
 - **F5 — QA y release candidata:** pruebas en Pixel y Xiaomi, consumo,

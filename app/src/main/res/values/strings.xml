@@ -179,6 +179,17 @@
     <string name="gantt_sub">Carga y temperatura por sesión</string>
     <string name="gantt_row_info">%1$d min · %2$s</string>
     <string name="gantt_row_info_pp">%1$d min · %2$s · +%3$d pp</string>
+
+    <!-- Timeline (pantalla propia, barras por sesión) -->
+    <string name="timeline_title">Línea de tiempo</string>
+    <string name="timeline_sub">Sesiones de carga del día</string>
+    <string name="timeline_open">Ver línea de tiempo</string>
+    <string name="timeline_empty">Sin sesiones este día</string>
+    <string name="timeline_total">Total del día</string>
+    <string name="timeline_sessions">Sesiones</string>
+    <string name="timeline_gained">Carga ganada</string>
+    <string name="cd_prev_day">Día anterior</string>
+    <string name="cd_next_day">Día siguiente</string>
     <string name="date_today">Hoy</string>
     <string name="date_yesterday">Ayer</string>
 
@@ -223,6 +234,59 @@
     <string name="row_voice_type">Tipo de voz</string>
     <string name="voice_female">Femenina</string>
     <string name="voice_male">Masculina</string>
+    <string name="voice_name_sarah">Sarah</string>
+    <string name="voice_name_james">James</string>
+    <string name="voice_test">Probar</string>
+    <string name="voice_selected">Seleccionada</string>
+    <string name="cd_voice_sample">Reproducir muestra de voz</string>
+    <string name="greeting_title">Saludo al conectar el cargador</string>
+    <string name="greeting_sub">Elige qué voz suena al conectar</string>
+    <string name="greeting_intro">Introducción</string>
+    <string name="greeting_welcome">Bienvenida</string>
+    <string name="greeting_none">Ninguno</string>
+    <string name="ring_style_title">Estilo del anillo</string>
+    <string name="battery_style_title">Estilo de la batería</string>
+    <string name="style_classic">Clásico</string>
+    <string name="style_neon">Neón</string>
+    <string name="style_segments">Segmentado</string>
+    <string name="style_fluid">Fluido</string>
+    <string name="opt_classic_arc">Arco continuo con halo suave</string>
+    <string name="opt_neon_arc">Destello viajero y brillo intenso</string>
+    <string name="opt_segments_arc">Diez bloques tipo indicador</string>
+    <string name="opt_fluid_arc">Líquido animado en el centro</string>
+    <string name="opt_classic_fill">Relleno sólido clásico</string>
+    <string name="opt_fluid_fill">Oleaje, crestas y burbujas</string>
+    <string name="opt_home_ring">Gauge circular</string>
+    <string name="opt_home_battery">Batería vertical</string>
+    <string name="style_capsule">Cápsula</string>
+    <string name="style_circle">Círculo</string>
+    <string name="opt_home_capsule">Cápsula segmentada</string>
+    <string name="opt_home_circle">Círculo con líquido</string>
+
+    <!-- Widgets de pantalla de inicio (5 formatos del brand kit) -->
+    <string name="widgets_gallery_title">Widgets</string>
+    <string name="widgets_gallery_sub">Energía, de un vistazo.</string>
+    <string name="widgets_gallery_note">Añádelos desde el inicio: mantén pulsado el fondo → Widgets → TENSIO. Se actualizan solos con datos reales del dispositivo.</string>
+    <string name="widget_dial_name">dial 2x2</string>
+    <string name="widget_vertical_name">vertical 2x2</string>
+    <string name="widget_level_name">level 4x1</string>
+    <string name="widget_temp_name">temperature 4x1</string>
+    <string name="widget_charging_name">charging 4x2</string>
+    <string name="widget_capsule_name">capsule 2x2</string>
+    <string name="widget_circle_name">fluid circle 2x2</string>
+    <string name="widget_fluid_capsule_name">fluid capsule 4x1</string>
+    <string name="widget_dial_desc">Gauge circular con el nivel y el estado</string>
+    <string name="widget_vertical_desc">Batería vertical con el nivel actual</string>
+    <string name="widget_level_desc">Nivel de batería con barra y estado</string>
+    <string name="widget_temp_desc">Lectura de temperatura con su evolución</string>
+    <string name="widget_charging_desc">Sesión de carga: nivel, temperatura y próximo aviso</string>
+    <string name="widget_capsule_desc">Cápsula segmentada con el nivel de batería</string>
+    <string name="widget_circle_desc">Círculo con líquido animado y porcentaje</string>
+    <string name="widget_fluid_capsule_desc">Cápsula con líquido y porcentaje</string>
+    <string name="widget_next">Aviso al %1$d %%</string>
+    <string name="label_battery">Batería</string>
+    <string name="row_widgets_add">Widgets de inicio</string>
+    <string name="row_widgets_add_sub">Galería y cómo añadirlos</string>
     <string name="row_widgets">Widgets</string>
     <string name="row_widgets_sub">Estilos de batería</string>
     <string name="row_export">Exportar historial</string>
@@ -239,5 +303,58 @@
     <string name="delete_confirm_msg">Se eliminarán todas las sesiones guardadas de este dispositivo. Esta acción no se puede deshacer.</string>
     <string name="delete_done">Historial borrado</string>
     <string name="about_text">TENSIO Battery Monitor · versión 0.1.0 (conceptual)\nDesigned by EMJ Apps.\n\nAplicación local y privada: sin cuentas, sin rastreo y sin conexión a Internet.\nLicencia Apache-2.0.</string>
+
+    <!-- Acerca de (mockup «Acerca de») -->
+    <string name="about_title">Acerca de TENSIO</string>
+    <string name="about_version">VERSIÓN 1.0</string>
+    <string name="about_tagline">Tu energía bajo control.</string>
+    <string name="about_privacy_title">Privacidad por diseño</string>
+    <string name="about_privacy_1">Sin publicidad · Sin cuentas</string>
+    <string name="about_privacy_2">Sin rastreo · Sin analítica</string>
+    <string name="about_privacy_3">Datos guardados localmente</string>
+    <string name="about_monitor_title">Monitorización, no control físico</string>
+    <string name="about_monitor_text">TENSIO no detiene físicamente la carga\nni garantiza la salud de la batería.</string>
+    <string name="cd_emj_logo">EMJ Apps</string>
     <string name="section_more_alerts">Otros avisos</string>
+
+    <!-- Charging Screen (mockup «Charging Screen») -->
+    <string name="charging_title">Cargando</string>
+    <string name="charging_subtitle">Sesión en curso</string>
+    <string name="charging_subtitle_off">Sin sesión de carga</string>
+    <string name="charging_level_label">Nivel de batería</string>
+    <string name="charging_eta">Estimados hasta el %1$d %%</string>
+    <string name="label_duration">Duración</string>
+
+    <!-- Temperatura (mockup «Temperatura») -->
+    <string name="temp_title">Temperatura</string>
+    <string name="temp_subtitle">Lectura del dispositivo</string>
+    <string name="temp_current">Lectura actual</string>
+    <string name="temp_evolution">Evolución de temperatura</string>
+    <string name="temp_series">Sesión actual · °C</string>
+    <string name="temp_alert">Alerta de temperatura</string>
+    <string name="temp_alert_threshold">Umbral elegido: %1$d °C</string>
+    <string name="temp_alert_note">La alerta es informativa.</string>
+    <string name="temp_peak">Pico %1$s · %2$s</string>
+
+    <!-- Apps y salud (ciclos + apps que consumen) -->
+    <string name="health_title">Apps y salud</string>
+    <string name="health_sub">Datos reales del dispositivo</string>
+    <string name="health_open">Apps y salud</string>
+    <string name="health_open_sub">Consumo por app y ciclos de carga</string>
+    <string name="health_cycles_title">Salud de la batería</string>
+    <string name="health_cycles_device">Ciclos (lectura del dispositivo)</string>
+    <string name="health_cycles_est">Ciclos estimados por TENSIO</string>
+    <string name="health_band_new">Como nuevo</string>
+    <string name="health_band_good">Buen estado</string>
+    <string name="health_band_used">Con uso</string>
+    <string name="health_band_worn">Desgastada</string>
+    <string name="health_note">Estimación según ciclos de carga (típico: 800–1000 ciclos hasta ~80 % de capacidad). TENSIO no puede medir la capacidad real de la batería.</string>
+    <string name="health_sessions">Sesiones registradas</string>
+    <string name="health_charged">Carga acumulada</string>
+    <string name="apps_title">Apps más activas</string>
+    <string name="apps_sub">Tiempo en pantalla · últimas 24 h</string>
+    <string name="apps_note">Android no permite leer el consumo exacto por app; el tiempo en pantalla es el dato real disponible.</string>
+    <string name="apps_permission">Se necesita permiso de acceso a uso</string>
+    <string name="apps_grant">Conceder permiso</string>
+    <string name="apps_empty">Sin datos de uso todavía</string>
 </resources>

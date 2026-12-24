@@ -35,11 +35,13 @@ class MainActivity : Activity() {
     // Estado real más reciente (lo aporta el broadcast del sistema)
     private var lastPercent = -1
     private var lastPlugged = 0
+    private var lastChargingState: Boolean? = null
     private var lastStatus = BatteryManager.BATTERY_STATUS_UNKNOWN
     private var lastTempTenths = -1
 
     private lateinit var ringGauge: RingGaugeView
     private lateinit var gaugeBolt: ImageView
+    private lateinit var tvGaugeLabel: TextView
     private lateinit var tvGaugePercent: TextView
     private lateinit var pillDot: View
     private lateinit var pillText: TextView
@@ -57,6 +59,9 @@ class MainActivity : Activity() {
     // Variante «Batería» del home
     private lateinit var variantRing: View
     private lateinit var variantBattery: View
+    private lateinit var capsuleGauge: CapsuleGaugeView
+    private lateinit var circleGauge: FluidCircleView
+    private lateinit var heroOverlay: View
     private lateinit var pillDotB: View
     private lateinit var pillTextB: TextView
     private lateinit var heroPercent: TextView
@@ -98,6 +103,7 @@ class MainActivity : Activity() {
 
         ringGauge = findViewById(R.id.ring_gauge)
         gaugeBolt = findViewById(R.id.gauge_bolt)
+        tvGaugeLabel = findViewById(R.id.tv_gauge_label)
         tvGaugePercent = findViewById(R.id.tv_gauge_percent)
         pillDot = findViewById(R.id.pill_dot)
         pillText = findViewById(R.id.tv_pill_text)
@@ -116,6 +122,9 @@ class MainActivity : Activity() {
         // Variante «Batería»
         variantRing = findViewById(R.id.variant_ring)
         variantBattery = findViewById(R.id.variant_battery)
+        capsuleGauge = findViewById(R.id.capsule_gauge)
+        circleGauge = findViewById(R.id.circle_gauge)
+        heroOverlay = findViewById(R.id.hero_overlay)
         pillDotB = findViewById(R.id.pill_dot_b)
         pillTextB = findViewById(R.id.tv_pill_text_b)
         heroPercent = findViewById(R.id.tv_hero_percent)
@@ -166,6 +175,27 @@ class MainActivity : Activity() {
         findViewById<View>(R.id.btn_session_detail).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
+        // Batería (ambas variantes) → Charging Screen
+        // (RingGaugeView consume los toques: el click va en la vista)
+        ringGauge.setOnClickListener {
+            startActivity(Intent(this, ChargingActivity::class.java))
+        }
+        findViewById<View>(R.id.hero_ring).setOnClickListener {
+            startActivity(Intent(this, ChargingActivity::class.java))
+        }
+        findViewById<View>(R.id.battery_view).setOnClickListener {
+            startActivity(Intent(this, ChargingActivity::class.java))
+        }
+        // Campanas de la escala de alertas → pestaña Alertas
+        ringGauge.onBellClick = { startActivity(Intent(this, AlertsActivity::class.java)) }
+        batteryViewB.onBellClick = { startActivity(Intent(this, AlertsActivity::class.java)) }
+        // Tarjetas de temperatura → pantalla Temperatura
+        findViewById<View>(R.id.card_temp).setOnClickListener {
+            startActivity(Intent(this, TemperatureActivity::class.java))
+        }
+        findViewById<View>(R.id.card_temp_b).setOnClickListener {
+            startActivity(Intent(this, TemperatureActivity::class.java))
+        }
 
         BottomNav.bind(this, R.id.nav_home)
     }
@@ -197,7 +227,30 @@ class MainActivity : Activity() {
         }
         refreshPermissionUi()
         applyHomeStyle()
+        applyWidgetStyles()
         refreshDynamic()
+    }
+
+    /** Estilos animados del anillo y la batería (Configuración). */
+    private fun applyWidgetStyles() {
+        val p = Prefs.get(this)
+        val ringStyle = p.getString(Prefs.RING_STYLE, "classic") ?: "classic"
+        ringGauge.setStyle(ringStyle)
+        batteryViewB.setStyle(p.getString(Prefs.BATTERY_STYLE, "classic") ?: "classic")
+
+        // Con fluido en el anillo, el rayo y la etiqueta necesitan
+        // contraste sobre el líquido: blancos con sombra sutil
+        if (ringStyle == "fluid") {
+            gaugeBolt.imageTintList =
+                android.content.res.ColorStateList.valueOf(android.graphics.Color.WHITE)
+            tvGaugeLabel.setTextColor(android.graphics.Color.WHITE)
+            tvGaugeLabel.setShadowLayer(8f, 0f, 2f, 0xB0000000.toInt())
+        } else {
+            gaugeBolt.imageTintList =
+                android.content.res.ColorStateList.valueOf(getColor(R.color.battery_fill_secondary))
+            tvGaugeLabel.setTextColor(getColor(R.color.battery_text_muted))
+            tvGaugeLabel.setShadowLayer(0f, 0f, 0f, 0)
+        }
     }
 
     // ---------- Estado de batería → pantalla ----------
@@ -227,6 +280,8 @@ class MainActivity : Activity() {
 
         // Gauge circular con el nivel real (color semántico por estado)
         ringGauge.setLevel(percent, charging, full)
+        capsuleGauge.setLevel(percent, charging, full)
+        circleGauge.setLevel(percent, charging, full)
         tvGaugePercent.text = if (percent >= 0) "$percent%" else "—"
         gaugeBolt.visibility = if (charging && !full) View.VISIBLE else View.GONE
         ringGauge.contentDescription = when {
@@ -253,6 +308,13 @@ class MainActivity : Activity() {
         }
         applyPill(pillDot, pillText, pillLabel, pillColor)
         applyPill(pillDotB, pillTextB, pillLabel, pillColor)
+
+        // Animación al conectar/desconectar: pulso del pill (ambas variantes)
+        if (lastChargingState != charging) {
+            lastChargingState = charging
+            pulsePill(pillText)
+            pulsePill(pillTextB)
+        }
 
         // Fuente de alimentación (variante Anillo + hero de Batería)
         tvSource.text = pluggedLabel(lastPlugged)
@@ -293,7 +355,23 @@ class MainActivity : Activity() {
     private fun applyPill(dot: View, text: TextView, label: String, color: Int) {
         text.text = label
         text.setTextColor(color)
-        dot.background.setTint(color)
+        // mutate(): sin él, el tinte se comparte con TODAS las vistas
+        // que usen bg_dot (p. ej. el pill se ponía verde)
+        dot.background.mutate().setTint(color)
+    }
+
+    /** Pulso sutil del pill al conectar/desconectar el cargador. */
+    private fun pulsePill(view: View) {
+        view.animate()
+            .scaleX(0.85f).scaleY(0.85f).alpha(0.5f)
+            .setDuration(110)
+            .withEndAction {
+                view.animate()
+                    .scaleX(1f).scaleY(1f).alpha(1f)
+                    .setDuration(220)
+                    .start()
+            }
+            .start()
     }
 
     /** ETA, próximo aviso y sesión (dependen de preferencias + estado). */
@@ -306,6 +384,11 @@ class MainActivity : Activity() {
             p.getBoolean(Prefs.levelKey(lvl), lvl in Prefs.DEFAULT_LEVELS)
         }
         val nextLevel = SessionTracker.nextLevel(lastPercent, charging, enabled)
+
+        // Escala de alertas en las dos variantes del home
+        val enabledLevels = (10..100 step 10).filter(enabled)
+        ringGauge.setAlertMarks(enabledLevels, nextLevel)
+        batteryViewB.setAlertMarks(enabledLevels, nextLevel)
         val etaTarget = nextLevel ?: 100
         val etaMin = if (charging && lastPercent in 0..99) {
             SessionTracker.computeEtaMinutes(
@@ -361,11 +444,18 @@ class MainActivity : Activity() {
         else -> getString(R.string.source_dock)
     }
 
-    /** Aplica el estilo de home elegido en Ajustes (Anillo / Batería). */
+    /** Aplica el estilo de home elegido en Ajustes (4 indicadores). */
     private fun applyHomeStyle() {
-        val batteryStyle = Prefs.get(this).getString(Prefs.HOME_STYLE, "ring") == "battery"
+        val style = Prefs.get(this).getString(Prefs.HOME_STYLE, "ring") ?: "ring"
+        val batteryStyle = style == "battery"
         variantRing.visibility = if (batteryStyle) View.GONE else View.VISIBLE
         variantBattery.visibility = if (batteryStyle) View.VISIBLE else View.GONE
+
+        // Indicador del hero: Anillo / Cápsula / Círculo (variante no-batería)
+        ringGauge.visibility = if (style == "ring") View.VISIBLE else View.GONE
+        heroOverlay.visibility = if (style == "ring") View.VISIBLE else View.GONE
+        capsuleGauge.visibility = if (style == "capsule") View.VISIBLE else View.GONE
+        circleGauge.visibility = if (style == "circle") View.VISIBLE else View.GONE
     }
 
     // ---------- Permiso de notificaciones (Android 13+) ----------

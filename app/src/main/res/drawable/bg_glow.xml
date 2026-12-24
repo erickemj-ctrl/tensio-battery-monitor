@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO · halo ámbar detrás de la batería (mockup Charging Screen) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="160dp"
+        android:startColor="#33FFB547"
+        android:endColor="#00FFB547" />
+</shape>

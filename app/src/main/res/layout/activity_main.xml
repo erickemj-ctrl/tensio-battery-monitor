@@ -144,12 +144,15 @@
                     android:textColor="@color/battery_text_muted"
                     android:textSize="12sp" />
 
-                <!-- Gauge circular (héroe) -->
+                <!-- Gauge circular (héroe) — abre Charging Screen -->
                 <FrameLayout
+                    android:id="@+id/hero_ring"
                     android:layout_width="300dp"
                     android:layout_height="300dp"
                     android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="20dp">
+                    android:layout_marginTop="20dp"
+                    android:clickable="true"
+                    android:focusable="true">
 
                     <com.emjapps.tensio.RingGaugeView
                         android:id="@+id/ring_gauge"
@@ -157,7 +160,22 @@
                         android:layout_height="match_parent"
                         android:contentDescription="@string/cd_battery_idle" />
 
+                    <com.emjapps.tensio.CapsuleGaugeView
+                        android:id="@+id/capsule_gauge"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone"
+                        android:contentDescription="@string/cd_battery_idle" />
+
+                    <com.emjapps.tensio.FluidCircleView
+                        android:id="@+id/circle_gauge"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:visibility="gone"
+                        android:contentDescription="@string/cd_battery_idle" />
+
                     <LinearLayout
+                        android:id="@+id/hero_overlay"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
@@ -183,6 +201,7 @@
                             android:textStyle="bold" />
 
                         <TextView
+                            android:id="@+id/tv_gauge_label"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
@@ -223,13 +242,16 @@
                     android:orientation="horizontal">
 
                     <LinearLayout
+                        android:id="@+id/card_temp"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="7dp"
                         android:background="@drawable/bg_card"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="16dp"
+                        android:clickable="true"
+                        android:focusable="true">
 
                         <LinearLayout
                             android:layout_width="match_parent"
@@ -554,7 +576,7 @@
 
                         <com.emjapps.tensio.BatteryView
                             android:id="@+id/battery_view"
-                            android:layout_width="144dp"
+                            android:layout_width="172dp"
                             android:layout_height="200dp"
                             android:contentDescription="@string/cd_battery_idle" />
 
@@ -578,13 +600,16 @@
                     android:orientation="horizontal">
 
                     <LinearLayout
+                        android:id="@+id/card_temp_b"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginEnd="7dp"
                         android:background="@drawable/bg_card"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="16dp"
+                        android:clickable="true"
+                        android:focusable="true">
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

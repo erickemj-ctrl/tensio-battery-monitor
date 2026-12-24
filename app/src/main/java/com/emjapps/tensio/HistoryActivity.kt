@@ -9,6 +9,7 @@ package com.emjapps.tensio
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -30,8 +31,6 @@ class HistoryActivity : Activity() {
     private lateinit var weekAvg: TextView
     private lateinit var filterBar: View
     private lateinit var tvFilterChip: TextView
-    private lateinit var ganttCard: View
-    private lateinit var ganttView: DayGanttView
 
     /** Inicio del día filtrado (null = sin filtro, últimos7 días). */
     private var filterDayStart: Long? = null
@@ -52,10 +51,13 @@ class HistoryActivity : Activity() {
         weekAvg = findViewById(R.id.tv_week_avg)
         filterBar = findViewById(R.id.filter_bar)
         tvFilterChip = findViewById(R.id.tv_filter_chip)
-        ganttCard = findViewById(R.id.gantt_card)
-        ganttView = findViewById(R.id.gantt_view)
 
         BottomNav.bind(this, R.id.nav_history)
+
+        // Línea de tiempo de carga → pantalla propia (barras por sesión)
+        findViewById<View>(R.id.timeline_entry).setOnClickListener {
+            startActivity(Intent(this, TimelineActivity::class.java))
+        }
 
         // Botón calendario: filtrar por un día concreto
         findViewById<View>(R.id.btn_hist_calendar).setOnClickListener { openDatePicker() }
@@ -141,14 +143,9 @@ class HistoryActivity : Activity() {
                 if (dayStart != null) R.string.hist_no_sessions_day else R.string.hist_empty
             )
             emptyView.visibility = View.VISIBLE
-            ganttCard.visibility = View.GONE
             return
         }
         emptyView.visibility = View.GONE
-
-        // Gantt: línea de tiempo de las sesiones visibles
-        ganttCard.visibility = View.VISIBLE
-        buildGantt(entries)
 
         val inflater = LayoutInflater.from(this)
         for (session in entries) {
@@ -170,36 +167,6 @@ class HistoryActivity : Activity() {
         }
     }
 
-    /**
-     * Gantt: una fila por sesión visible, con la barra sobre el eje de
-     * 24 horas, horario a la izquierda y duración + temperatura a la
-     * derecha; color según el % final de la sesión.
-     */
-    private fun buildGantt(entries: List<SessionTracker.SessionUi>) {
-        val dayFiltered = filterDayStart != null
-        val rows = entries.reversed().map { e ->
-            val cal = Calendar.getInstance().apply { timeInMillis = e.startMs }
-            val startHour = cal.get(Calendar.HOUR_OF_DAY) + cal.get(Calendar.MINUTE) / 60f
-            val endHour = (startHour + e.minutes / 60f).coerceAtMost(24f)
-            val label = SimpleDateFormat(
-                if (dayFiltered) "HH:mm" else "d MMM HH:mm", Locale.getDefault()
-            ).format(Date(e.startMs))
-            val temp = if (e.tempTenths > 0)
-                String.format(Locale.getDefault(), "%.1f °C", e.tempTenths / 10.0)
-            else "—"
-            val info = if (e.points > 0)
-                getString(R.string.gantt_row_info_pp, e.minutes, temp, e.points)
-            else
-                getString(R.string.gantt_row_info, e.minutes, temp)
-            val color = when {
-                e.endPct >= 100 -> getColor(R.color.battery_full)
-                e.endPct >= 80 -> getColor(R.color.battery_warning)
-                else -> getColor(R.color.battery_fill_secondary)
-            }
-            DayGanttView.Row(label, startHour, endHour, info, color)
-        }
-        ganttView.setData(rows)
-    }
 
     /** «Hoy,8:15» / «Ayer,21:04» / «lun,20:46» según el mockup. */
     private fun formatSessionDate(ms: Long): String {

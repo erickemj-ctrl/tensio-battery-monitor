@@ -44,6 +44,7 @@ class SettingsActivity : Activity() {
         val night = findViewById<Switch>(R.id.switch_night)
         night.isChecked = store.getBool(Prefs.NIGHT_MODE, true)
         night.setOnCheckedChangeListener { _, checked ->
+            UiSounds.toggle(this, checked) // antes: al activarlo aún no está el silencio
             store.putBool(Prefs.NIGHT_MODE, checked)
             NotificationHelper.applyFeedback(this)
         }
@@ -52,61 +53,209 @@ class SettingsActivity : Activity() {
         val voice = findViewById<Switch>(R.id.switch_voice)
         voice.isChecked = store.getBool(Prefs.VOICE_ENABLED, false)
         voice.setOnCheckedChangeListener { _, checked ->
+            UiSounds.toggle(this, checked)
             store.putBool(Prefs.VOICE_ENABLED, checked)
-            if (checked) VoicePlayer.play(this, "full") // demostración
-            else VoicePlayer.stop()
+            if (checked) {
+                // demostración: el saludo elegido
+                val greeting = Prefs.get(this).getString(Prefs.GREETING, "intro") ?: "intro"
+                VoicePlayer.play(this, greeting)
+            } else VoicePlayer.stop()
         }
 
-        // --- Idioma: diálogo ES/EN ---
+        // --- Idioma: selector premium ES/EN ---
         findViewById<View>(R.id.row_language).setOnClickListener {
-            val langs = arrayOf(getString(R.string.lang_es), getString(R.string.lang_en))
-            AlertDialog.Builder(this)
-                .setTitle(R.string.settings_language)
-                .setItems(langs) { _, which ->
-                    Prefs.get(this).edit()
-                        .putString(Prefs.APP_LANGUAGE, if (which == 0) "es" else "en")
-                        .apply()
-                    recreate()
-                }
-                .show()
+            PremiumPicker.show(
+                this,
+                getString(R.string.settings_language),
+                listOf(
+                    PremiumPicker.Option("es", getString(R.string.lang_es)),
+                    PremiumPicker.Option("en", getString(R.string.lang_en))
+                ),
+                Prefs.get(this).getString(Prefs.APP_LANGUAGE, LocaleHelper.code(this))
+                    ?: LocaleHelper.code(this)
+            ) { key ->
+                Prefs.get(this).edit().putString(Prefs.APP_LANGUAGE, key).apply()
+                recreate()
+            }
         }
 
-        // --- Tipo de voz: Femenina / Masculina ---
+        // --- Tipo de voz: selector moderno Sarah (Femenina) / James (Masculina) ---
         val tvVoiceValue = findViewById<TextView>(R.id.tv_voice_value)
+        val cardFemale = findViewById<View>(R.id.card_voice_female)
+        val cardMale = findViewById<View>(R.id.card_voice_male)
+        val stateFemale = findViewById<TextView>(R.id.tv_voice_female_state)
+        val stateMale = findViewById<TextView>(R.id.tv_voice_male_state)
+
         fun refreshVoiceValue() {
             val male = Prefs.get(this).getString(Prefs.VOICE_GENDER, "female") == "male"
             tvVoiceValue.setText(if (male) R.string.voice_male else R.string.voice_female)
-        }
-        refreshVoiceValue()
-        findViewById<View>(R.id.row_voice_type).setOnClickListener {
-            val genders = arrayOf(getString(R.string.voice_female), getString(R.string.voice_male))
-            AlertDialog.Builder(this)
-                .setTitle(R.string.row_voice_type)
-                .setItems(genders) { _, which ->
-                    Prefs.get(this).edit()
-                        .putString(Prefs.VOICE_GENDER, if (which == 0) "female" else "male")
-                        .apply()
-                    refreshVoiceValue()
-                    // Muestra de la voz elegida
-                    if (Prefs.get(this).getBoolean(Prefs.VOICE_ENABLED, false)) {
-                        VoicePlayer.play(this, "full")
-                    }
-                }
-                .show()
+            cardFemale.setBackgroundResource(
+                if (male) R.drawable.bg_voice_card else R.drawable.bg_voice_card_sel
+            )
+            cardMale.setBackgroundResource(
+                if (male) R.drawable.bg_voice_card_sel else R.drawable.bg_voice_card
+            )
+            stateFemale.visibility = if (male) View.INVISIBLE else View.VISIBLE
+            stateMale.visibility = if (male) View.VISIBLE else View.INVISIBLE
         }
 
-        // --- Widgets / estilos de batería: Anillo o Batería ---
+        fun selectVoice(gender: String) {
+            UiSounds.play(this, "confirm")
+            Prefs.get(this).edit().putString(Prefs.VOICE_GENDER, gender).apply()
+            refreshVoiceValue()
+            // Muestra de la voz elegida (intro del kit)
+            VoicePlayer.play(this, "intro", gender)
+        }
+
+        refreshVoiceValue()
+        cardFemale.setOnClickListener { selectVoice("female") }
+        cardMale.setOnClickListener { selectVoice("male") }
+        findViewById<View>(R.id.btn_voice_female_test).setOnClickListener {
+            VoicePlayer.play(this, "welcome", "female")
+        }
+        findViewById<View>(R.id.btn_voice_male_test).setOnClickListener {
+            VoicePlayer.play(this, "welcome", "male")
+        }
+
+        // --- Saludo al conectar: elegir UNO de los tres ---
+        val chipIntro = findViewById<TextView>(R.id.chip_greeting_intro)
+        val chipWelcome = findViewById<TextView>(R.id.chip_greeting_welcome)
+        val chipNone = findViewById<TextView>(R.id.chip_greeting_none)
+
+        fun refreshGreeting() {
+            val selected = Prefs.get(this).getString(Prefs.GREETING, "intro") ?: "intro"
+            val chips = mapOf(
+                chipIntro to "intro",
+                chipWelcome to "welcome",
+                chipNone to "none"
+            )
+            chips.forEach { (chip, key) ->
+                val on = key == selected
+                chip.setBackgroundResource(
+                    if (on) R.drawable.bg_period_active else R.drawable.bg_button
+                )
+                chip.setTextColor(getColor(
+                    if (on) R.color.text_primary else R.color.battery_text_muted))
+            }
+        }
+
+        fun selectGreeting(key: String) {
+            UiSounds.play(this, "confirm")
+            Prefs.get(this).edit().putString(Prefs.GREETING, key).apply()
+            refreshGreeting()
+            // Muestra del saludo elegido («Ninguno» no suena)
+            if (key != "none") VoicePlayer.play(this, key)
+            else VoicePlayer.stop()
+        }
+
+        refreshGreeting()
+        chipIntro.setOnClickListener { selectGreeting("intro") }
+        chipWelcome.setOnClickListener { selectGreeting("welcome") }
+        chipNone.setOnClickListener { selectGreeting("none") }
+
+        // --- Widgets / estilos de indicador: 4 estilos del kit ---
         findViewById<View>(R.id.row_widgets).setOnClickListener {
-            val styles = arrayOf(getString(R.string.style_ring), getString(R.string.style_battery))
-            AlertDialog.Builder(this)
-                .setTitle(R.string.row_widgets)
-                .setItems(styles) { _, which ->
-                    Prefs.get(this).edit()
-                        .putString(Prefs.HOME_STYLE, if (which == 0) "ring" else "battery")
-                        .apply()
-                    Toast.makeText(this, styles[which], Toast.LENGTH_SHORT).show()
+            PremiumPicker.show(
+                this,
+                getString(R.string.row_widgets),
+                listOf(
+                    PremiumPicker.Option(
+                        "ring", getString(R.string.style_ring),
+                        getString(R.string.opt_home_ring), R.drawable.ic_widget
+                    ),
+                    PremiumPicker.Option(
+                        "battery", getString(R.string.style_battery),
+                        getString(R.string.opt_home_battery), R.drawable.ic_bolt
+                    ),
+                    PremiumPicker.Option(
+                        "capsule", getString(R.string.style_capsule),
+                        getString(R.string.opt_home_capsule), R.drawable.ic_sliders
+                    ),
+                    PremiumPicker.Option(
+                        "circle", getString(R.string.style_circle),
+                        getString(R.string.opt_home_circle), R.drawable.ic_temperature
+                    )
+                ),
+                Prefs.get(this).getString(Prefs.HOME_STYLE, "ring") ?: "ring"
+            ) { key ->
+                Prefs.get(this).edit().putString(Prefs.HOME_STYLE, key).apply()
+            }
+        }
+
+        // --- Estilos del anillo y la batería (animaciones) ---
+        val tvRingStyle = findViewById<TextView>(R.id.tv_ring_style_value)
+        val tvBatteryStyle = findViewById<TextView>(R.id.tv_battery_style_value)
+
+        fun refreshStyleValues() {
+            val ring = Prefs.get(this).getString(Prefs.RING_STYLE, "classic") ?: "classic"
+            val batt = Prefs.get(this).getString(Prefs.BATTERY_STYLE, "classic") ?: "classic"
+            tvRingStyle.setText(
+                when (ring) {
+                    "neon" -> R.string.style_neon
+                    "segments" -> R.string.style_segments
+                    "fluid" -> R.string.style_fluid
+                    else -> R.string.style_classic
                 }
-                .show()
+            )
+            tvBatteryStyle.setText(
+                if (batt == "fluid") R.string.style_fluid else R.string.style_classic
+            )
+        }
+        refreshStyleValues()
+
+        findViewById<View>(R.id.row_ring_style).setOnClickListener {
+            PremiumPicker.show(
+                this,
+                getString(R.string.ring_style_title),
+                listOf(
+                    PremiumPicker.Option(
+                        "classic", getString(R.string.style_classic),
+                        getString(R.string.opt_classic_arc)
+                    ),
+                    PremiumPicker.Option(
+                        "neon", getString(R.string.style_neon),
+                        getString(R.string.opt_neon_arc)
+                    ),
+                    PremiumPicker.Option(
+                        "segments", getString(R.string.style_segments),
+                        getString(R.string.opt_segments_arc)
+                    ),
+                    PremiumPicker.Option(
+                        "fluid", getString(R.string.style_fluid),
+                        getString(R.string.opt_fluid_arc)
+                    )
+                ),
+                Prefs.get(this).getString(Prefs.RING_STYLE, "classic") ?: "classic"
+            ) { key ->
+                Prefs.get(this).edit().putString(Prefs.RING_STYLE, key).apply()
+                refreshStyleValues()
+            }
+        }
+
+        findViewById<View>(R.id.row_battery_style).setOnClickListener {
+            PremiumPicker.show(
+                this,
+                getString(R.string.battery_style_title),
+                listOf(
+                    PremiumPicker.Option(
+                        "classic", getString(R.string.style_classic),
+                        getString(R.string.opt_classic_fill)
+                    ),
+                    PremiumPicker.Option(
+                        "fluid", getString(R.string.style_fluid),
+                        getString(R.string.opt_fluid_fill)
+                    )
+                ),
+                Prefs.get(this).getString(Prefs.BATTERY_STYLE, "classic") ?: "classic"
+            ) { key ->
+                Prefs.get(this).edit().putString(Prefs.BATTERY_STYLE, key).apply()
+                refreshStyleValues()
+            }
+        }
+
+        // --- Widgets de inicio: galería + cómo añadirlos ---
+        findViewById<View>(R.id.row_widgets_add).setOnClickListener {
+            startActivity(Intent(this, WidgetsActivity::class.java))
         }
 
         // --- Exportar historial (CSV local + compartir) ---
@@ -134,13 +283,9 @@ class SettingsActivity : Activity() {
                 .show()
         }
 
-        // --- Acerca de ---
+        // --- Acerca de: pantalla premium (identidad + EMJ Apps) ---
         findViewById<View>(R.id.row_about).setOnClickListener {
-            AlertDialog.Builder(this)
-                .setTitle(R.string.row_about)
-                .setMessage(R.string.about_text)
-                .setPositiveButton(android.R.string.ok, null)
-                .show()
+            startActivity(Intent(this, AboutActivity::class.java))
         }
     }
 

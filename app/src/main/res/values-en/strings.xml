@@ -179,6 +179,17 @@
     <string name="gantt_sub">Charging and temperature per session</string>
     <string name="gantt_row_info">%1$d min · %2$s</string>
     <string name="gantt_row_info_pp">%1$d min · %2$s · +%3$d pp</string>
+
+    <!-- Timeline (own screen, bars per session) -->
+    <string name="timeline_title">Timeline</string>
+    <string name="timeline_sub">Charging sessions of the day</string>
+    <string name="timeline_open">View timeline</string>
+    <string name="timeline_empty">No sessions this day</string>
+    <string name="timeline_total">Day total</string>
+    <string name="timeline_sessions">Sessions</string>
+    <string name="timeline_gained">Charge gained</string>
+    <string name="cd_prev_day">Previous day</string>
+    <string name="cd_next_day">Next day</string>
     <string name="date_today">Today</string>
     <string name="date_yesterday">Yesterday</string>
 
@@ -223,6 +234,59 @@
     <string name="row_voice_type">Voice type</string>
     <string name="voice_female">Female</string>
     <string name="voice_male">Male</string>
+    <string name="voice_name_sarah">Sarah</string>
+    <string name="voice_name_james">James</string>
+    <string name="voice_test">Try</string>
+    <string name="voice_selected">Selected</string>
+    <string name="cd_voice_sample">Play voice sample</string>
+    <string name="greeting_title">Greeting when charger connects</string>
+    <string name="greeting_sub">Choose which voice plays on connect</string>
+    <string name="greeting_intro">Introduction</string>
+    <string name="greeting_welcome">Welcome</string>
+    <string name="greeting_none">None</string>
+    <string name="ring_style_title">Ring style</string>
+    <string name="battery_style_title">Battery style</string>
+    <string name="style_classic">Classic</string>
+    <string name="style_neon">Neon</string>
+    <string name="style_segments">Segmented</string>
+    <string name="style_fluid">Fluid</string>
+    <string name="opt_classic_arc">Continuous arc with soft glow</string>
+    <string name="opt_neon_arc">Traveling shimmer, strong glow</string>
+    <string name="opt_segments_arc">Ten gauge-style blocks</string>
+    <string name="opt_fluid_arc">Animated liquid in the center</string>
+    <string name="opt_classic_fill">Classic solid fill</string>
+    <string name="opt_fluid_fill">Waves, crests and bubbles</string>
+    <string name="opt_home_ring">Circular gauge</string>
+    <string name="opt_home_battery">Vertical battery</string>
+    <string name="style_capsule">Capsule</string>
+    <string name="style_circle">Circle</string>
+    <string name="opt_home_capsule">Segmented capsule</string>
+    <string name="opt_home_circle">Liquid circle</string>
+
+    <!-- Home screen widgets (5 brand-kit formats) -->
+    <string name="widgets_gallery_title">Widgets</string>
+    <string name="widgets_gallery_sub">Energy at a glance.</string>
+    <string name="widgets_gallery_note">Add them from your home screen: long-press the background → Widgets → TENSIO. They update automatically with real device data.</string>
+    <string name="widget_dial_name">dial 2x2</string>
+    <string name="widget_vertical_name">vertical 2x2</string>
+    <string name="widget_level_name">level 4x1</string>
+    <string name="widget_temp_name">temperature 4x1</string>
+    <string name="widget_charging_name">charging 4x2</string>
+    <string name="widget_capsule_name">capsule 2x2</string>
+    <string name="widget_circle_name">fluid circle 2x2</string>
+    <string name="widget_fluid_capsule_name">fluid capsule 4x1</string>
+    <string name="widget_dial_desc">Circular gauge with level and status</string>
+    <string name="widget_vertical_desc">Vertical battery with current level</string>
+    <string name="widget_level_desc">Battery level with bar and status</string>
+    <string name="widget_temp_desc">Temperature reading with its evolution</string>
+    <string name="widget_charging_desc">Charging session: level, temperature and next alert</string>
+    <string name="widget_capsule_desc">Segmented capsule with battery level</string>
+    <string name="widget_circle_desc">Circle with liquid and percentage</string>
+    <string name="widget_fluid_capsule_desc">Capsule with liquid and percentage</string>
+    <string name="widget_next">Alert at %1$d%%</string>
+    <string name="label_battery">Battery</string>
+    <string name="row_widgets_add">Home widgets</string>
+    <string name="row_widgets_add_sub">Gallery and how to add them</string>
     <string name="row_widgets">Widgets</string>
     <string name="row_widgets_sub">Battery styles</string>
     <string name="row_export">Export history</string>
@@ -239,5 +303,58 @@
     <string name="delete_confirm_msg">All saved sessions will be removed from this device. This cannot be undone.</string>
     <string name="delete_done">History deleted</string>
     <string name="about_text">TENSIO Battery Monitor · version 0.1.0 (concept)\nDesigned by EMJ Apps.\n\nLocal and private app: no accounts, no tracking, no internet connection.\nApache-2.0 license.</string>
+
+    <!-- Acerca de (mockup «Acerca de») -->
+    <string name="about_title">About TENSIO</string>
+    <string name="about_version">VERSION 1.0</string>
+    <string name="about_tagline">Energy under control.</string>
+    <string name="about_privacy_title">Privacy by design</string>
+    <string name="about_privacy_1">No ads · No accounts</string>
+    <string name="about_privacy_2">No tracking · No analytics</string>
+    <string name="about_privacy_3">Data stored locally</string>
+    <string name="about_monitor_title">Monitoring, not physical control</string>
+    <string name="about_monitor_text">TENSIO does not physically stop charging\nnor guarantee battery health.</string>
+    <string name="cd_emj_logo">EMJ Apps</string>
     <string name="section_more_alerts">More alerts</string>
+
+    <!-- Charging Screen (mockup «Charging Screen») -->
+    <string name="charging_title">Charging</string>
+    <string name="charging_subtitle">Session in progress</string>
+    <string name="charging_subtitle_off">No charging session</string>
+    <string name="charging_level_label">Battery level</string>
+    <string name="charging_eta">Estimated until %1$d%%</string>
+    <string name="label_duration">Duration</string>
+
+    <!-- Temperature (mockup «Temperatura») -->
+    <string name="temp_title">Temperature</string>
+    <string name="temp_subtitle">Device reading</string>
+    <string name="temp_current">Current reading</string>
+    <string name="temp_evolution">Temperature evolution</string>
+    <string name="temp_series">Current session · °C</string>
+    <string name="temp_alert">Temperature alert</string>
+    <string name="temp_alert_threshold">Threshold: %1$d °C</string>
+    <string name="temp_alert_note">This alert is informational.</string>
+    <string name="temp_peak">Peak %1$s · %2$s</string>
+
+    <!-- Apps & health (cycles + consuming apps) -->
+    <string name="health_title">Apps &amp; health</string>
+    <string name="health_sub">Real device data</string>
+    <string name="health_open">Apps &amp; health</string>
+    <string name="health_open_sub">Per-app usage and charge cycles</string>
+    <string name="health_cycles_title">Battery health</string>
+    <string name="health_cycles_device">Cycles (device reading)</string>
+    <string name="health_cycles_est">Cycles estimated by TENSIO</string>
+    <string name="health_band_new">Like new</string>
+    <string name="health_band_good">Good condition</string>
+    <string name="health_band_used">Worn in</string>
+    <string name="health_band_worn">Worn out</string>
+    <string name="health_note">Estimate based on charge cycles (typical: 800–1000 cycles down to ~80% capacity). TENSIO cannot measure real battery capacity.</string>
+    <string name="health_sessions">Logged sessions</string>
+    <string name="health_charged">Total charged</string>
+    <string name="apps_title">Most active apps</string>
+    <string name="apps_sub">Screen time · last 24 h</string>
+    <string name="apps_note">Android does not expose per-app battery drain; screen time is the real available data.</string>
+    <string name="apps_permission">Usage access permission needed</string>
+    <string name="apps_grant">Grant permission</string>
+    <string name="apps_empty">No usage data yet</string>
 </resources>

@@ -15,6 +15,9 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Base obligatoria para cualquier servicio en primer plano (API 28+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Apps y salud: tiempo en pantalla (concedido por el usuario) -->
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
@@ -63,6 +66,130 @@
             android:exported="false"
             android:label="@string/tab_data"
             android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Charging Screen (sesión en curso) -->
+        <activity
+            android:name=".ChargingActivity"
+            android:exported="false"
+            android:label="@string/charging_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Temperatura (lectura y evolución) -->
+        <activity
+            android:name=".TemperatureActivity"
+            android:exported="false"
+            android:label="@string/temp_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Acerca de (identidad + EMJ Apps) -->
+        <activity
+            android:name=".AboutActivity"
+            android:exported="false"
+            android:label="@string/about_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Línea de tiempo de carga (barras por sesión) -->
+        <activity
+            android:name=".TimelineActivity"
+            android:exported="false"
+            android:label="@string/timeline_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Apps y salud (ciclos + apps que consumen) -->
+        <activity
+            android:name=".HealthActivity"
+            android:exported="false"
+            android:label="@string/health_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- F5: Galería de widgets de inicio -->
+        <activity
+            android:name=".WidgetsActivity"
+            android:exported="false"
+            android:label="@string/widgets_gallery_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- Widgets de pantalla de inicio (5 formatos del brand kit) -->
+        <receiver
+            android:name=".DialWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_dial_info" />
+        </receiver>
+        <receiver
+            android:name=".VerticalWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_vertical_info" />
+        </receiver>
+        <receiver
+            android:name=".LevelWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_level_info" />
+        </receiver>
+        <receiver
+            android:name=".TempWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_temp_info" />
+        </receiver>
+        <receiver
+            android:name=".ChargingWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_charging_info" />
+        </receiver>
+        <receiver
+            android:name=".CapsuleWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_capsule_info" />
+        </receiver>
+        <receiver
+            android:name=".CircleWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_circle_info" />
+        </receiver>
+        <receiver
+            android:name=".FluidCapsuleWidgetProvider"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_fluid_capsule_info" />
+        </receiver>
 
         <!-- F2: servicio en primer plano (aprobado por el usuario).
              Android 8+ no entrega BATTERY_CHANGED a receivers del

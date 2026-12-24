@@ -37,6 +37,7 @@
     <color name="battery_full">#42D66B</color>
     <color name="battery_warning">#FFB547</color>
     <color name="battery_critical">#FF5C68</color>
+    <color name="battery_baja">#FF8A9A</color>
     <color name="battery_text">#FFFFFF</color>
     <color name="battery_text_muted">#A0A7B0</color>
 </resources>

@@ -60,6 +60,7 @@ object Prefs {
     const val LAST_SESSION_POINTS = "last_session_points"
     const val HISTORY = "sessions_history"   // JSON: [{s,d,a,b,t}] máx.50
     const val ETA_SAMPLES = "eta_samples"    // "ms,pct;ms,pct" últimos30 min
+    const val TEMP_SAMPLES = "temp_samples"  // "ms,decimas;…" últimas2 h
 
     // --- Alertas por porcentaje (10..100 de10 en10) + feedback ---
     const val LAST_PERCENT = "last_percent"  // último % observado (cruces)
@@ -69,6 +70,9 @@ object Prefs {
     const val NIGHT_MODE = "night_mode"      // Configuración: alertas silenciosas
     const val VOICE_ENABLED = "voice_enabled" // Configuración: aviso por voz
     const val VOICE_GENDER = "voice_gender"  // Configuración: "female" | "male"
+    const val GREETING = "greeting_key"     // Saludo al conectar: "intro" | "welcome"
+    const val RING_STYLE = "ring_style"     // Anillo: "classic" | "neon" | "segments"
+    const val BATTERY_STYLE = "battery_style" // Batería: "classic" | "fluid"
 
     /** Clave del interruptor de un nivel (10, 20, … 100). */
     fun levelKey(percent: Int): String = "alert_level_$percent"

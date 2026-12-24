@@ -96,6 +96,16 @@ class SessionTrackerTest {
         assertNull(SessionTracker.nextLevel(50, charging = false, enabled = only))
     }
 
+    @Test
+    fun proximoNivelAlDescargarSaltaNivelesInactivos() {
+        // Regresión: 60 % bajando con solo 20/80/100 activados debe
+        // devolver 20 (no null: el mayor ACTIVADO por debajo, no el
+        // mayor absoluto)
+        val defaults: (Int) -> Boolean = { it == 20 || it == 80 || it == 100 }
+        assertEquals(20, SessionTracker.nextLevel(60, charging = false, enabled = defaults))
+        assertEquals(80, SessionTracker.nextLevel(95, charging = false, enabled = defaults))
+    }
+
     // ---------- Muestras ----------
 
     @Test

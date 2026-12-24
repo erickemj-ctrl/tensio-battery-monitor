@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TENSIO · tarjeta de voz seleccionada (champagne, selector moderno) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#1A1710" />
+    <stroke
+        android:width="1.5dp"
+        android:color="@color/hist_accent" />
+    <corners android:radius="18dp" />
+</shape>

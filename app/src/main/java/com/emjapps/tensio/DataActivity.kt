@@ -8,6 +8,7 @@ package com.emjapps.tensio
 
 import android.app.Activity
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.view.View
@@ -42,6 +43,11 @@ class DataActivity : Activity() {
         periodDays = Prefs.get(this).getInt(Prefs.DATA_PERIOD, 7)
 
         BottomNav.bind(this, R.id.nav_data)
+
+        // Apps y salud: ciclos de carga + apps que consumen
+        findViewById<View>(R.id.health_entry).setOnClickListener {
+            startActivity(Intent(this, HealthActivity::class.java))
+        }
         val soon = Toast.makeText(this, R.string.soon, Toast.LENGTH_SHORT)
         findViewById<View>(R.id.btn_data_calendar).setOnClickListener { soon.show() }
 

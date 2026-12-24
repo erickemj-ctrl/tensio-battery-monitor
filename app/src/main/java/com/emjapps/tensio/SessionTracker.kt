@@ -23,8 +23,10 @@ import java.util.Calendar
 
 object SessionTracker {
 
-    const val SAMPLES_MAX_AGE_MS = 30L * 60_000L   //30 min
-    const val SAMPLES_MAX = 20
+    private const val SAMPLES_MAX_AGE_MS = 30L * 60_000L   //30 min
+    private const val SAMPLES_MAX = 20
+    private const val TEMP_MAX_AGE_MS = 120L * 60_000L     //2 h
+    private const val TEMP_MAX = 120
     const val SESSIONS_MAX = 50
 
     data class SessionUi(
@@ -65,7 +67,7 @@ object SessionTracker {
         if (charging) {
             (10..100 step 10).firstOrNull { it > percent && enabled(it) }
         } else {
-            (10..100 step 10).filter { it < percent }.maxOrNull()?.takeIf(enabled)
+            (10..100 step 10).filter { it < percent && enabled(it) }.maxOrNull()
         }
 
     // ---------- Datos (mockup «Charging Insights») ----------
@@ -181,11 +183,26 @@ object SessionTracker {
                 p.edit().putString(Prefs.ETA_SAMPLES, serializeSamples(updated)).apply()
             }
         }
+
+        // Muestras de temperatura (gráfica «Evolución de temperatura»)
+        if (s.tempTenths > 0) {
+            val temps = parseSamples(p.getString(Prefs.TEMP_SAMPLES, null))
+            if (temps.lastOrNull()?.second != s.tempTenths) {
+                val updated = (temps + (now to s.tempTenths))
+                    .filter { now - it.first <= TEMP_MAX_AGE_MS }
+                    .takeLast(TEMP_MAX)
+                p.edit().putString(Prefs.TEMP_SAMPLES, serializeSamples(updated)).apply()
+            }
+        }
     }
 
     /** Lista de muestras actuales para la ETA. */
     fun etaSamples(context: Context): List<Pair<Long, Int>> =
         parseSamples(prefs(context).getString(Prefs.ETA_SAMPLES, null))
+
+    /** Serie de temperatura (últimas2 h) para la gráfica. */
+    fun tempSamples(context: Context): List<Pair<Long, Int>> =
+        parseSamples(prefs(context).getString(Prefs.TEMP_SAMPLES, null))
 
     /** Sesión visible para el home: activa o la última cerrada. */
     fun currentSession(context: Context, percent: Int, now: Long = System.currentTimeMillis()): SessionUi? {
