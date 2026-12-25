@@ -12,7 +12,9 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.emjapps.tensio.wear"
+        // Mismo applicationId que la app del móvil: requisito del Data Layer
+        // de Wear OS para que los datos viajen entre ambos dispositivos.
+        applicationId = "com.emjapps.tensio"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

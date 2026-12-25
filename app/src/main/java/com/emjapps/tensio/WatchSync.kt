@@ -23,6 +23,9 @@ object WatchSync {
                 dataMap.putBoolean("charging", snapshot.plugged != 0)
                 dataMap.putInt("tempTenths", snapshot.tempTenths)
                 dataMap.putInt("status", snapshot.status)
+                // ETA real: pendiente de conectar con el estimador de la app.
+                // Se envía -1 y el reloj muestra "—" (nunca datos inventados).
+                dataMap.putInt("etaMin", -1)
             }.asPutDataRequest().setUrgent()
 
             Wearable.getDataClient(context).putDataItem(request)
