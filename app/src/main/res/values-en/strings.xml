@@ -201,7 +201,7 @@
     <string name="alerts_sound">Alert sound</string>
     <string name="alerts_vibration">Vibration</string>
     <string name="channel_levels_name">Percentage alerts</string>
-    <string name="channel_levels_desc">Alert when a enabled percentage is reached (every 10 %, from 10 % to 100 %).</string>
+    <string name="channel_levels_desc" formatted="false">Alert when a enabled percentage is reached (every 10 %, from 10 % to 100 %).</string>
     <string name="notif_level_title">You reached %1$d%%</string>
     <string name="notif_level_body">The battery is at %1$d%%. Your percentage alerts are still active.</string>
     <string name="notif_level_body_actual">Crossed %1$d%% · current level %2$d%%</string>
@@ -332,7 +332,7 @@
     <string name="watch_sync_now">Sync now</string>
     <string name="watch_sync_ok">Battery sent to the watch</string>
     <string name="watch_install_title">INSTALL THE WATCH FACE ON THE WATCH</string>
-    <string name="watch_install_guide">1. Set up the network (important): the easiest way is to turn on your phone's hotspot and connect the watch to that network. Any Wi-Fi where phone and watch are on the same direct network (no "device isolation") also works.\n2. On the watch: Settings → About watch → Software info → tap "Software version" 5 times to enable developer options.\n3. On the watch: Settings → Debugging → enable "ADB debugging" and "Debug over Wi-Fi".\n4. Type the IP:port shown under "Debug over Wi-Fi" above and tap "Test watch connection".\n5. If the watch offers "Pair devices", type those details in the pairing field and tap "Pair with the watch" (first time only).\n6. Tap "Install on the watch ⌚" and accept the watch prompt if it appears. If an older version with a different signature exists, the app replaces it automatically.\n7. Pick your TENSIO watch face on the watch. You can disable debugging again whenever you like.</string>
+    <string name="watch_install_guide">1. Set up the network (important): the easiest way is to turn on your phone\'s hotspot and connect the watch to that network. Any Wi-Fi where phone and watch are on the same direct network (no "device isolation") also works.\n2. On the watch: Settings → About watch → Software info → tap "Software version" 5 times to enable developer options.\n3. On the watch: Settings → Debugging → enable "ADB debugging" and "Debug over Wi-Fi".\n4. Type the IP:port shown under "Debug over Wi-Fi" above and tap "Test watch connection".\n5. If the watch offers "Pair devices", type those details in the pairing field and tap "Pair with the watch" (first time only).\n6. Tap "Install on the watch ⌚" and accept the watch prompt if it appears. If an older version with a different signature exists, the app replaces it automatically.\n7. Pick your TENSIO watch face on the watch. You can disable debugging again whenever you like.</string>
     <string name="watch_note">Sync uses the local Bluetooth/Wi-Fi connection between your devices. The app does not use the Internet.</string>
 
     <!-- Watch installer (Phase A) -->
@@ -356,6 +356,9 @@
     <string name="watch_install_running">Working…</string>
     <string name="watch_install_ok">✓ Installed. Look for «TENSIO Dial» in the watch faces</string>
     <string name="watch_adb_unsupported">Automatic install not available on this device. Use the manual guide below.</string>
+    <string name="popup_when_title">When to show the popup</string>
+    <string name="popup_when_always">On every alert</string>
+    <string name="popup_when_programmed">Only with scheduled alerts</string>
 
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>

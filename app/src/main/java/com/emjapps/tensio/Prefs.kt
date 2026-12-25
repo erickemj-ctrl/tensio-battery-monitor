@@ -71,6 +71,8 @@ object Prefs {
     const val VOICE_ENABLED = "voice_enabled" // Configuración: aviso por voz
     const val VOICE_GENDER = "voice_gender"  // Configuración: "female" | "male"
     const val GREETING = "greeting_key"     // Saludo al conectar: "intro" | "welcome"
+    const val VOICE_CHOSEN = "voice_chosen"  // true cuando el usuario elige Sarah/James
+    const val POPUP_WHEN = "popup_when"      // Popup: "always" | "programmed"
     const val RING_STYLE = "ring_style"     // Anillo: "classic" | "neon" | "segments"
     const val BATTERY_STYLE = "battery_style" // Batería: "classic" | "fluid"
     const val ENABLE_POPUP = "enable_popup" // Popup visual sobre cualquier pantalla

@@ -101,7 +101,7 @@ class SettingsActivity : Activity() {
 
         fun selectVoice(gender: String) {
             UiSounds.play(this, "confirm")
-            Prefs.get(this).edit().putString(Prefs.VOICE_GENDER, gender).apply()
+            Prefs.get(this).edit().putString(Prefs.VOICE_GENDER, gender).putBoolean(Prefs.VOICE_CHOSEN, true).apply()
             refreshVoiceValue()
             // Muestra de la voz elegida (intro del kit)
             VoicePlayer.play(this, "intro", gender)

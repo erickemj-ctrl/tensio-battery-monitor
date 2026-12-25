@@ -356,6 +356,9 @@
     <string name="watch_install_running">Trabajando…</string>
     <string name="watch_install_ok">✓ Instalado. Busca «TENSIO Dial» en las esferas del reloj</string>
     <string name="watch_adb_unsupported">Instalación automática no disponible en este dispositivo. Usa la guía manual de abajo.</string>
+    <string name="popup_when_title">Cuándo mostrar el popup</string>
+    <string name="popup_when_always">En todos los avisos</string>
+    <string name="popup_when_programmed">Solo con alarmas programadas</string>
 
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>

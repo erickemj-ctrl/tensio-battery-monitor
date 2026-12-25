@@ -58,6 +58,31 @@ class AlertsActivity : Activity() {
         bindPrefSwitch(R.id.switch_temp, Prefs.ENABLE_TEMP, true)
         bindPrefSwitch(R.id.switch_plug, Prefs.ENABLE_PLUG, true)
         bindPrefSwitch(R.id.switch_popup, Prefs.ENABLE_POPUP, true)
+
+        // --- Cuándo mostrar el popup: selector premium ---
+        val tvWhen = findViewById<TextView>(R.id.tv_popup_when)
+        fun refreshWhen() {
+            val v = Prefs.get(this).getString(Prefs.POPUP_WHEN, "always") ?: "always"
+            tvWhen.text = getString(
+                if (v == "programmed") R.string.popup_when_programmed else R.string.popup_when_always
+            )
+        }
+        refreshWhen()
+        findViewById<View>(R.id.row_popup_when).setOnClickListener {
+            val current = Prefs.get(this).getString(Prefs.POPUP_WHEN, "always") ?: "always"
+            PremiumPicker.show(
+                this,
+                getString(R.string.popup_when_title),
+                listOf(
+                    PremiumPicker.Option("always", getString(R.string.popup_when_always)),
+                    PremiumPicker.Option("programmed", getString(R.string.popup_when_programmed))
+                ),
+                current
+            ) { selected ->
+                Prefs.get(this).edit().putString(Prefs.POPUP_WHEN, selected).apply()
+                refreshWhen()
+            }
+        }
         bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
     }
 

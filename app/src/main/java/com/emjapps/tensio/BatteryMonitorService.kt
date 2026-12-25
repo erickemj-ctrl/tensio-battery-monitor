@@ -67,8 +67,14 @@ class BatteryMonitorService : Service() {
 
                 // Popup visual sobre cualquier pantalla (aviso del
                 // usuario: también con sonidos apagados o en silencio)
-                val popupAlert = alerts.firstOrNull { it.type == AlertType.PLUGGED }
-                    ?: VoicePlayer.pickVoice(alerts, snapshot.percent)
+                // Menú «Cuándo mostrar el popup»: en todos los avisos, o
+                // solo con las alarmas programadas (niveles + carga completa)
+                val popupWhen = Prefs.get(context).getString(Prefs.POPUP_WHEN, "always") ?: "always"
+                val popupCandidates = if (popupWhen == "programmed") {
+                    alerts.filter { it.type == AlertType.LEVEL || it.type == AlertType.FULL }
+                } else alerts
+                val popupAlert = popupCandidates.firstOrNull { it.type == AlertType.PLUGGED }
+                    ?: VoicePlayer.pickVoice(popupCandidates, snapshot.percent)
                 popupAlert?.let {
                     val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
                     val uA = runCatching {
@@ -86,7 +92,16 @@ class BatteryMonitorService : Service() {
                         // Al conectar: el saludo elegido (intro/welcome/ninguno)
                         val greeting = Prefs.get(context)
                             .getString(Prefs.GREETING, "intro") ?: "intro"
-                        if (greeting != "none") VoicePlayer.play(context, greeting)
+                        // Frase real del cargador («Cargador conectado.
+                        // Comenzando la carga.»). El saludo de bienvenida
+                        // (intro/welcome) SOLO suena si el usuario eligió
+                        // explícitamente una voz (Sarah/James).
+                        val voiceChosen = Prefs.get(context).getBoolean(Prefs.VOICE_CHOSEN, false)
+                        if (greeting != "none" && voiceChosen) {
+                            VoicePlayer.playSequence(context, listOf("plug", greeting))
+                        } else {
+                            VoicePlayer.play(context, "plug")
+                        }
                     } else {
                         // Voz del aviso más relevante (no el primero)
                         VoicePlayer.pickVoice(alerts, snapshot.percent)?.let {
