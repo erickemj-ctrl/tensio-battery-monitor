@@ -359,6 +359,8 @@
     <string name="popup_when_title">When to show the popup</string>
     <string name="popup_when_always">On every alert</string>
     <string name="popup_when_programmed">Only with scheduled alerts</string>
+    <string name="popup_when_screen_off">Only when the screen is off</string>
+    <string name="popup_when_not_using">Only when you\'re not using it</string>
 
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>

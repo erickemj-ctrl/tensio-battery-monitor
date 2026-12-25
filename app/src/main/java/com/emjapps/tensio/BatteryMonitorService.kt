@@ -67,14 +67,24 @@ class BatteryMonitorService : Service() {
 
                 // Popup visual sobre cualquier pantalla (aviso del
                 // usuario: también con sonidos apagados o en silencio)
-                // Menú «Cuándo mostrar el popup»: en todos los avisos, o
-                // solo con las alarmas programadas (niveles + carga completa)
+                // Menú «Cuándo mostrar el popup»: qué avisos y en qué momento
                 val popupWhen = Prefs.get(context).getString(Prefs.POPUP_WHEN, "always") ?: "always"
+                val pm = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                val kg = context.getSystemService(Context.KEYGUARD_SERVICE) as android.app.KeyguardManager
+                val screenOff = !pm.isInteractive
+                val locked = kg.isKeyguardLocked
+                val timeOk = when (popupWhen) {
+                    "screen_off" -> screenOff
+                    "not_using" -> screenOff || locked
+                    else -> true
+                }
                 val popupCandidates = if (popupWhen == "programmed") {
                     alerts.filter { it.type == AlertType.LEVEL || it.type == AlertType.FULL }
                 } else alerts
-                val popupAlert = popupCandidates.firstOrNull { it.type == AlertType.PLUGGED }
-                    ?: VoicePlayer.pickVoice(popupCandidates, snapshot.percent)
+                val popupAlert = if (timeOk) {
+                    popupCandidates.firstOrNull { it.type == AlertType.PLUGGED }
+                        ?: VoicePlayer.pickVoice(popupCandidates, snapshot.percent)
+                } else null
                 popupAlert?.let {
                     val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
                     val uA = runCatching {

@@ -65,12 +65,25 @@ object AlertPopup {
                 WindowManager.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
-                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
+                    WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON,
                 PixelFormat.TRANSLUCENT
             ).apply { gravity = Gravity.CENTER }
 
             wm.addView(container, params)
             showing = container
+
+            // Despierta la pantalla si está apagada: el popup de alerta
+            // debe verse también con el móvil en reposo/bloqueado.
+            runCatching {
+                val pm = app.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+                val wl = pm.newWakeLock(
+                    android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or
+                        android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                    "tensio:popup"
+                )
+                wl.acquire(22000L) // el popup se cierra solo a los 20 s
+            }
 
             handler.removeCallbacks(dismissRunnable)
             handler.postDelayed(dismissRunnable, AUTO_DISMISS_MS)

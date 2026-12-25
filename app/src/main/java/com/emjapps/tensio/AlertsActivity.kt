@@ -64,7 +64,12 @@ class AlertsActivity : Activity() {
         fun refreshWhen() {
             val v = Prefs.get(this).getString(Prefs.POPUP_WHEN, "always") ?: "always"
             tvWhen.text = getString(
-                if (v == "programmed") R.string.popup_when_programmed else R.string.popup_when_always
+                when (v) {
+                    "programmed" -> R.string.popup_when_programmed
+                    "screen_off" -> R.string.popup_when_screen_off
+                    "not_using" -> R.string.popup_when_not_using
+                    else -> R.string.popup_when_always
+                }
             )
         }
         refreshWhen()
@@ -75,7 +80,9 @@ class AlertsActivity : Activity() {
                 getString(R.string.popup_when_title),
                 listOf(
                     PremiumPicker.Option("always", getString(R.string.popup_when_always)),
-                    PremiumPicker.Option("programmed", getString(R.string.popup_when_programmed))
+                    PremiumPicker.Option("programmed", getString(R.string.popup_when_programmed)),
+                    PremiumPicker.Option("screen_off", getString(R.string.popup_when_screen_off)),
+                    PremiumPicker.Option("not_using", getString(R.string.popup_when_not_using))
                 ),
                 current
             ) { selected ->
