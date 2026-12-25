@@ -60,6 +60,9 @@ class BatteryMonitorService : Service() {
                 "plugged=${snapshot.plugged} temp=${snapshot.tempTenths} -> $alerts")
             if (alerts.isNotEmpty()) {
                 Log.i(TAG, "ALERTAS: $alerts")
+            alerts.forEach { a ->
+                WatchSync.sendAlert(context, a.type.name, a.value, snapshot.percent)
+            }
                 NotificationHelper.show(context, alerts)
 
                 // Popup visual sobre cualquier pantalla (aviso del

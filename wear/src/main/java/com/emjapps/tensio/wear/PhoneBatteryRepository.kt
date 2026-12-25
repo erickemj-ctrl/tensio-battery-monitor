@@ -30,20 +30,38 @@ class PhoneBatteryRepository(
         for (event in events) {
             if (event.type != DataEvent.TYPE_CHANGED) continue
             val item = event.dataItem
-            if (item.uri.path != PATH) continue
-            try {
-                val map = DataMapItem.fromDataItem(item).dataMap
-                latest = PhoneBattery(
-                    level = map.getInt("level"),
-                    charging = map.getBoolean("charging"),
-                    tempTenths = map.getInt("tempTenths"),
-                    status = map.getInt("status"),
-                    etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1
-                )
-                Log.d(TAG, "dato del movil: level=${latest?.level} charging=${latest?.charging}")
-                onUpdated()
-            } catch (e: Exception) {
-                Log.w(TAG, "no se pudo leer el dato del móvil", e)
+            Log.d(TAG, "evento DataLayer: ${item.uri.path}")
+            when (item.uri.path) {
+                PATH_ALERT -> {
+                    try {
+                        val map = DataMapItem.fromDataItem(item).dataMap
+                        FaceAlert.trigger(
+                            context,
+                            map.getString("type") ?: "LEVEL",
+                            map.getInt("value"),
+                            map.getInt("percent")
+                        )
+                        onUpdated()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "alerta ilegible", e)
+                    }
+                }
+                PATH -> {
+                    try {
+                        val map = DataMapItem.fromDataItem(item).dataMap
+                        latest = PhoneBattery(
+                            level = map.getInt("level"),
+                            charging = map.getBoolean("charging"),
+                            tempTenths = map.getInt("tempTenths"),
+                            status = map.getInt("status"),
+                            etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1
+                        )
+                        Log.d(TAG, "dato del movil: level=${latest?.level} charging=${latest?.charging}")
+                        onUpdated()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "no se pudo leer el dato del móvil", e)
+                    }
+                }
             }
         }
     }
@@ -80,5 +98,6 @@ class PhoneBatteryRepository(
     companion object {
         private const val TAG = "TensioWear"
         const val PATH = "/tensio/battery"
+        const val PATH_ALERT = "/tensio/alert"
     }
 }

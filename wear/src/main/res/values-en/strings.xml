@@ -9,4 +9,10 @@
     <string name="label_no_data">NO DATA</string>
     <string name="label_eta">ETA TO 85%</string>
     <string name="label_temp">PHONE TEMP</string>
+    <string name="alert_kicker">ALERT!</string>
+    <string name="alert_level">Battery at %1$d%%</string>
+    <string name="alert_full">Full charge!</string>
+    <string name="alert_temp">High temperature %1$s</string>
+    <string name="alert_plugged">Charger connected</string>
+    <string name="alert_unplugged">Charger disconnected</string>
 </resources>

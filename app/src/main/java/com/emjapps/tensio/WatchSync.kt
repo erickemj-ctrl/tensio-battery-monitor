@@ -12,6 +12,7 @@ object WatchSync {
 
     private const val TAG = "TensioWatchSync"
     const val PATH = "/tensio/battery"
+    const val PATH_ALERT = "/tensio/alert"
 
     /** Empuja el estado actual de la batería al reloj. */
     fun push(context: Context, snapshot: BatterySnapshot) {
@@ -32,6 +33,22 @@ object WatchSync {
                 .addOnFailureListener { Log.w(TAG, "sync reloj falló: $it") }
         } catch (e: Exception) {
             Log.w(TAG, "sync reloj error", e)
+        }
+    }
+
+    /** Empuja una alerta al reloj: la esfera muestra el popup nativo. */
+    fun sendAlert(context: Context, type: String, value: Int, percent: Int) {
+        try {
+            val request = PutDataMapRequest.create(PATH_ALERT).apply {
+                dataMap.putLong("ts", System.currentTimeMillis())
+                dataMap.putString("type", type)
+                dataMap.putInt("value", value)
+                dataMap.putInt("percent", percent)
+            }.asPutDataRequest().setUrgent()
+            Wearable.getDataClient(context).putDataItem(request)
+                .addOnFailureListener { Log.w(TAG, "alerta al reloj falló: $it") }
+        } catch (e: Exception) {
+            Log.w(TAG, "alerta al reloj error", e)
         }
     }
 

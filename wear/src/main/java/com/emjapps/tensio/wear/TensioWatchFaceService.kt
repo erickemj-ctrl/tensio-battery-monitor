@@ -91,6 +91,8 @@ abstract class FaceRenderer(
         val ambient = renderParameters.drawMode == DrawMode.AMBIENT ||
             renderParameters.drawMode == DrawMode.MUTE
         if (ambient) drawAod(c) else drawNormal(c)
+        // Popup de alerta nativo (sobre cualquier esfera)
+        FaceAlert.active?.let { drawAlertOverlay(c, it) }
     }
 
     override fun renderHighlightLayer(
@@ -104,6 +106,63 @@ abstract class FaceRenderer(
 
     protected abstract fun drawNormal(c: FaceStyle.Ctx)
     protected abstract fun drawAod(c: FaceStyle.Ctx)
+
+    /**
+     * Popup de alerta TENSIO sobre la esfera (hermano del popup del móvil):
+     * fondo atenuado, tarjeta champagne y color semántico. Se dibuja en
+     * cualquier esfera y en ambos modos.
+     */
+    private fun drawAlertOverlay(c: FaceStyle.Ctx, alert: FaceAlert.Alert) {
+        val canvas = c.canvas
+        // Atenuar el fondo
+        canvas.drawRect(c.bounds, fillPaint(FaceStyle.BLACK, 150))
+
+        // Tarjeta
+        val rect = android.graphics.RectF(c.X(42f), c.Y(120f), c.X(408f), c.Y(392f))
+        canvas.drawRoundRect(rect, c.px(38f), c.px(38f), fillPaint(FaceStyle.PANEL))
+        canvas.drawRoundRect(rect, c.px(38f), c.px(38f), strokePaint(c.px(1.5f), FaceStyle.CHAMPAGNE))
+
+        // Kicker
+        canvas.drawText(
+            context.getString(R.string.alert_kicker),
+            c.X(225f), c.Y(172f),
+            FaceStyle.textPaint(c.px(19f), FaceStyle.CHAMPAGNE, 3f / 19f)
+        )
+
+        // Porcentaje grande (semántico)
+        val color = FaceStyle.semantic(alert.percent)
+        canvas.drawText(
+            "${alert.percent}%", c.X(225f), c.Y(252f),
+            FaceStyle.textPaint(c.px(66f), color)
+        )
+
+        // Texto del aviso (con ajuste de línea)
+        val text = when (alert.type) {
+            "FULL" -> context.getString(R.string.alert_full)
+            "TEMP" -> context.getString(
+                R.string.alert_temp,
+                String.format(java.util.Locale.US, "%.1f°C", alert.value / 10f)
+            )
+            "PLUGGED" -> context.getString(R.string.alert_plugged)
+            "UNPLUGGED" -> context.getString(R.string.alert_unplugged)
+            else -> context.getString(R.string.alert_level, alert.value)
+        }
+        val tp = android.text.TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = FaceStyle.TYPE
+            textSize = c.px(21f)
+            this.color = FaceStyle.WHITE
+            textAlign = Paint.Align.CENTER
+        }
+        val layout = android.text.StaticLayout.Builder
+            .obtain(text, 0, text.length, tp, c.px(300f).toInt())
+            .setMaxLines(3)
+            .setAlignment(android.text.Layout.Alignment.ALIGN_CENTER)
+            .build()
+        canvas.save()
+        canvas.translate(c.X(75f), c.Y(278f))
+        layout.draw(canvas)
+        canvas.restore()
+    }
 
     // ---------- helpers compartidos ----------
 
