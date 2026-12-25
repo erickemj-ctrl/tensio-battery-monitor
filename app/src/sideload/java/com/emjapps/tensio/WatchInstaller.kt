@@ -53,7 +53,12 @@ object WatchInstaller {
             val target = InetAddress.getByName(targetIp)
             for (net in cm.allNetworks) {
                 val lp = cm.getLinkProperties(net) ?: continue
-                if (lp.routes.any { runCatching { it.matches(target) }.getOrDefault(false) }) {
+                // Solo rutas específicas (subnet del reloj): la ruta por
+                // defecto coincide con cualquier IP y nos dejaría en la
+                // red equivocada.
+                if (lp.routes.any {
+                        !it.isDefaultRoute && runCatching { it.matches(target) }.getOrDefault(false)
+                    }) {
                     val ok = cm.bindProcessToNetwork(net)
                     Log.d(TAG, "red enlazada a ${lp.interfaceName} → $ok")
                     return ok

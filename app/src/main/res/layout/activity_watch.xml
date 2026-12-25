@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- TENSIO — Reloj (companion Wear OS): estado, sync e instalación -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/amoled_bg"
+    android:fillViewport="true">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="20dp">
 
@@ -219,19 +224,13 @@
         android:textSize="11sp"
         android:textStyle="bold" />
 
-    <ScrollView
+    <TextView
+        android:id="@+id/tv_guide"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="8dp"
-        android:layout_weight="1">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/watch_install_guide"
-            android:textColor="@color/battery_text_muted"
-            android:textSize="13sp" />
-    </ScrollView>
+        android:layout_height="wrap_content"
+        android:text="@string/watch_install_guide"
+        android:textColor="@color/battery_text_muted"
+        android:textSize="13sp" />
 
     <TextView
         android:layout_width="match_parent"
@@ -241,3 +240,4 @@
         android:textColor="@color/battery_text_muted"
         android:textSize="11sp" />
 </LinearLayout>
+</ScrollView>

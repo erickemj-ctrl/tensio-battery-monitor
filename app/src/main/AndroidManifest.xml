@@ -267,6 +267,7 @@
         <activity
             android:name=".WatchActivity"
             android:exported="false"
+            android:windowSoftInputMode="adjustResize"
             android:label="@string/watch_title" />
     </application>
 

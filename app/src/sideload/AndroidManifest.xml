@@ -5,4 +5,6 @@
      sabor «play» no declara este permiso. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Ver el estado de red para enlazar el ADB a la red del reloj -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 </manifest>
