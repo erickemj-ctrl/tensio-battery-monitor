@@ -58,7 +58,11 @@ class PhoneBatteryRepository(
                             etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1,
                             etaTarget = if (map.containsKey("etaTarget")) map.getInt("etaTarget") else -1
                         )
-                        Log.d(TAG, "dato del movil: level=${latest?.level} charging=${latest?.charging}")
+                        Log.d(
+                            TAG,
+                            "dato del movil: level=${latest?.level} charging=${latest?.charging} " +
+                                "eta=${latest?.etaMin} target=${latest?.etaTarget}"
+                        )
                         onUpdated()
                     } catch (e: Exception) {
                         Log.w(TAG, "no se pudo leer el dato del móvil", e)
