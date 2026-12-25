@@ -76,7 +76,7 @@ class RegentFaceService : BaseFaceService() {
             canvas.drawText("12", X(225f), Y(64f), idx)
             canvas.drawText("3", X(339f), Y(178f), idx)
             canvas.drawText("9", X(111f), Y(178f), idx)
-            FaceStyle.drawMonogram(canvas, X(207f), Y(93f), c.px(36f), fillPaint(FaceStyle.CHAMPAGNE))
+            FaceStyle.drawMonogram(canvas, X(208f), Y(89f), c.px(34f), fillPaint(FaceStyle.CHAMPAGNE))
             canvas.drawText(
                 FaceStyle.dateText(c.zdt), X(225f), Y(133f),
                 FaceStyle.textPaint(c.px(13f), FaceStyle.MUTED, 1.8f / 13f)
@@ -249,13 +249,13 @@ class RetrogradeFaceService : BaseFaceService() {
                     strokePaint(c.px(1.7f), if (major) FaceStyle.CHAMPAGNE else FaceStyle.TRACK, Paint.Cap.ROUND)
                 )
             }
-            // Aguja (nivel)
+            // Aguja (nivel) — champagne fija según el diseño, hasta el borde
             if (level in 0..100) {
                 val a = Math.toRadians(180.0 - level * 1.8)
                 canvas.drawLine(
-                    gx + c.px(88f) * Math.cos(a).toFloat(), gy - c.px(88f) * Math.sin(a).toFloat(),
-                    gx + c.px(105f) * Math.cos(a).toFloat(), gy - c.px(105f) * Math.sin(a).toFloat(),
-                    strokePaint(c.px(3.2f), color, Paint.Cap.ROUND)
+                    gx + c.px(102f) * Math.cos(a).toFloat(), gy - c.px(102f) * Math.sin(a).toFloat(),
+                    gx + c.px(117f) * Math.cos(a).toFloat(), gy - c.px(117f) * Math.sin(a).toFloat(),
+                    strokePaint(c.px(3.2f), FaceStyle.CHAMPAGNE, Paint.Cap.ROUND)
                 )
             }
             canvas.drawText("0", c.X(81f), c.Y(338f), FaceStyle.textPaint(c.px(14f), FaceStyle.MUTED))
@@ -448,8 +448,8 @@ class AtlasFaceService : BaseFaceService() {
             if (charging) {
                 val bolt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = FaceStyle.GREEN; style = Paint.Style.FILL }
                 val p = Path().apply {
-                    moveTo(c.X(203f), c.Y(150f)); lineTo(c.X(191f), c.Y(166f)); lineTo(c.X(199f), c.Y(166f))
-                    lineTo(c.X(195f), c.Y(177f)); lineTo(c.X(209f), c.Y(159f)); lineTo(c.X(201f), c.Y(159f)); close()
+                    moveTo(c.X(184f), c.Y(150f)); lineTo(c.X(172f), c.Y(166f)); lineTo(c.X(180f), c.Y(166f))
+                    lineTo(c.X(176f), c.Y(177f)); lineTo(c.X(190f), c.Y(159f)); lineTo(c.X(182f), c.Y(159f)); close()
                 }
                 canvas.drawPath(p, bolt)
             }
