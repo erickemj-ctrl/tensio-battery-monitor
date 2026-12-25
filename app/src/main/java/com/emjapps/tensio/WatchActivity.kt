@@ -35,6 +35,10 @@ class WatchActivity : Activity() {
 
         findViewById<TextView>(R.id.btn_back).setOnClickListener { finish() }
 
+        // Guardián: garantiza el servicio de monitoreo (y por tanto el envío
+        // de datos al reloj) aunque el sistema o una prueba lo hayan detenido
+        BatteryMonitorService.start(this)
+
         // Estado de conexión con el reloj + handshake de la app del reloj
         refreshStatus()
 
