@@ -335,6 +335,22 @@
     <string name="watch_install_guide">1. On the watch: Settings → About watch → Software info → tap "Software version" 5 times to enable developer options.\n2. Settings → Debugging → enable "ADB debugging" and "Debug over Wi-Fi" (watch and PC on the same network).\n3. From the PC:\n   adb connect WATCH_IP:5555\n   adb install tensio-wear.apk\n4. Accept the RSA fingerprint on the watch.\n\nOnce TENSIO is published on Google Play, the watch app will install automatically with the phone app.</string>
     <string name="watch_note">Sync uses the local Bluetooth/Wi-Fi connection between your devices. The app does not use the Internet.</string>
 
+    <!-- Watch installer (Phase A) -->
+    <string name="watch_install_card_title">WATCH APP</string>
+    <string name="watch_wear_checking">Checking the watch…</string>
+    <string name="watch_wear_status_installed">✓ Watch app installed (v%1$s)</string>
+    <string name="watch_wear_status_missing">Watch app not installed yet</string>
+    <string name="watch_extract_btn">Save the watch APK on the phone</string>
+    <string name="watch_extract_running">Extracting the APK…</string>
+    <string name="watch_extract_ok">Saved to Downloads: %1$s</string>
+    <string name="watch_extract_fail">Could not extract the APK</string>
+    <string name="watch_conn_hint">Watch IP:port (Settings → Debugging)</string>
+    <string name="watch_conn_test">Test watch connection</string>
+    <string name="watch_conn_running">Testing…</string>
+    <string name="watch_conn_ok">✓ Connection to the watch is possible</string>
+    <string name="watch_conn_fail">✗ No connection. Check the IP:port and that phone and watch are on the same network</string>
+    <string name="watch_conn_bad_format">Type the IP:port exactly as the watch shows it (e.g. 192.168.1.41:43941)</string>
+
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>
     <string name="sess_gained">Charge gained</string>

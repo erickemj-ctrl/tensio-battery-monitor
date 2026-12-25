@@ -74,6 +74,20 @@ class PhoneBatteryRepository(
 
     fun start() {
         Wearable.getDataClient(context).addListener(listener)
+        // Handshake: confirma al móvil que la app del reloj está instalada
+        try {
+            val hello = com.google.android.gms.wearable.PutDataMapRequest.create(PATH_HELLO).apply {
+                dataMap.putString(
+                    "version",
+                    try {
+                        context.packageManager.getPackageInfo(context.packageName, 0).versionName ?: "?"
+                    } catch (e: Exception) { "?" }
+                )
+            }.asPutDataRequest()
+            Wearable.getDataClient(context).putDataItem(hello)
+        } catch (e: Exception) {
+            Log.w(TAG, "hello no enviado", e)
+        }
         // Valor ya sincronizado (si el móvil ya envió alguno)
         Wearable.getDataClient(context).dataItems
             .addOnSuccessListener { buffer ->
@@ -106,5 +120,6 @@ class PhoneBatteryRepository(
         private const val TAG = "TensioWear"
         const val PATH = "/tensio/battery"
         const val PATH_ALERT = "/tensio/alert"
+        const val PATH_HELLO = "/tensio/wear_hello"
     }
 }

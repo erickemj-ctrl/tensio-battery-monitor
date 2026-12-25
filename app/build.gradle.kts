@@ -61,6 +61,30 @@ android {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
+
+    // Fase A: distribución «sideload» (web/GitHub) incluye el APK del reloj
+    // incrustado + instalador; la futura distribución «play» lo excluye para
+    // cumplir la política de Google Play (que prohíbe instalar APKs externos).
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("sideload") {
+            dimension = "distribution"
+        }
+        create("play") {
+            dimension = "distribution"
+        }
+    }
+}
+
+kotlin {
+    sourceSets {
+        getByName("sideload") {
+            kotlin.srcDir("src/sideload/java")
+        }
+        getByName("play") {
+            kotlin.srcDir("src/play/java")
+        }
+    }
 }
 
 dependencies {

@@ -335,6 +335,22 @@
     <string name="watch_install_guide">1. En el reloj: Ajustes → Acerca del reloj → Información de software → toca 5 veces «Versión de software» para activar las opciones de desarrollador.\n2. Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi» (reloj y PC en la misma red).\n3. Desde el PC:\n   adb connect IP_DEL_RELOJ:5555\n   adb install tensio-wear.apk\n4. Acepta la huella RSA en el reloj.\n\nCuando TENSIO se publique en Google Play, la app del reloj se instalará automáticamente junto con la del móvil.</string>
     <string name="watch_note">La sincronización usa la conexión local Bluetooth/Wi-Fi entre tus dispositivos. La app no usa Internet.</string>
 
+    <!-- Instalador del reloj (Fase A) -->
+    <string name="watch_install_card_title">APP DEL RELOJ</string>
+    <string name="watch_wear_checking">Comprobando el reloj…</string>
+    <string name="watch_wear_status_installed">✓ App del reloj instalada (v%1$s)</string>
+    <string name="watch_wear_status_missing">App del reloj todavía no instalada</string>
+    <string name="watch_extract_btn">Guardar APK del reloj en el móvil</string>
+    <string name="watch_extract_running">Extrayendo el APK…</string>
+    <string name="watch_extract_ok">Guardado en Descargas: %1$s</string>
+    <string name="watch_extract_fail">No se pudo extraer el APK</string>
+    <string name="watch_conn_hint">IP:puerto del reloj (Ajustes → Depuración)</string>
+    <string name="watch_conn_test">Probar conexión con el reloj</string>
+    <string name="watch_conn_running">Probando…</string>
+    <string name="watch_conn_ok">✓ Conexión posible con el reloj</string>
+    <string name="watch_conn_fail">✗ Sin conexión. Revisa la IP:puerto y que móvil y reloj estén en la misma red</string>
+    <string name="watch_conn_bad_format">Escribe la IP:puerto tal como la muestra el reloj (ej. 192.168.1.41:43941)</string>
+
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>
     <string name="sess_gained">Carga ganada</string>

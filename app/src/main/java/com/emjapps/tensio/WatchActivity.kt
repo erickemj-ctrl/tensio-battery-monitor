@@ -1,17 +1,26 @@
-// TENSIO — pantalla «Reloj» (companion Wear OS)
-// Estado de conexión con el reloj, sincronización manual de la batería
-// y guía honesta de instalación de la esfera en el reloj.
+// TENSIO — pantalla «Reloj» (companion Wear OS) + instalador Fase A
+// Estado de conexión, sincronización, instalación guiada del reloj
+// (APK incrustado, prueba de conexión y verificación por handshake).
 package com.emjapps.tensio
 
 import android.app.Activity
+import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.net.Uri
 import android.os.BatteryManager
+import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.MediaStore
 import android.view.View
+import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import java.io.File
+import java.net.InetSocketAddress
+import java.net.Socket
 
 class WatchActivity : Activity() {
 
@@ -25,7 +34,7 @@ class WatchActivity : Activity() {
 
         findViewById<TextView>(R.id.btn_back).setOnClickListener { finish() }
 
-        // Estado de conexión con el reloj
+        // Estado de conexión con el reloj + handshake de la app del reloj
         refreshStatus()
 
         // Sincronizar ahora: envía la lectura actual al reloj
@@ -38,6 +47,8 @@ class WatchActivity : Activity() {
             }
             refreshStatus()
         }
+
+        setupInstaller()
     }
 
     private fun refreshStatus() {
@@ -50,5 +61,117 @@ class WatchActivity : Activity() {
                 getString(R.string.watch_status_connected) + "\n" + names.joinToString("\n")
             }
         }
+        // Handshake: ¿la app del reloj está instalada y responde?
+        val wear = findViewById<TextView>(R.id.tv_wear_status)
+        wear.text = getString(R.string.watch_wear_checking)
+        try {
+            com.google.android.gms.wearable.Wearable.getDataClient(this).dataItems
+                .addOnSuccessListener { buffer ->
+                    var version: String? = null
+                    for (item in buffer) {
+                        if (item.uri.path == PATH_WEAR_HELLO) {
+                            try {
+                                version = com.google.android.gms.wearable.DataMapItem
+                                    .fromDataItem(item).dataMap.getString("version")
+                            } catch (e: Exception) { /* ignorar */ }
+                        }
+                    }
+                    buffer.release()
+                    wear.text = if (version != null) {
+                        getString(R.string.watch_wear_status_installed, version)
+                    } else {
+                        getString(R.string.watch_wear_status_missing)
+                    }
+                }
+                .addOnFailureListener {
+                    wear.text = getString(R.string.watch_wear_status_missing)
+                }
+        } catch (e: Exception) {
+            wear.text = getString(R.string.watch_wear_status_missing)
+        }
+    }
+
+    // ================= Instalador (sabor sideload) =================
+
+    private fun setupInstaller() {
+        val block = findViewById<View>(R.id.installer_block)
+        if (!WatchInstaller.available) {
+            block.visibility = View.GONE
+            return
+        }
+
+        // Guardar el APK del reloj en el móvil (para transferirlo)
+        findViewById<View>(R.id.btn_extract).setOnClickListener {
+            val out = findViewById<TextView>(R.id.tv_extract_result)
+            out.text = getString(R.string.watch_extract_running)
+            val apk = WatchInstaller.extractWearApk(this)
+            if (apk == null) {
+                out.text = getString(R.string.watch_extract_fail)
+                return@setOnClickListener
+            }
+            val saved = saveToDownloads(apk)
+            out.text = if (saved != null) {
+                getString(R.string.watch_extract_ok, saved)
+            } else {
+                getString(R.string.watch_extract_fail)
+            }
+        }
+
+        // Probar conexión con el puerto de depuración del reloj
+        findViewById<View>(R.id.btn_test_conn).setOnClickListener {
+            val raw = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val out = findViewById<TextView>(R.id.tv_conn_result)
+            val parts = raw.split(":")
+            val host = parts.getOrNull(0).orEmpty()
+            val port = parts.getOrNull(1)?.toIntOrNull() ?: 0
+            if (host.isEmpty() || port !in 1..65535) {
+                out.text = getString(R.string.watch_conn_bad_format)
+                return@setOnClickListener
+            }
+            out.text = getString(R.string.watch_conn_running)
+            Thread {
+                val ok = try {
+                    Socket().use { s ->
+                        s.connect(InetSocketAddress(host, port), 3000)
+                        true
+                    }
+                } catch (e: Exception) {
+                    false
+                }
+                runOnUiThread {
+                    out.text = getString(if (ok) R.string.watch_conn_ok else R.string.watch_conn_fail)
+                }
+            }.start()
+        }
+    }
+
+    /** Guarda el APK en la carpeta Descargas del usuario. Devuelve el nombre o null. */
+    private fun saveToDownloads(file: File): String? = try {
+        val name = "TENSIO-Wear-v2.0.apk"
+        if (Build.VERSION.SDK_INT >= 29) {
+            val values = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, name)
+                put(MediaStore.Downloads.MIME_TYPE, "application/vnd.android.package-archive")
+            }
+            val uri: Uri? = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+            uri?.let {
+                contentResolver.openOutputStream(it)?.use { out ->
+                    file.inputStream().use { it.copyTo(out) }
+                }
+                name
+            }
+        } else {
+            val dir = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)
+            dir.mkdirs()
+            val dest = File(dir, name)
+            file.copyTo(dest, overwrite = true)
+            name
+        }
+    } catch (e: Exception) {
+        null
+    }
+
+    companion object {
+        private const val PATH_WEAR_HELLO = "/tensio/wear_hello"
     }
 }
