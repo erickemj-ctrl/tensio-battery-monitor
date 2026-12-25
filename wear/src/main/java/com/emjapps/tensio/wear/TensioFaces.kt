@@ -190,20 +190,13 @@ class FluidFaceService : BaseFaceService() {
             if (flat) {
                 canvas.drawRect(c.cx - r, surfaceY, c.cx + r, bottom, fillPaint(color, 70))
             } else {
-                val grad = LinearGradient(
-                    0f, surfaceY, 0f, bottom, color, color, Shader.TileMode.CLAMP
-                )
-                val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    shader = grad
-                    alpha = 0 // se aplica vía colores del gradiente
-                }
                 val g2 = LinearGradient(
                     0f, surfaceY, 0f, bottom,
                     android.graphics.Color.argb(60, android.graphics.Color.red(color), android.graphics.Color.green(color), android.graphics.Color.blue(color)),
                     android.graphics.Color.argb(16, android.graphics.Color.red(color), android.graphics.Color.green(color), android.graphics.Color.blue(color)),
                     Shader.TileMode.CLAMP
                 )
-                fill.shader = g2
+                val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = g2 }
                 canvas.drawRect(c.cx - r, surfaceY, c.cx + r, bottom, fill)
 
                 // Ondas vectoriales (fase ligada a los minutos)

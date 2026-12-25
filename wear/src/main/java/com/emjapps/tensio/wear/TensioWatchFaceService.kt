@@ -155,8 +155,13 @@ abstract class FaceRenderer(
         }
     }
 
-    /** Hora digital con formato local (HH:mm / h:mm). */
-    protected fun timeText(c: FaceStyle.Ctx): String =
-        android.text.format.DateFormat.getTimeFormat(context)
-            .format(java.util.Date.from(c.zdt.toInstant()))
+    /** Hora digital local en formato compacto («10:08» / «9:07»), sin sufijo. */
+    protected fun timeText(c: FaceStyle.Ctx): String {
+        val is24 = android.text.format.DateFormat.is24HourFormat(context)
+        val fmt = java.text.SimpleDateFormat(
+            if (is24) "HH:mm" else "h:mm",
+            java.util.Locale.getDefault()
+        )
+        return fmt.format(java.util.Date.from(c.zdt.toInstant()))
+    }
 }
