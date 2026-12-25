@@ -319,5 +319,90 @@
             <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_26" />
             <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_26" />
         </service>
+
+        <!-- 19-24 · Fusion Edition -->
+        <service
+            android:name=".AbyssFaceService"
+            android:exported="true"
+            android:label="TENSIO Abyss"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_31" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_31" />
+        </service>
+
+        <service
+            android:name=".ChronosFaceService"
+            android:exported="true"
+            android:label="TENSIO Chronos"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_32" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_32" />
+        </service>
+
+        <service
+            android:name=".HydraFaceService"
+            android:exported="true"
+            android:label="TENSIO Hydra"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_33" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_33" />
+        </service>
+
+        <service
+            android:name=".SpectraFaceService"
+            android:exported="true"
+            android:label="TENSIO Spectra"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_34" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_34" />
+        </service>
+
+        <service
+            android:name=".MatrixFaceService"
+            android:exported="true"
+            android:label="TENSIO Matrix"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_35" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_35" />
+        </service>
+
+        <service
+            android:name=".VortexFaceService"
+            android:exported="true"
+            android:label="TENSIO Vortex"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_36" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_36" />
+        </service>
     </application>
 </manifest>
