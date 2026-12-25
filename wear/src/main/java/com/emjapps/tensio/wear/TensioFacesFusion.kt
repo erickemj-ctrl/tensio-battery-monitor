@@ -29,7 +29,7 @@ class AbyssFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
@@ -92,7 +92,7 @@ class ChronosFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         private fun subFluid(c: FaceStyle.Ctx, x: Float, y: Float, level: Int, color: Int, label: String, value: String) {
             val canvas = c.canvas
@@ -176,7 +176,7 @@ class HydraFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
@@ -245,7 +245,7 @@ class SpectraFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         private fun bar(c: FaceStyle.Ctx, x: Float, pct: Int, color: Int) {
             val canvas = c.canvas
@@ -325,7 +325,7 @@ class MatrixFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         private fun bar(c: FaceStyle.Ctx, y: Float, pct: Int, color: Int) {
             val canvas = c.canvas
@@ -430,7 +430,7 @@ class VortexFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas

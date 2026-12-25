@@ -89,21 +89,23 @@ object NotificationHelper {
     }
 
     /** Sonido TENSIO por tipo de aviso (kit de sonido en res/raw). */
-    private fun soundResFor(channelId: String): Int = when (channelId) {
-        CH_LEVELS -> R.raw.charge_threshold
-        CH_FULL -> R.raw.charge_complete
-        CH_CONNECT -> R.raw.power_connect
-        CH_TEMP -> R.raw.thermal_warning
-        else -> R.raw.notification
+    private fun soundResFor(context: Context, channelId: String): Int = when (channelId) {
+        CH_LEVELS -> UiSounds.rawFor(context, "charge_threshold")
+        CH_TARGET -> UiSounds.rawFor(context, "charge_threshold")
+        CH_LOW -> UiSounds.rawFor(context, "battery_low")
+        CH_FULL -> UiSounds.rawFor(context, "charge_complete")
+        CH_CONNECT -> UiSounds.rawFor(context, "power_connect")
+        CH_TEMP -> UiSounds.rawFor(context, "thermal_warning")
+        else -> UiSounds.rawFor(context, "notification")
     }
 
     /** Sonido correcto por EVENTO (plug ≠ unplug). */
-    private fun soundResForAlert(type: AlertType): Int = when (type) {
-        AlertType.LEVEL -> R.raw.charge_threshold
-        AlertType.FULL -> R.raw.charge_complete
-        AlertType.PLUGGED -> R.raw.power_connect
-        AlertType.UNPLUGGED -> R.raw.power_disconnect
-        AlertType.TEMP -> R.raw.thermal_warning
+    private fun soundResForAlert(context: Context, type: AlertType): Int = when (type) {
+        AlertType.LEVEL -> UiSounds.rawFor(context, "charge_threshold")
+        AlertType.FULL -> UiSounds.rawFor(context, "charge_complete")
+        AlertType.PLUGGED -> UiSounds.rawFor(context, "power_connect")
+        AlertType.UNPLUGGED -> UiSounds.rawFor(context, "power_disconnect")
+        AlertType.TEMP -> UiSounds.rawFor(context, "thermal_warning")
     }
 
     private fun rawUri(context: Context, resId: Int) =
@@ -130,9 +132,13 @@ object NotificationHelper {
 
         for (id in listOf(CH_LEVELS, CH_TARGET, CH_LOW, CH_FULL, CH_CONNECT, CH_TEMP)) {
             val ch = nm.getNotificationChannel(id) ?: continue
-            ch.setSound(if (soundOn) rawUri(context, soundResFor(id)) else null, if (soundOn) audio else null)
+            ch.setSound(if (soundOn) rawUri(context, soundResFor(context, id)) else null, if (soundOn) audio else null)
             ch.enableVibration(vibrateOn)
-            ch.vibrationPattern = if (vibrateOn) longArrayOf(0, 250, 200, 250) else null
+            ch.vibrationPattern = if (vibrateOn) when (id) {
+                CH_TEMP -> longArrayOf(0, 180, 120, 180, 120, 180) // triple: urgencia térmica
+                CH_FULL -> longArrayOf(0, 220, 160, 340)           // doble: carga completa
+                else -> longArrayOf(0, 250, 200, 250)
+            } else null
             nm.createNotificationChannel(ch) // actualizar el canal existente
         }
     }
@@ -173,7 +179,7 @@ object NotificationHelper {
             .setCategory(Notification.CATEGORY_STATUS)
         if (soundOn) {
             builder.setSound(
-                rawUri(context, soundResForAlert(a.type)),
+                rawUri(context, soundResForAlert(context, a.type)),
                 android.media.AudioAttributes.Builder()
                     .setUsage(android.media.AudioAttributes.USAGE_NOTIFICATION)
                     .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)

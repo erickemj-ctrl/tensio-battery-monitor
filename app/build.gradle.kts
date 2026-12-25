@@ -1,4 +1,4 @@
-// AURORA CHARGE — módulo app (F1)
+﻿// AURORA CHARGE — módulo app (F1)
 // MVP sin permisos: NO se declara INTERNET. Sin cuentas, sin backend,
 // sin analytics ni crash reporting remoto.
 import java.util.Properties
@@ -22,8 +22,8 @@ android {
         applicationId = "com.emjapps.tensio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0"
+        versionCode = 3
+        versionName = "2.1"
     }
 
     // F1: sin firma de release todavía. La configuración de firma de la

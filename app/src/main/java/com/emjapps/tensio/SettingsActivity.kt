@@ -263,6 +263,28 @@ class SettingsActivity : Activity() {
             startActivity(Intent(this, SoundsActivity::class.java))
         }
 
+        // --- Estilo de sonido: variantes del TENSIO_SOUND_KIT ---
+        refreshSoundThemeValue()
+        findViewById<View>(R.id.row_sound_theme).setOnClickListener {
+            val current = Prefs.get(this).getString(Prefs.SOUND_THEME, "classic") ?: "classic"
+            PremiumPicker.show(
+                this,
+                getString(R.string.sound_theme_title),
+                listOf(
+                    PremiumPicker.Option("classic", getString(R.string.theme_classic)),
+                    PremiumPicker.Option("alerta", getString(R.string.theme_alerta)),
+                    PremiumPicker.Option("futuristic", getString(R.string.theme_futuristic)),
+                    PremiumPicker.Option("soft", getString(R.string.theme_soft))
+                ),
+                current
+            ) { key ->
+                Prefs.get(this).edit().putString(Prefs.SOUND_THEME, key).apply()
+                UiSounds.refresh()
+                UiSounds.play(this, "confirm")
+                refreshSoundThemeValue()
+            }
+        }
+
         // --- Reloj (Wear OS) ---
         findViewById<View>(R.id.row_watch).setOnClickListener {
             startActivity(Intent(this, WatchActivity::class.java))
@@ -319,6 +341,18 @@ class SettingsActivity : Activity() {
         findViewById<TextView>(R.id.tv_language_value).text =
             if (LocaleHelper.code(this) == "en") getString(R.string.lang_en)
             else getString(R.string.lang_es)
+    }
+
+    private fun refreshSoundThemeValue() {
+        val theme = Prefs.get(this).getString(Prefs.SOUND_THEME, "classic") ?: "classic"
+        findViewById<TextView>(R.id.tv_sound_theme_value).setText(
+            when (theme) {
+                "alerta" -> R.string.theme_alerta
+                "futuristic" -> R.string.theme_futuristic
+                "soft" -> R.string.theme_soft
+                else -> R.string.theme_classic
+            }
+        )
     }
 
     /** Exporta las sesiones a CSV en almacenamiento privado-externo. */

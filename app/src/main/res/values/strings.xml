@@ -381,6 +381,11 @@
     <string name="sounds_sub">Todos los avisos del sistema</string>
     <string name="sounds_note">Muestra en local de los sonidos incluidos en la app (TENSIO_SOUND_KIT). Suena aunque el modo nocturno esté activo: es una prueba manual.</string>
     <string name="sounds_vibrate">Probar vibración</string>
+    <string name="sound_theme_title">Estilo de sonido</string>
+    <string name="theme_classic">Clásico</string>
+    <string name="theme_alerta">Alerta</string>
+    <string name="theme_futuristic">Futurista</string>
+    <string name="theme_soft">Suave</string>
     <string name="sounds_play">Reproducir</string>
     <string-array name="sound_names">
         <item>Inicio de la app</item>

@@ -11,7 +11,12 @@ import android.os.Vibrator
 
 object FaceAlert {
 
-    data class Alert(val type: String, val value: Int, val percent: Int)
+    data class Alert(
+        val type: String,
+        val value: Int,
+        val percent: Int,
+        val createdAt: Long = android.os.SystemClock.uptimeMillis()
+    )
 
     @Volatile
     var active: Alert? = null
@@ -24,8 +29,8 @@ object FaceAlert {
         onCleared?.invoke()
     }
 
-    /** Duración del popup sobre la esfera. */
-    private const val VISIBLE_MS = 9000L
+    /** Duración del popup sobre la esfera (la barra de cuenta atrás la usa). */
+    const val VISIBLE_MS = 9000L
 
     fun setOnClearedListener(l: (() -> Unit)?) {
         onCleared = l
@@ -36,15 +41,20 @@ object FaceAlert {
         active = Alert(type, value, percent)
         handler.removeCallbacks(clear)
         handler.postDelayed(clear, VISIBLE_MS)
-        vibrate(context)
+        vibrate(context, type)
     }
 
-    private fun vibrate(context: Context) {
+    private fun vibrate(context: Context, type: String) {
         try {
             val vibrator = context.getSystemService(Vibrator::class.java) ?: return
-            vibrator.vibrate(
-                VibrationEffect.createWaveform(longArrayOf(0, 320, 160, 320), -1)
-            )
+            // Patrón por tipo: doble en carga completa, triple en temperatura
+            val pattern = when (type) {
+                "FULL" -> longArrayOf(0, 200, 120, 420)
+                "TEMP" -> longArrayOf(0, 150, 100, 150, 100, 320)
+                "PLUGGED", "UNPLUGGED" -> longArrayOf(0, 130)
+                else -> longArrayOf(0, 320, 160, 320)
+            }
+            vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
         } catch (e: Exception) {
             // silencio: la alerta visual es el canal principal
         }

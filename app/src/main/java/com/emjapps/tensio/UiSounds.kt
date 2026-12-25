@@ -27,10 +27,29 @@ object UiSounds {
             )
             .build()
         val app = context.applicationContext
-        ids["on"] = pool!!.load(app, R.raw.ui_toggle_on, 1)
-        ids["off"] = pool!!.load(app, R.raw.ui_toggle_off, 1)
-        ids["confirm"] = pool!!.load(app, R.raw.ui_confirm, 1)
+        ids["on"] = pool!!.load(app, rawFor(app, "ui_toggle_on"), 1)
+        ids["off"] = pool!!.load(app, rawFor(app, "ui_toggle_off"), 1)
+        ids["confirm"] = pool!!.load(app, rawFor(app, "ui_confirm"), 1)
         pool!!.setOnLoadCompleteListener { _, _, _ -> loaded = true }
+    }
+
+    /**
+     * Raw del TENSIO_SOUND_KIT según el estilo elegido
+     * (classic | alerta | futuristic | soft). Si falta la variante,
+     * cae al sonido clásico. Sin reflexión de clases: solo recursos.
+     */
+    fun rawFor(context: Context, base: String): Int {
+        val theme = Prefs.get(context).getString(Prefs.SOUND_THEME, "classic") ?: "classic"
+        if (theme != "classic") {
+            val id = context.resources.getIdentifier("${base}_$theme", "raw", context.packageName)
+            if (id != 0) return id
+        }
+        return context.resources.getIdentifier(base, "raw", context.packageName)
+    }
+
+    /** Recarga los sonidos tras cambiar el estilo (SoundPool se recrea). */
+    fun refresh() {
+        release()
     }
 
     /** key: "on" | "off" | "confirm". Silencio en modo nocturno. */
