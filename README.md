@@ -1,7 +1,7 @@
 # TENSIO Battery Monitor — Tu energía bajo control
 
 [![Web](https://img.shields.io/badge/Web-TENSIO%20Oficial-e79b77?style=flat-square)](https://erickemj-ctrl.github.io/tensio-battery-monitor/)
-[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v1.0-ff6b00?style=flat-square)](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk)
+[![Descargar APK](https://img.shields.io/badge/Descargar-APK%20v2.0-ff6b00?style=flat-square)](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v2.0/TENSIO-v2.0.apk)
 [![Descargas](https://img.shields.io/github/downloads/erickemj-ctrl/tensio-battery-monitor/total?style=flat-square&label=Descargas&color=42d66b)](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Us-29b6d8?style=flat-square)](https://ko-fi.com/emjapps)
 [![Tests](https://img.shields.io/badge/Tests-38%20en%20verde-42d66b?style=flat-square)](docs/informes)
@@ -29,19 +29,19 @@ temperatura — también con la app cerrada.
   mockup «Inicio» (gauge circular, pill, ETA, tarjetas, próximo aviso,
   sesión, barra de5 pestañas). Resto de páginas: una a una.
 
-## ⬇️ Descarga — APK v1.0
+## ⬇️ Descarga — APK v2.0 (móvil + reloj)
 
-**[Descargar TENSIO-v1.0.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v1.0/TENSIO-v1.0.apk)**
+**[Descargar TENSIO-v2.0.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v2.0/TENSIO-v2.0.apk)** (móvil) · **[TENSIO-Wear-v2.0.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/download/v2.0/TENSIO-Wear-v2.0.apk)** (reloj)
 · [Notas de la release](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/tag/v1.0)
 · [Todas las releases](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases)
 
 | | |
 |---|---|
-| Versión | 1.0 (24 dic 2026) |
-| Tamaño | 9 MB |
-| Requisitos | Android 8.0+ (minSdk 26) |
+| Versión | 2.0 (24 dic 2026) — móvil + reloj |
+| Tamaño | 9,6 MB (móvil) · 5,1 MB (reloj) |
+| Requisitos | Android 8.0+ · Wear OS 3+ (Galaxy Watch 4) |
 | Firma | EMJ Apps (keystore de release local) |
-| SHA-256 | `a9524fd49e9550989a120418534d0024c00027f7984f4c0d42aa610e72d735a4` |
+| SHA-256 | `4a5b1362258157f00697cd11f2cffd28cd64c24a1ff5f177f85fabf7bac18595 (móvil) · 8680c6a1c2424e813a21befc116cc3bf3c9b04421950a1b66c94c1e34c1e8563 (reloj)` |
 
 **Instalación:** descarga el APK y ábrelo; permite la instalación de
 orígenes desconocidos (Ajustes → Aplicaciones → Acceso especial →
