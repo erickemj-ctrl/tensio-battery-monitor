@@ -49,9 +49,12 @@ object WatchInstaller {
         val bin = File(libDir, "libadb.so")
         if (!bin.exists()) return "error: libadb.so no encontrado"
         val home = File(context.filesDir, "adbhome").apply { mkdirs() }
+        val tmp = File(context.filesDir, "tmp").apply { mkdirs() }
         val pb = ProcessBuilder(listOf(bin.absolutePath) + args)
         pb.environment()["LD_LIBRARY_PATH"] = libDir
         pb.environment()["HOME"] = home.absolutePath
+        // El servidor adb necesita escribir su log en un TMPDIR escribible
+        pb.environment()["TMPDIR"] = tmp.absolutePath
         pb.redirectErrorStream(true)
         val process = pb.start()
         val output = process.inputStream.bufferedReader().use { it.readText() }
