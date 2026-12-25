@@ -14,6 +14,11 @@
     document.querySelectorAll("img[data-src-es]").forEach((img) => {
       img.src = img.getAttribute("data-src-" + lang);
     });
+    document.querySelectorAll("audio[data-src-es]").forEach((audio) => {
+      const was = !audio.paused;
+      audio.src = audio.getAttribute("data-src-" + lang);
+      if (was) audio.play().catch(() => {});
+    });
     btn.textContent = lang === "es" ? "EN" : "ES";
   }
   btn.addEventListener("click", () => {
@@ -134,6 +139,41 @@
       }
     });
   }
+
+  /* ---------- Voces: Sarah / James (un solo reproductor activo) ---------- */
+  const players = {};
+  function setVoiceState(id, playing) {
+    const btn = document.querySelector('[data-voice="' + id + '"]');
+    const card = document.getElementById("card-" + id);
+    if (btn) btn.textContent = playing ? "⏸" : "▶";
+    if (card) card.classList.toggle("playing", playing);
+  }
+  document.querySelectorAll("[data-voice]").forEach((btn) => {
+    const id = btn.getAttribute("data-voice");
+    const audio = document.getElementById("voice-" + id);
+    if (!audio) return;
+    players[id] = audio;
+    btn.addEventListener("click", () => {
+      Object.keys(players).forEach((k) => {
+        if (k !== id && !players[k].paused) {
+          players[k].pause();
+          players[k].currentTime = 0;
+          setVoiceState(k, false);
+        }
+      });
+      if (audio.paused) {
+        audio.play().then(() => setVoiceState(id, true)).catch(() => {});
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+        setVoiceState(id, false);
+      }
+    });
+    audio.addEventListener("ended", () => setVoiceState(id, false));
+    audio.addEventListener("pause", () => {
+      if (audio.currentTime === 0 || audio.ended) setVoiceState(id, false);
+    });
+  });
 
   /* ---------- Marquee: duplicar contenido para bucle continuo ---------- */
   const marquee = document.getElementById("marquee");
