@@ -360,10 +360,10 @@ class CapsuleFaceService : BaseFaceService() {
                 FaceStyle.dateText(c.zdt), c.X(225f), c.Y(114f),
                 FaceStyle.textPaint(c.px(16f), FaceStyle.MUTED, 2.4f / 16f)
             )
-            // Hora apilada
+            // Hora apilada (2 dígitos por línea, como el diseño)
             val tt = timeText(c)
             val parts = tt.split(":")
-            val h = parts.getOrElse(0) { "00" }
+            val h = parts.getOrElse(0) { "00" }.padStart(2, '0')
             val m = parts.getOrElse(1) { "00" }
             val bigTime = FaceStyle.textPaint(c.px(93f), FaceStyle.WHITE, -1f / 93f)
             canvas.drawText(h, c.X(136f), c.Y(209f), bigTime)
@@ -402,7 +402,7 @@ class CapsuleFaceService : BaseFaceService() {
             )
             val parts = timeText(c).split(":")
             val bigTime = FaceStyle.textPaint(c.px(93f), FaceStyle.WHITE, -1f / 93f)
-            canvas.drawText(parts.getOrElse(0) { "00" }, c.X(136f), c.Y(209f), bigTime)
+            canvas.drawText(parts.getOrElse(0) { "00" }.padStart(2, '0'), c.X(136f), c.Y(209f), bigTime)
             canvas.drawText(parts.getOrElse(1) { "00" }, c.X(136f), c.Y(306f), bigTime)
             drawCapsule(c, flat = true)
             val (pv, level) = FaceData.phoneValue()
@@ -676,12 +676,12 @@ class DataFaceService : BaseFaceService() {
             if (charging) {
                 val bolt = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = FaceStyle.GREEN; style = Paint.Style.FILL }
                 val p = Path().apply {
-                    moveTo(c.X(200f), c.Y(170f))
-                    lineTo(c.X(188f), c.Y(186f))
-                    lineTo(c.X(196f), c.Y(186f))
-                    lineTo(c.X(192f), c.Y(197f))
-                    lineTo(c.X(206f), c.Y(179f))
-                    lineTo(c.X(198f), c.Y(179f))
+                    moveTo(c.X(183f), c.Y(170f))
+                    lineTo(c.X(171f), c.Y(186f))
+                    lineTo(c.X(179f), c.Y(186f))
+                    lineTo(c.X(175f), c.Y(197f))
+                    lineTo(c.X(189f), c.Y(179f))
+                    lineTo(c.X(181f), c.Y(179f))
                     close()
                 }
                 canvas.drawPath(p, bolt)
