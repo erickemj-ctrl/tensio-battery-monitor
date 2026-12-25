@@ -707,7 +707,12 @@ class DataFaceService : BaseFaceService() {
                 FaceData.watchValue(context), c.X(307.5f), c.Y(261f),
                 FaceStyle.textPaint(c.px(33f), FaceStyle.CYAN)
             )
-            canvas.drawText(context.getString(R.string.label_eta), c.X(152.5f), c.Y(307f), label13)
+            val etaTarget = phone?.etaTarget ?: -1
+            canvas.drawText(
+                if (etaTarget > 0) context.getString(R.string.label_eta, etaTarget)
+                else context.getString(R.string.label_eta_generic),
+                c.X(152.5f), c.Y(307f), label13
+            )
             val eta = phone?.etaMin ?: -1
             canvas.drawText(
                 if (eta > 0) "$eta min" else "—",
@@ -741,7 +746,12 @@ class DataFaceService : BaseFaceService() {
                 FaceStyle.textPaint(c.px(33f), FaceStyle.WHITE)
             )
             val label13 = FaceStyle.textPaint(c.px(13f), FaceStyle.WHITE, 0.7f / 13f)
-            canvas.drawText(context.getString(R.string.label_eta), c.X(152.5f), c.Y(307f), label13)
+            val etaTarget2 = FaceData.phone?.etaTarget ?: -1
+            canvas.drawText(
+                if (etaTarget2 > 0) context.getString(R.string.label_eta, etaTarget2)
+                else context.getString(R.string.label_eta_generic),
+                c.X(152.5f), c.Y(307f), label13
+            )
             val eta = FaceData.phone?.etaMin ?: -1
             canvas.drawText(
                 if (eta > 0) "$eta min" else "—",

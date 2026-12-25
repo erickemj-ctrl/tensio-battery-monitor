@@ -19,7 +19,8 @@ class PhoneBatteryRepository(
         val charging: Boolean,
         val tempTenths: Int,
         val status: Int,
-        val etaMin: Int = -1
+        val etaMin: Int = -1,
+        val etaTarget: Int = -1
     )
 
     @Volatile
@@ -54,7 +55,8 @@ class PhoneBatteryRepository(
                             charging = map.getBoolean("charging"),
                             tempTenths = map.getInt("tempTenths"),
                             status = map.getInt("status"),
-                            etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1
+                            etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1,
+                            etaTarget = if (map.containsKey("etaTarget")) map.getInt("etaTarget") else -1
                         )
                         Log.d(TAG, "dato del movil: level=${latest?.level} charging=${latest?.charging}")
                         onUpdated()
@@ -80,7 +82,8 @@ class PhoneBatteryRepository(
                             charging = map.getBoolean("charging"),
                             tempTenths = map.getInt("tempTenths"),
                             status = map.getInt("status"),
-                            etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1
+                            etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1,
+                            etaTarget = if (map.containsKey("etaTarget")) map.getInt("etaTarget") else -1
                         )
                         onUpdated()
                     } catch (e: Exception) {

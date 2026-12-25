@@ -7,7 +7,8 @@
     <string name="label_watch">WATCH</string>
     <string name="label_charging">CHARGING</string>
     <string name="label_no_data">NO DATA</string>
-    <string name="label_eta">ETA TO 85%</string>
+    <string name="label_eta">ETA TO %1$d%%</string>
+    <string name="label_eta_generic">ETA</string>
     <string name="label_temp">PHONE TEMP</string>
     <string name="alert_kicker">ALERT!</string>
     <string name="alert_level">Battery at %1$d%%</string>

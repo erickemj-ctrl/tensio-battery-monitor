@@ -17,16 +17,28 @@ object WatchSync {
     /** Empuja el estado actual de la batería al reloj. */
     fun push(context: Context, snapshot: BatterySnapshot) {
         try {
+            // ETA real (misma lógica que el widget 4x4 y el home)
+            val charging = snapshot.plugged != 0
+            val p = Prefs.get(context)
+            val enabled: (Int) -> Boolean = { lvl ->
+                p.getBoolean(Prefs.levelKey(lvl), lvl in Prefs.DEFAULT_LEVELS)
+            }
+            val next = SessionTracker.nextLevel(snapshot.percent, charging, enabled)
+            val eta = if (charging && snapshot.percent in 0..99 && next != null)
+                SessionTracker.computeEtaMinutes(
+                    SessionTracker.etaSamples(context), next, System.currentTimeMillis()
+                )
+            else null
+
             // Sin timestamp: el Data Layer deduplica datos idénticos y
             // solo viajan cambios reales (batería, carga o temperatura).
             val request = PutDataMapRequest.create(PATH).apply {
                 dataMap.putInt("level", snapshot.percent)
-                dataMap.putBoolean("charging", snapshot.plugged != 0)
+                dataMap.putBoolean("charging", charging)
                 dataMap.putInt("tempTenths", snapshot.tempTenths)
                 dataMap.putInt("status", snapshot.status)
-                // ETA real: pendiente de conectar con el estimador de la app.
-                // Se envía -1 y el reloj muestra "—" (nunca datos inventados).
-                dataMap.putInt("etaMin", -1)
+                dataMap.putInt("etaMin", eta ?: -1)
+                dataMap.putInt("etaTarget", next ?: -1)
             }.asPutDataRequest().setUrgent()
 
             Wearable.getDataClient(context).putDataItem(request)
