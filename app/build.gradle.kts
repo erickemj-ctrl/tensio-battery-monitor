@@ -74,6 +74,12 @@ android {
             dimension = "distribution"
         }
     }
+
+    // Los binarios nativos (adb embebido + libs) deben extraerse al disco
+    // para poder ejecutarlos (nativeLibraryDir es ejecutable).
+    packaging {
+        jniLibs.useLegacyPackaging = true
+    }
 }
 
 kotlin {

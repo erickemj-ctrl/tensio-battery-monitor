@@ -119,6 +119,39 @@
             android:textSize="11sp" />
 
         <EditText
+            android:id="@+id/et_pair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@android:color/transparent"
+            android:hint="@string/watch_pair_hint"
+            android:inputType="text"
+            android:padding="10dp"
+            android:textColor="@color/text_primary"
+            android:textColorHint="@color/battery_text_muted"
+            android:textSize="13sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#282D30" />
+
+        <TextView
+            android:id="@+id/btn_pair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center"
+            android:padding="12dp"
+            android:text="@string/watch_pair_btn"
+            android:textColor="@color/hist_accent"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <EditText
             android:id="@+id/et_host"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -147,6 +180,21 @@
             android:text="@string/watch_conn_test"
             android:textColor="@color/hist_accent"
             android:textSize="14sp"
+            android:textStyle="bold"
+            android:clickable="true"
+            android:focusable="true" />
+
+        <TextView
+            android:id="@+id/btn_install"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_button_gold"
+            android:gravity="center"
+            android:padding="15dp"
+            android:text="@string/watch_install_btn"
+            android:textColor="@color/amoled_bg"
+            android:textSize="15sp"
             android:textStyle="bold"
             android:clickable="true"
             android:focusable="true" />

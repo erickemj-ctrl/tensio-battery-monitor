@@ -1,6 +1,7 @@
 // TENSIO — pantalla «Reloj» (companion Wear OS) + instalador Fase A
 // Estado de conexión, sincronización, instalación guiada del reloj
-// (APK incrustado, prueba de conexión y verificación por handshake).
+// (APK incrustado + cliente ADB embebido: parear, conectar e instalar
+// sin PC) y verificación por handshake.
 package com.emjapps.tensio
 
 import android.app.Activity
@@ -99,17 +100,19 @@ class WatchActivity : Activity() {
             block.visibility = View.GONE
             return
         }
+        val out = findViewById<TextView>(R.id.tv_conn_result)
+
+        if (!WatchInstaller.supportsAdb()) {
+            findViewById<View>(R.id.btn_pair).visibility = View.GONE
+            findViewById<View>(R.id.btn_install).visibility = View.GONE
+            out.text = getString(R.string.watch_adb_unsupported)
+        }
 
         // Guardar el APK del reloj en el móvil (para transferirlo)
         findViewById<View>(R.id.btn_extract).setOnClickListener {
-            val out = findViewById<TextView>(R.id.tv_extract_result)
             out.text = getString(R.string.watch_extract_running)
             val apk = WatchInstaller.extractWearApk(this)
-            if (apk == null) {
-                out.text = getString(R.string.watch_extract_fail)
-                return@setOnClickListener
-            }
-            val saved = saveToDownloads(apk)
+            val saved = apk?.let { saveToDownloads(it) }
             out.text = if (saved != null) {
                 getString(R.string.watch_extract_ok, saved)
             } else {
@@ -120,7 +123,6 @@ class WatchActivity : Activity() {
         // Probar conexión con el puerto de depuración del reloj
         findViewById<View>(R.id.btn_test_conn).setOnClickListener {
             val raw = findViewById<EditText>(R.id.et_host).text.toString().trim()
-            val out = findViewById<TextView>(R.id.tv_conn_result)
             val parts = raw.split(":")
             val host = parts.getOrNull(0).orEmpty()
             val port = parts.getOrNull(1)?.toIntOrNull() ?: 0
@@ -143,6 +145,46 @@ class WatchActivity : Activity() {
                 }
             }.start()
         }
+
+        // Parear con el reloj (adb pair IP:puerto CÓDIGO)
+        findViewById<View>(R.id.btn_pair).setOnClickListener {
+            val raw = findViewById<EditText>(R.id.et_pair).text.toString().trim().split(Regex("\\s+"))
+            if (raw.size < 2) {
+                out.text = getString(R.string.watch_conn_bad_format)
+                return@setOnClickListener
+            }
+            out.text = getString(R.string.watch_install_running)
+            Thread {
+                val res = WatchInstaller.runAdb(this, listOf("pair", raw[0], raw[1]))
+                runOnUiThread { out.text = res }
+            }.start()
+        }
+
+        // Conectar e instalar en el reloj (adb connect + adb install)
+        findViewById<View>(R.id.btn_install).setOnClickListener {
+            val host = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            if (host.isEmpty()) {
+                out.text = getString(R.string.watch_conn_bad_format)
+                return@setOnClickListener
+            }
+            out.text = getString(R.string.watch_install_running)
+            Thread {
+                val apk = WatchInstaller.extractWearApk(this)
+                val log = StringBuilder()
+                log.append(WatchInstaller.runAdb(this, listOf("connect", host))).append("\n")
+                if (apk != null) {
+                    log.append(
+                        WatchInstaller.runAdb(this, listOf("-s", host, "install", "-r", apk.absolutePath))
+                    )
+                } else {
+                    log.append(getString(R.string.watch_extract_fail))
+                }
+                val ok = log.contains("Success")
+                runOnUiThread {
+                    out.text = if (ok) getString(R.string.watch_install_ok) else log.toString().takeLast(400)
+                }
+            }.start()
+        }
     }
 
     /** Guarda el APK en la carpeta Descargas del usuario. Devuelve el nombre o null. */
@@ -155,9 +197,7 @@ class WatchActivity : Activity() {
             }
             val uri: Uri? = contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
             uri?.let {
-                contentResolver.openOutputStream(it)?.use { out ->
-                    file.inputStream().use { it.copyTo(out) }
-                }
+                contentResolver.openOutputStream(it)?.use { o -> file.inputStream().use { it.copyTo(o) } }
                 name
             }
         } else {

@@ -350,6 +350,12 @@
     <string name="watch_conn_ok">✓ Conexión posible con el reloj</string>
     <string name="watch_conn_fail">✗ Sin conexión. Revisa la IP:puerto y que móvil y reloj estén en la misma red</string>
     <string name="watch_conn_bad_format">Escribe la IP:puerto tal como la muestra el reloj (ej. 192.168.1.41:43941)</string>
+    <string name="watch_pair_hint">Pareo: IP:puerto y código (reloj → Depuración → Asociar dispositivos)</string>
+    <string name="watch_pair_btn">Parear con el reloj</string>
+    <string name="watch_install_btn">Instalar en el reloj ⌚</string>
+    <string name="watch_install_running">Trabajando…</string>
+    <string name="watch_install_ok">✓ Instalado. Busca «TENSIO Dial» en las esferas del reloj</string>
+    <string name="watch_adb_unsupported">Instalación automática no disponible en este dispositivo. Usa la guía manual de abajo.</string>
 
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>

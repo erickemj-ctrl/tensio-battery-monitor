@@ -350,6 +350,12 @@
     <string name="watch_conn_ok">✓ Connection to the watch is possible</string>
     <string name="watch_conn_fail">✗ No connection. Check the IP:port and that phone and watch are on the same network</string>
     <string name="watch_conn_bad_format">Type the IP:port exactly as the watch shows it (e.g. 192.168.1.41:43941)</string>
+    <string name="watch_pair_hint">Pairing: IP:port and code (watch → Debugging → Pair devices)</string>
+    <string name="watch_pair_btn">Pair with the watch</string>
+    <string name="watch_install_btn">Install on the watch ⌚</string>
+    <string name="watch_install_running">Working…</string>
+    <string name="watch_install_ok">✓ Installed. Look for «TENSIO Dial» in the watch faces</string>
+    <string name="watch_adb_unsupported">Automatic install not available on this device. Use the manual guide below.</string>
 
     <!-- Session detail -->
     <string name="sess_detail_title">Charging session</string>
