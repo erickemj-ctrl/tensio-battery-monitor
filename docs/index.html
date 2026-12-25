@@ -292,20 +292,34 @@
     <div class="wrap">
       <p class="kicker reveal" data-es="Guía de instalación" data-en="Install guide">Guía de instalación</p>
       <h2 class="reveal" data-es="Cómo instalar la app en tu reloj" data-en="How to install the watch app">Cómo instalar la app en tu reloj</h2>
-      <p class="lead reveal" data-es="Tres caminos — del más sencillo al más técnico. En todos necesitas tener TENSIO instalado en el móvil y el reloj emparejado."
-         data-en="Three paths — from simplest to most technical. In all of them you need TENSIO installed on your phone and the watch paired.">Tres caminos — del más sencillo al más técnico. En todos necesitas tener TENSIO instalado en el móvil y el reloj emparejado.</p>
+      <p class="lead reveal" data-es="Tres caminos — del más sencillo al más técnico. En todos necesitas tener TENSIO instalado en el móvil y el reloj emparejado con él."
+         data-en="Three paths — from simplest to most technical. In all of them you need TENSIO installed on your phone and the watch paired with it.">Tres caminos — del más sencillo al más técnico. En todos necesitas tener TENSIO instalado en el móvil y el reloj emparejado con él.</p>
+
+      <div class="note-box reveal" style="margin-top:26px">
+        <img src="assets/icons/globe.svg" alt="" width="22" height="22" loading="lazy" />
+        <p data-es="Consejo de red (importante): para la instalación, móvil y reloj deben estar en una red directa. Lo más fácil: activa el punto de acceso (hotspot) de tu móvil y conecta el reloj a esa red. Muchos routers aíslan los dispositivos Wi-Fi entre sí («aislamiento de clientes»); con el hotspot del móvil te lo ahorras."
+           data-en="Network tip (important): for installation, phone and watch must be on a direct network. Easiest way: turn on your phone's hotspot and connect the watch to it. Many routers isolate Wi-Fi devices from each other ('client isolation'); the phone hotspot avoids that.">Consejo de red (importante): para la instalación, móvil y reloj deben estar en una red directa. Lo más fácil: activa el punto de acceso (hotspot) de tu móvil y conecta el reloj a esa red. Muchos routers aíslan los dispositivos Wi-Fi entre sí («aislamiento de clientes»); con el hotspot del móvil te lo ahorras.</p>
+      </div>
+
       <div class="grid grid-3">
         <div class="card reveal">
           <p class="kicker" style="margin-bottom:10px">01</p>
           <h3 data-es="Desde la propia app" data-en="From the app itself">Desde la propia app</h3>
-          <p data-es="Abre TENSIO → Ajustes → Reloj. Ahí la app comprueba si el reloj está conectado, te guía paso a paso y guarda el APK del reloj en tu móvil (Descargas) para transferirlo. Consejo: activa «Depuración ADB» y «Depuración por Wi-Fi» en el reloj (Ajustes → Depuración) para dejarlo listo."
-             data-en="Open TENSIO → Settings → Watch. There the app checks the watch is connected, guides you step by step and saves the watch APK to your phone (Downloads) ready to transfer. Tip: enable 'ADB debugging' and 'Debug over Wi-Fi' on the watch (Settings → Debugging) to get it ready.">Abre TENSIO → Ajustes → Reloj. Ahí la app comprueba si el reloj está conectado, te guía paso a paso y guarda el APK del reloj en tu móvil (Descargas) para transferirlo. Consejo: activa «Depuración ADB» y «Depuración por Wi-Fi» en el reloj (Ajustes → Depuración) para dejarlo listo.</p>
+          <ol class="steps">
+            <li data-es="Activa el hotspot del móvil y conecta el reloj a esa red (o usa una red Wi-Fi directa común)." data-en="Turn on your phone's hotspot and connect the watch to it (or use a shared direct Wi-Fi network).">Activa el hotspot del móvil y conecta el reloj a esa red (o usa una red Wi-Fi directa común).</li>
+            <li data-es="En el reloj: Ajustes → Acerca del reloj → Información de software → toca 5 veces «Versión de software»." data-en="On the watch: Settings → About watch → Software info → tap 'Software version' 5 times.">En el reloj: Ajustes → Acerca del reloj → Información de software → toca 5 veces «Versión de software».</li>
+            <li data-es="Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi»." data-en="Settings → Debugging → enable 'ADB debugging' and 'Debug over Wi-Fi'.">Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi».</li>
+            <li data-es="En TENSIO: Ajustes → Reloj → escribe la IP:puerto que muestra el reloj y pulsa «Probar conexión»." data-en="In TENSIO: Settings → Watch → type the IP:port shown on the watch and tap 'Test connection'.">En TENSIO: Ajustes → Reloj → escribe la IP:puerto que muestra el reloj y pulsa «Probar conexión».</li>
+            <li data-es="Si el reloj ofrece «Asociar dispositivos», escribe esos datos y pulsa «Parear con el reloj» (solo la primera vez)." data-en="If the watch offers 'Pair devices', type those details and tap 'Pair with the watch' (first time only).">Si el reloj ofrece «Asociar dispositivos», escribe esos datos y pulsa «Parear con el reloj» (solo la primera vez).</li>
+            <li data-es="Pulsa «Instalar en el reloj ⌚». Si había una versión anterior con otra firma, la app la sustituye sola." data-en="Tap 'Install on the watch ⌚'. If an older version with a different signature exists, the app replaces it automatically.">Pulsa «Instalar en el reloj ⌚». Si había una versión anterior con otra firma, la app la sustituye sola.</li>
+            <li data-es="Elige tu esfera TENSIO en el reloj. Puedes desactivar la depuración después." data-en="Pick your TENSIO watch face on the watch. You can disable debugging afterwards.">Elige tu esfera TENSIO en el reloj. Puedes desactivar la depuración después.</li>
+          </ol>
         </div>
         <div class="card reveal">
           <p class="kicker" style="margin-bottom:10px">02</p>
           <h3 data-es="Con un PC (ADB)" data-en="With a PC (ADB)">Con un PC (ADB)</h3>
-          <p data-es="En el reloj: Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi». Con móvil y PC en la misma red:"
-             data-en="On the watch: Settings → Debugging → enable 'ADB debugging' and 'Debug over Wi-Fi'. With phone and PC on the same network:">En el reloj: Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi». Con móvil y PC en la misma red:</p>
+          <p data-es="Prepara la red igual que en el paso 1. En el reloj: Ajustes → Depuración → «Depuración ADB» y «Depuración por Wi-Fi». Con PC y reloj en la misma red:"
+             data-en="Set up the network as in step 1. On the watch: Settings → Debugging → 'ADB debugging' and 'Debug over Wi-Fi'. With PC and watch on the same network:">Prepara la red igual que en el paso 1. En el reloj: Ajustes → Depuración → «Depuración ADB» y «Depuración por Wi-Fi». Con PC y reloj en la misma red:</p>
           <p style="font-family:Consolas,monospace;font-size:12px;line-height:1.9;margin-top:10px">adb connect IP_RELOJ:PUERTO<br />adb install TENSIO-Wear-v2.0.apk</p>
           <p style="margin-top:10px" data-es="Acepta la huella RSA en el reloj y, al terminar, vuelve a desactivar la depuración."
              data-en="Accept the RSA fingerprint on the watch and, when done, disable debugging again.">Acepta la huella RSA en el reloj y, al terminar, vuelve a desactivar la depuración.</p>
@@ -313,8 +327,8 @@
         <div class="card reveal">
           <p class="kicker" style="margin-bottom:10px">03</p>
           <h3 data-es="Google Play (próximamente)" data-en="Google Play (coming soon)">Google Play (próximamente)</h3>
-          <p data-es="Cuando TENSIO llegue a Google Play, la app del reloj se instalará automáticamente junto con la del móvil — un toque y listo, sin ajustes ni cables. La instalación directa desde la app (sin PC) también llegará en una próxima versión."
-             data-en="When TENSIO arrives on Google Play, the watch app will install automatically with the phone app — one tap and done, no settings or cables. Direct installation from the app (no PC) will also come in an upcoming version.">Cuando TENSIO llegue a Google Play, la app del reloj se instalará automáticamente junto con la del móvil — un toque y listo, sin ajustes ni cables. La instalación directa desde la app (sin PC) también llegará en una próxima versión.</p>
+          <p data-es="Cuando TENSIO llegue a Google Play, la app del reloj se instalará automáticamente junto con la del móvil — un toque y listo, sin ajustes, sin red especial. También podrá instalarse desde la Play Store del propio reloj."
+             data-en="When TENSIO arrives on Google Play, the watch app will install automatically with the phone app — one tap and done, no settings or special network. It will also be installable from the watch's own Play Store.">Cuando TENSIO llegue a Google Play, la app del reloj se instalará automáticamente junto con la del móvil — un toque y listo, sin ajustes, sin red especial. También podrá instalarse desde la Play Store del propio reloj.</p>
         </div>
       </div>
     </div>
