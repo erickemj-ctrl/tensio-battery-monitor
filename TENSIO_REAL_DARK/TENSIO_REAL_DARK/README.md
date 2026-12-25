@@ -1,0 +1,2 @@
+# TENSIO Real Dark
+6 conceptos, 24 SVG editables normales/AOD ES/EN, 24 PNG 450×450 px; 7 láminas de mockup en SVG/PNG; fichas técnicas individuales y consolidadas; 4 referencias animadas SVG (abrir en navegador compatible) y preview GIF Blackwater. Las animaciones son diseño vectorial e ilustrativo, no física de fluidos ni WFF. No incluye programación ni conexión BLE. Render de hardware conceptual.

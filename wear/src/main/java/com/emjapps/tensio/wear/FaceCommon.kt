@@ -147,6 +147,24 @@ object FaceStyle {
             textAlign = align
         }
 
+    /** Pintura de trazo. */
+    fun strokePaint(width: Float, color: Int, cap: Paint.Cap = Paint.Cap.BUTT, alpha: Int = 255): Paint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = width
+            this.color = color
+            this.alpha = alpha
+            strokeCap = cap
+        }
+
+    /** Pintura de relleno. */
+    fun fillPaint(color: Int, alpha: Int = 255): Paint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL
+            this.color = color
+            this.alpha = alpha
+        }
+
     /** Utilidad de escala desde el lienzo de referencia 450×450. */
     class Ctx(val canvas: Canvas, val bounds: Rect, val zdt: ZonedDateTime) {
         val s: Float = minOf(bounds.width(), bounds.height()).toFloat()
