@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sabor SIDELOAD: permiso de red SOLO para la conexión local con el
+     reloj (instalación/actualización vía ADB en tu propia red). Nada
+     sale a Internet: sin servidores, sin analítica, sin cuentas. El
+     sabor «play» no declara este permiso. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+</manifest>

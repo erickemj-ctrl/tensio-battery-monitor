@@ -7,9 +7,11 @@
 package com.emjapps.tensio
 
 import android.content.Context
+import android.net.ConnectivityManager
 import android.os.Build
 import android.util.Log
 import java.io.File
+import java.net.InetAddress
 import java.util.concurrent.TimeUnit
 
 object WatchInstaller {
@@ -40,6 +42,31 @@ object WatchInstaller {
     }
 
     /**
+     * Enlaza el proceso a la red que llega al reloj (p. ej. la red del
+     * punto de acceso del móvil). Android enruta los sockets por la red
+     * por defecto; sin este enlace, la IP del reloj no tiene ruta.
+     */
+    private fun bindToTargetNetwork(context: Context, targetIp: String?): Boolean {
+        if (targetIp == null) return false
+        return try {
+            val cm = context.getSystemService(ConnectivityManager::class.java) ?: return false
+            val target = InetAddress.getByName(targetIp)
+            for (net in cm.allNetworks) {
+                val lp = cm.getLinkProperties(net) ?: continue
+                if (lp.routes.any { runCatching { it.matches(target) }.getOrDefault(false) }) {
+                    val ok = cm.bindProcessToNetwork(net)
+                    Log.d(TAG, "red enlazada a ${lp.interfaceName} → $ok")
+                    return ok
+                }
+            }
+            false
+        } catch (e: Exception) {
+            Log.w(TAG, "no se pudo enlazar la red", e)
+            false
+        }
+    }
+
+    /**
      * Ejecuta el cliente ADB embebido (libadb.so + sus bibliotecas, extraídas
      * por el instalador del sistema en nativeLibraryDir). Devuelve la salida
      * combinada; nunca lanza excepciones.
@@ -50,6 +77,12 @@ object WatchInstaller {
         if (!bin.exists()) return "error: libadb.so no encontrado"
         val home = File(context.filesDir, "adbhome").apply { mkdirs() }
         val tmp = File(context.filesDir, "tmp").apply { mkdirs() }
+
+        // Enlazar a la red que llega al reloj (autodetección por IP)
+        val ip = args.firstOrNull { it.contains(':') }?.substringBefore(':')
+            ?: args.lastOrNull { it.matches(Regex("^\\d{1,3}(\\.\\d{1,3}){3}$")) }
+        val bound = bindToTargetNetwork(context, ip)
+
         val pb = ProcessBuilder(listOf(bin.absolutePath) + args)
         pb.environment()["LD_LIBRARY_PATH"] = libDir
         pb.environment()["HOME"] = home.absolutePath
@@ -57,10 +90,25 @@ object WatchInstaller {
         pb.environment()["TMPDIR"] = tmp.absolutePath
         pb.redirectErrorStream(true)
         val process = pb.start()
-        val output = process.inputStream.bufferedReader().use { it.readText() }
-        process.waitFor(60, TimeUnit.SECONDS)
-        Log.d(TAG, "adb ${args.joinToString(" ")} → $output")
-        output.trim()
+        val output = StringBuilder()
+        val reader = Thread {
+            try {
+                process.inputStream.bufferedReader().forEachLine { output.appendLine(it) }
+            } catch (e: Exception) { /* fin del flujo */ }
+        }
+        reader.start()
+        val finished = process.waitFor(90, TimeUnit.SECONDS)
+        reader.join(2000)
+        if (!finished) process.destroyForcibly()
+        if (bound) {
+            try {
+                context.getSystemService(ConnectivityManager::class.java)
+                    ?.bindProcessToNetwork(null)
+            } catch (e: Exception) { /* restaurar red por defecto */ }
+        }
+        val text = if (finished) output.toString().trim() else "error: tiempo de espera agotado"
+        Log.d(TAG, "adb ${args.joinToString(" ")} → $text")
+        text
     } catch (e: Exception) {
         Log.w(TAG, "ejecución de adb falló", e)
         "error: ${e.message}"

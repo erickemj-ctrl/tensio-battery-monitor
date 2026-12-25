@@ -173,9 +173,17 @@ class WatchActivity : Activity() {
                 val log = StringBuilder()
                 log.append(WatchInstaller.runAdb(this, listOf("connect", host))).append("\n")
                 if (apk != null) {
-                    log.append(
-                        WatchInstaller.runAdb(this, listOf("-s", host, "install", "-r", apk.absolutePath))
-                    )
+                    val args = listOf("-s", host, "install", "-r", apk.absolutePath)
+                    var res = WatchInstaller.runAdb(this, args)
+                    log.append(res)
+                    // Auto-reparación: si hay una versión con firma distinta,
+                    // desinstalar e instalar limpio (también ocurre al migrar
+                    // de build de prueba a release).
+                    if (res.contains("UPDATE_INCOMPATIBLE") || res.contains("INSTALL_FAILED_VERSION_DOWNGRADE")) {
+                        log.append("\n").append(WatchInstaller.runAdb(this, listOf("-s", host, "uninstall", "com.emjapps.tensio")))
+                        res = WatchInstaller.runAdb(this, args)
+                        log.append("\n").append(res)
+                    }
                 } else {
                     log.append(getString(R.string.watch_extract_fail))
                 }
