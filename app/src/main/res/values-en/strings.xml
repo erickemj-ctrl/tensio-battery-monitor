@@ -344,7 +344,8 @@
     <string name="watch_extract_running">Extracting the APK…</string>
     <string name="watch_extract_ok">Saved to Downloads: %1$s</string>
     <string name="watch_extract_fail">Could not extract the APK</string>
-    <string name="watch_conn_hint">Connect IP:port (Wireless debugging)</string>
+    <string name="watch_conn_hint">Watch IP (remembered)</string>
+    <string name="watch_port_hint">Port</string>
     <string name="watch_conn_test">Test watch connection</string>
     <string name="watch_conn_running">Testing…</string>
     <string name="watch_conn_ok">✓ Connection to the watch is possible</string>

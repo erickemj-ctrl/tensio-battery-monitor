@@ -156,18 +156,38 @@
             android:clickable="true"
             android:focusable="true" />
 
-        <EditText
-            android:id="@+id/et_host"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@android:color/transparent"
-            android:hint="@string/watch_conn_hint"
-            android:inputType="text"
-            android:padding="10dp"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/battery_text_muted"
-            android:textSize="14sp" />
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/et_host"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:hint="@string/watch_conn_hint"
+                android:inputType="text"
+                android:padding="10dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/battery_text_muted"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/et_port"
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@android:color/transparent"
+                android:hint="@string/watch_port_hint"
+                android:inputType="number"
+                android:padding="10dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/battery_text_muted"
+                android:textSize="14sp" />
+        </LinearLayout>
 
         <View
             android:layout_width="match_parent"

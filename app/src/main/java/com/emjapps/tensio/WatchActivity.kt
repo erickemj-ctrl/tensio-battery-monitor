@@ -106,9 +106,19 @@ class WatchActivity : Activity() {
         }
         val out = findViewById<TextView>(R.id.tv_conn_result)
 
-        // recordar la última configuración del reloj (un solo toque la próxima vez)
-        findViewById<EditText>(R.id.et_host).setText(Prefs.get(this).getString(Prefs.WATCH_HOST, "") ?: "")
-        findViewById<EditText>(R.id.et_pair).setText(Prefs.get(this).getString(Prefs.WATCH_PAIR, "") ?: "")
+        // recordar IP (y puerto) del reloj: la próxima vez solo el puerto
+        val sp = Prefs.get(this)
+        val savedHost = sp.getString(Prefs.WATCH_HOST, "") ?: ""
+        var savedPort = sp.getString(Prefs.WATCH_PORT, "") ?: ""
+        var savedIp = savedHost
+        if (savedHost.contains(":")) {
+            // migración de formatos antiguos "IP:puerto"
+            savedIp = savedHost.substringBefore(":")
+            if (savedPort.isEmpty()) savedPort = savedHost.substringAfter(":", "")
+        }
+        findViewById<EditText>(R.id.et_host).setText(savedIp)
+        findViewById<EditText>(R.id.et_port).setText(savedPort)
+        findViewById<EditText>(R.id.et_pair).setText(sp.getString(Prefs.WATCH_PAIR, "") ?: "")
 
         if (!WatchInstaller.supportsAdb()) {
             findViewById<View>(R.id.btn_pair).visibility = View.GONE
@@ -130,10 +140,8 @@ class WatchActivity : Activity() {
 
         // Probar conexión con el puerto de depuración del reloj
         findViewById<View>(R.id.btn_test_conn).setOnClickListener {
-            val raw = findViewById<EditText>(R.id.et_host).text.toString().trim()
-            val parts = raw.split(":")
-            val host = parts.getOrNull(0).orEmpty()
-            val port = parts.getOrNull(1)?.toIntOrNull() ?: 0
+            val host = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val port = findViewById<EditText>(R.id.et_port).text.toString().trim().toIntOrNull() ?: 0
             if (host.isEmpty() || port !in 1..65535) {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
@@ -171,15 +179,18 @@ class WatchActivity : Activity() {
 
         // Parear (si hay código) + conectar + instalar: todo en UN toque
         findViewById<View>(R.id.btn_install).setOnClickListener {
-            val host = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val ip = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val port = findViewById<EditText>(R.id.et_port).text.toString().trim()
             val pairRaw = findViewById<EditText>(R.id.et_pair).text.toString().trim()
-            if (host.isEmpty()) {
+            if (ip.isEmpty() || port.isEmpty()) {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
             }
-            // recordar para la próxima instalación (un solo toque)
+            val host = "$ip:$port"
+            // recordar IP (fija) + puerto (cambia por sesión) + pareo
             Prefs.get(this).edit()
-                .putString(Prefs.WATCH_HOST, host)
+                .putString(Prefs.WATCH_HOST, ip)
+                .putString(Prefs.WATCH_PORT, port)
                 .putString(Prefs.WATCH_PAIR, pairRaw)
                 .apply()
             out.text = getString(R.string.watch_install_running)

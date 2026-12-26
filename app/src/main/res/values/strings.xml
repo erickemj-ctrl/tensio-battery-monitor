@@ -344,7 +344,8 @@
     <string name="watch_extract_running">Extrayendo el APK…</string>
     <string name="watch_extract_ok">Guardado en Descargas: %1$s</string>
     <string name="watch_extract_fail">No se pudo extraer el APK</string>
-    <string name="watch_conn_hint">IP:puerto de conexión (Depuración por Wi-Fi)</string>
+    <string name="watch_conn_hint">IP del reloj (se recuerda)</string>
+    <string name="watch_port_hint">Puerto</string>
     <string name="watch_conn_test">Probar conexión con el reloj</string>
     <string name="watch_conn_running">Probando…</string>
     <string name="watch_conn_ok">✓ Conexión posible con el reloj</string>
