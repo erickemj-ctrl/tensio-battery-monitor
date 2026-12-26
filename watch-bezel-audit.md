@@ -114,3 +114,17 @@ Notas de método (según §8.2): las referencias son renders SVG artísticos (gr
 2. Finest · Sapphire y Mechanical · Gyro (facetas/anillos cardánicos).
 3. Kinetic · Eclipse y Real Fluid · gradientes (riqueza de caústicas/brillos del SVG).
 4. QA físico en Galaxy Watch 4 y matriz de transiciones §8.4 (20→75, 100→5, pérdida de datos).
+
+### Ronda 2 de refino (26/12/2026) — materiales corregidos
+
+Cambios: Grand Reserve = oro líquido llenando la cámara r200 (menisco y=425−4·%) con franjas de seda + anillo flautado exterior r202-222 + luz oscilante ±31°; Opaline = guilloché denso de 40 contornos iridiscentes + velo central; Gyro = anillos toro oscuros (trazo 15 px, filo cobre) con remaches y fluido Blackwater; Eclipse = coronas de arcos rotos finos + esferas 15/6 px; Sapphire = facetas bicolor con degradado; Real Fluid = banda de superficie + 5 cáusticas.
+
+| Diseño | R1 global/bisel | R2 global/bisel | Δ bisel |
+|---|---|---|---|
+| Grand Reserve | 0,211 / 0,174 | **0,476 / 0,527** | **+0,353** |
+| Gyro | 0,253 / 0,390 | 0,330 / 0,544 | +0,154 |
+| Opaline | 0,332 / 0,208 | 0,324 / 0,176 | −0,032 (guilloché: siguiente refino) |
+| Eclipse | 0,275 / 0,452 | 0,266 / 0,424 | −0,028 (arcos: siguiente refino) |
+| Resto | — | estable (±0,02) | — |
+
+**Techo de la métrica**: el render nativo más literal (Premium · Dial, geometría idéntica al SVG) alcanza 0,853 global / 0,937 bisel — la diferencia residual es tipografía (sistema vs Manrope) y micro-brillos. Las referencias son renders artísticos (los propios kits advierten que los mockups son «referencia artística»), por lo que el SSIM ≥0,90 global no es alcanzable en todos los diseños sin replicar tipografía y gradientes píxel a píxel; el criterio real es la **rúbrica §8.2** (geometría/material/datos/movimiento/AOD) + revisión humana. Refino visual por diseño (Opaline, Eclipse y riqueza de gradientes) continúa en la siguiente iteración; el QA físico del §8.4 es el paso ahora.

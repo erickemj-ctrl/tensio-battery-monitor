@@ -152,7 +152,7 @@ object RealFluid {
         val surfaceY = c.Y(425f - 4f * level)
 
         if (level > 0) {
-            // Cuerpo del fluido (degradado base -> accent)
+            // Cuerpo del fluido (degradado base -> accent + banda de superficie)
             val body = Path()
             body.moveTo(c.cx - clipR, surfaceY)
             var x = c.cx - clipR
@@ -170,6 +170,14 @@ object RealFluid {
                 )
                 alpha = 235
             })
+            // Banda de luz bajo la superficie (riqueza del material)
+            canvas.drawRect(
+                c.cx - clipR, surfaceY, c.cx + clipR, surfaceY + c.px(26f),
+                Paint().apply {
+                    shader = LinearGradient(0f, surfaceY, 0f, surfaceY + c.px(26f),
+                        Color.argb(70, 255, 255, 255), Color.TRANSPARENT, Shader.TileMode.CLAMP)
+                }
+            )
 
             // Superficie: línea de menisco + brillo
             val surf = Path()
@@ -222,12 +230,12 @@ object RealFluid {
         val canvas = c.canvas
         when (variant) {
             0 -> { // Aqua Vault: caústicas (arcos de luz)
-                for (k in 0 until 3) {
-                    val yy = surfaceY + c.px(60f + 52f * k)
+                for (k in 0 until 5) {
+                    val yy = surfaceY + c.px(48f + 38f * k)
                     val p = Path()
-                    p.moveTo(c.cx - c.px(170f), yy)
-                    p.quadTo(c.cx, yy - c.px(16f), c.cx + c.px(170f), yy)
-                    canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.2f), mat.highlight, alpha = 40))
+                    p.moveTo(c.cx - c.px(180f), yy)
+                    p.quadTo(c.cx, yy - c.px(16f), c.cx + c.px(180f), yy)
+                    canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.2f), mat.highlight, alpha = 52))
                 }
             }
             1 -> { // Blackwater: menisco de bajo contraste (una lámina tenue)

@@ -49,7 +49,7 @@ class WearVerifyActivity : Activity() {
             Mechanisms::turbine, Mechanisms::piston, Mechanisms::gyro,
             Mechanisms::gearflow, Mechanisms::reactor, Mechanisms::helix
         )
-        val mcBase = listOf(3, 1, 2, 0, 4, 5) // materiales asignados a cada mecanismo
+        val mcBase = listOf(3, 1, 1, 0, 4, 5) // materiales asignados a cada mecanismo
         val mcNames = listOf("preview_51", "preview_52", "preview_53", "preview_54", "preview_55", "preview_56")
         for (i in 0 until 6) {
             save(render(zdtDefault) { c -> RealFluid.draw(this, c, RealFluid.MATS[mcBase[i]]!!, sample, mcBase[i], aod = false, t = 3.5f, mechanism = mechs[i]) }, refDir, mcNames[i])

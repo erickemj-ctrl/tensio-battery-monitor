@@ -148,38 +148,42 @@ object Kinetic {
     private fun eclipse(c: FaceStyle.Ctx, t: Float, idle: Float) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        // Corona rotatoria 17 s
+        // Coronas rotatorias 17 s (arcos rotos finos, como la referencia)
         canvas.save()
         canvas.translate(c.cx, c.cy)
         canvas.rotate(360f * (ts % 17f) / 17f)
         val rings = listOf(
-            Triple(166f, COPPER, 0.9f), Triple(178f, CHAMP, 1.1f), Triple(190f, CYAN, 0.9f)
+            Triple(166f, COPPER, 0.8f) to floatArrayOf(20f, 90f, 200f, 40f, 300f, 25f),
+            Triple(178f, CHAMP, 0.9f) to floatArrayOf(60f, 70f, 190f, 55f),
+            Triple(190f, CYAN, 0.7f) to floatArrayOf(0f, 45f, 140f, 60f, 250f, 40f)
         )
-        for ((r, col, w) in rings) {
-            canvas.drawArc(
-                RectF(-c.px(r), -c.px(r), c.px(r), c.px(r)),
-                0f, 210f, false,
-                FaceStyle.strokePaint(c.px(w), col, Paint.Cap.ROUND, 165)
-            )
-            canvas.drawArc(
-                RectF(-c.px(r), -c.px(r), c.px(r), c.px(r)),
-                230f, 70f, false,
-                FaceStyle.strokePaint(c.px(w), col, Paint.Cap.ROUND, 95)
-            )
+        for ((ring, segs) in rings) {
+            val (r, col, w) = ring
+            var i = 0
+            while (i + 1 < segs.size) {
+                canvas.drawArc(
+                    RectF(-c.px(r), -c.px(r), c.px(r), c.px(r)),
+                    segs[i], segs[i + 1], false,
+                    FaceStyle.strokePaint(c.px(w), col, Paint.Cap.ROUND, 175)
+                )
+                i += 2
+            }
         }
         canvas.restore()
         // Esfera metálica 12 s (sentido opuesto)
         val sa = -2f * PI.toFloat() * (ts % 12f) / 12f + PI.toFloat()
         val sr = c.px(178f)
-        canvas.drawCircle(c.cx + sr * cos(sa), c.cy + sr * sin(sa), c.px(13f),
+        canvas.drawCircle(c.cx + sr * cos(sa), c.cy + sr * sin(sa), c.px(15f),
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                shader = RadialShade(c, c.cx + sr * cos(sa), c.cy + sr * sin(sa), 13f)
+                shader = RadialShade(c, c.cx + sr * cos(sa), c.cy + sr * sin(sa), 15f)
             })
+        canvas.drawCircle(c.cx + sr * cos(sa), c.cy + sr * sin(sa), c.px(15f),
+            FaceStyle.strokePaint(c.px(1f), CHAMP, alpha = 120))
         // Satélite cian 9 s
         val ta = 2f * PI.toFloat() * (ts % 9f) / 9f - PI.toFloat() / 2f
         val tr = c.px(190f)
-        canvas.drawCircle(c.cx + tr * cos(ta), c.cy + tr * sin(ta), c.px(4.5f),
-            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = CYAN; alpha = 230 })
+        canvas.drawCircle(c.cx + tr * cos(ta), c.cy + tr * sin(ta), c.px(6f),
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = CYAN; alpha = 235 })
     }
 
     private fun RadialShade(c: FaceStyle.Ctx, x: Float, y: Float, r: Float): Shader =

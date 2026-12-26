@@ -187,7 +187,7 @@ object Finest {
     private fun sapphire(c: FaceStyle.Ctx, t: Float, idle: Float, idleRot: Float, level: Int) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        // Facetas r139-196
+        // Facetas r139-196 (dos tonos + arista clara, como el SVG)
         val sweepAng = 360f * (t * SPEED / idleRot % 13.5f) / 13.5f
         for (i in 0 until 16) {
             val a0 = i * 22.5f
@@ -203,10 +203,18 @@ object Finest {
                     c.cy + c.px(139f) * sin(Math.toRadians((a0 + 20).toDouble()).toFloat()))
                 close()
             }
+            val baseCol = if (i % 2 == 0) 0xFF2E7CA8.toInt() else 0xFF164A6E.toInt()
             canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = 0xFF1E5A82.toInt(); alpha = (90 + 120 * lit).toInt()
+                shader = LinearGradient(
+                    c.cx + c.px(139f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cy + c.px(139f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cx + c.px(196f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cy + c.px(196f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
+                    baseCol, 0xFF0B2C42.toInt(), Shader.TileMode.CLAMP
+                )
+                alpha = (120 + 110 * lit).toInt()
             })
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.6f), 0xFF2E7CA8.toInt(), alpha = 90))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.7f), 0xFF4FA0C8.toInt(), alpha = 110))
         }
         // Cámara líquida azul r200 (nivel)
         liquidChamber(c, level, ts, c.px(7f), 0xFF17506E.toInt(), 0xFF65D4E3.toInt())
@@ -243,7 +251,7 @@ object Finest {
         }
     }
 
-    // ---- 4 · Opaline: nácar oscuro con 9 cintas iridiscentes ----
+    // ---- 4 · Opaline: nácar oscuro con guilloché iridiscente denso ----
     private fun opaline(c: FaceStyle.Ctx, t: Float, idle: Float, idleRot: Float) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
@@ -251,77 +259,106 @@ object Finest {
         canvas.drawCircle(c.cx, c.cy, c.px(196f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 c.cx, c.cy, c.px(196f),
-                0xFF1A1C22.toInt(), 0xFF05060A.toInt(), Shader.TileMode.CLAMP
+                0xFF20242C.toInt(), 0xFF05060A.toInt(), Shader.TileMode.CLAMP
             )
         })
-        val cols = intArrayOf(CHAMP, 0xFF9AA3AA.toInt(), CYAN)
-        for (i in 0 until 9) {
-            val base = 2f * PI.toFloat() * i / 9f + 2f * PI.toFloat() * tor / 24f
+        // Guilloché: ~40 contornos entrelazados de bajo contraste (refracción 15 s)
+        val cols = intArrayOf(CHAMP, 0xFF9AA3AA.toInt(), CYAN, 0xFFB79A72.toInt())
+        canvas.save()
+        canvas.translate(c.cx, c.cy)
+        canvas.rotate(360f * (tor % 24f) / 24f)
+        for (i in 0 until 40) {
+            val rr = c.px(104f + i * 2.15f)
             val p = Path()
-            for (k in 0..30) {
-                val a = base + 2f * PI.toFloat() * k / 30f
-                val rr = c.px(150f + 26f * sin(2f * PI.toFloat() * ts / 15f + a * 2f + i))
-                val x = c.cx + rr * cos(a)
-                val y = c.cy + rr * sin(a)
+            for (k in 0..48) {
+                val a = 2f * PI.toFloat() * k / 48f
+                val r2 = rr * (1f + 0.05f * sin(a * 4f + i * 0.38f + ts * 0.35f))
+                val x = r2 * cos(a); val y = r2 * sin(a)
                 if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close()
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(6f), cols[i % 3], alpha = 26))
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(1f), cols[i % 3], alpha = 80))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.55f), cols[i % 4], alpha = 52))
         }
+        canvas.restore()
+        // Velo central para la lectura
+        canvas.drawCircle(c.cx, c.cy, c.px(128f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                c.cx, c.cy, c.px(128f),
+                0xB005060A.toInt(), 0x0005060A.toInt(), Shader.TileMode.CLAMP
+            )
+        })
         // Destello fino (24 s)
         val ga = 360f * (ts % 24f) / 24f
         canvas.save()
         canvas.rotate(ga, c.cx, c.cy)
-        val gr = c.px(150f)
+        val gr = c.px(160f)
         canvas.drawArc(RectF(c.cx - gr, c.cy - gr, c.cx + gr, c.cy + gr), -14f, 28f, false,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE; strokeWidth = c.px(8f); alpha = 46
+                style = Paint.Style.STROKE; strokeWidth = c.px(9f); alpha = 55
                 shader = LinearGradient(c.cx - gr, c.cy - gr, c.cx + gr, c.cy + gr,
                     0x00FFFFFF.toInt(), 0x77FFFFFF.toInt(), Shader.TileMode.CLAMP)
             })
         canvas.restore()
-        canvas.drawCircle(c.cx, c.cy, c.px(133f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = DISC })
     }
 
-    // ---- 5 · Grand Reserve: bisel flautado + oro líquido + luz oscilante ----
+    // ---- 5 · Grand Reserve: anillo flautado + cámara de oro líquido (nivel) ----
     private fun grandReserve(c: FaceStyle.Ctx, t: Float, idle: Float, level: Int) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        // Bisel champagne flautado r133-196
+
+        // Cámara de oro líquido r200 (nivel por altura, como la referencia)
+        liquidChamber(c, level, ts, c.px(6f), 0xFFB07A34.toInt(), 0xFFFFE0B0.toInt(), clipR = 200f)
+        // Franjas de seda dentro del líquido (oleaje viscoso 11.2 s)
+        if (level > 0) {
+            canvas.save()
+            canvas.clipPath(Path().apply { addCircle(c.cx, c.cy, c.px(200f), Path.Direction.CW) })
+            val surfaceY = c.Y(425f - 4f * level)
+            for (k in 0 until 4) {
+                val yy = surfaceY + c.px(34f + 30f * k)
+                val p = Path()
+                p.moveTo(c.cx - c.px(200f), yy)
+                var x = c.cx - c.px(200f)
+                while (x <= c.cx + c.px(200f)) {
+                    p.lineTo(x, yy + waveY(x, 2 * c.px(200f), ts * 0.8f + k, c.px(7f)))
+                    x += c.px(12f)
+                }
+                canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.1f), 0xFFFFE0B0.toInt(), Paint.Cap.ROUND, 40))
+            }
+            // Luz oscilante ±31° en 7.8 s sobre la cámara
+            val la = 31f * sin(2f * PI.toFloat() * ts / 7.8f)
+            canvas.save()
+            canvas.translate(c.cx, c.cy)
+            canvas.rotate(la)
+            val lr = c.px(186f)
+            canvas.drawArc(RectF(-lr, -lr, lr, lr), -70f, 40f, false,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; strokeWidth = c.px(16f); alpha = 55
+                    shader = LinearGradient(-lr, -lr, lr, lr, 0x00FFFFFF.toInt(), 0x88FFF3D8.toInt(), Shader.TileMode.CLAMP)
+                })
+            canvas.restore()
+            canvas.restore()
+        }
+
+        // Bisel champagne flautado: anillo exterior fino r202-222
         val band = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = LinearGradient(
-                c.cx - c.px(196f), c.cy - c.px(196f), c.cx + c.px(196f), c.cy + c.px(196f),
+                c.cx - c.px(222f), c.cy - c.px(222f), c.cx + c.px(222f), c.cy + c.px(222f),
                 0xFFE8C078.toInt(), 0xFF8A6238.toInt(), Shader.TileMode.CLAMP
             )
         }
-        val outer = Path().apply { addCircle(c.cx, c.cy, c.px(196f), Path.Direction.CW) }
+        val outer = Path().apply { addCircle(c.cx, c.cy, c.px(222f), Path.Direction.CW) }
         outer.fillType = Path.FillType.EVEN_ODD
-        outer.addPath(Path().apply { addCircle(c.cx, c.cy, c.px(133f), Path.Direction.CW) })
+        outer.addPath(Path().apply { addCircle(c.cx, c.cy, c.px(202f), Path.Direction.CW) })
         canvas.drawPath(outer, band)
         canvas.save()
         canvas.translate(c.cx, c.cy)
         for (i in 0 until 72) {
             canvas.save()
             canvas.rotate(i * 5f)
-            canvas.drawLine(c.px(136f), 0f, c.px(193f), 0f,
-                FaceStyle.strokePaint(c.px(1f), 0xFF5A3E20.toInt(), alpha = 110))
+            canvas.drawLine(c.px(203f), 0f, c.px(221f), 0f,
+                FaceStyle.strokePaint(c.px(1f), 0xFF5A3E20.toInt(), alpha = 120))
             canvas.restore()
         }
-        canvas.restore()
-        // Cámara de oro líquido r133 (nivel)
-        liquidChamber(c, level, ts, c.px(6f), 0xFFB07A34.toInt(), 0xFFFFE0B0.toInt(), clipR = 133f)
-        // Luz oscilante ±31° en 7.8 s sobre la cámara
-        val la = 31f * sin(2f * PI.toFloat() * ts / 7.8f)
-        canvas.save()
-        canvas.translate(c.cx, c.cy)
-        canvas.rotate(la)
-        val lr = c.px(128f)
-        canvas.drawArc(RectF(-lr, -lr, lr, lr), -70f, 40f, false,
-            Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE; strokeWidth = c.px(7f); alpha = 60
-                shader = LinearGradient(-lr, -lr, lr, lr, 0x00FFFFFF.toInt(), 0x88FFF3D8.toInt(), Shader.TileMode.CLAMP)
-            })
         canvas.restore()
     }
 

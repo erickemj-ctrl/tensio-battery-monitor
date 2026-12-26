@@ -11,7 +11,9 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.RectF
+import android.graphics.Shader
 import android.os.SystemClock
 import android.view.SurfaceHolder
 import androidx.wear.watchface.ComplicationSlotsManager
@@ -98,7 +100,7 @@ object Mechanisms {
         }
     }
 
-    // ---- 3 · GYRO — tres elipses cardánicas (167x112 / 151x114 / 134x89) ----
+    // ---- 3 · GYRO — tres anillos cardánicos tipo toro (167x112 / 151x114 / 134x89) ----
     fun gyro(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
         val m = if (charging) 1f else 1.8f
@@ -115,14 +117,24 @@ object Mechanisms {
             canvas.save()
             canvas.translate(cx, cy)
             canvas.rotate(a)
-            canvas.drawOval(
-                RectF(-c.px(rx), -c.px(ry), c.px(rx), c.px(ry)),
-                FaceStyle.strokePaint(c.px(2.2f), GOLD_HI, alpha = 215)
-            )
-            canvas.drawOval(
-                RectF(-c.px(rx) + c.px(5f), -c.px(ry) + c.px(5f), c.px(rx) - c.px(5f), c.px(ry) - c.px(5f)),
-                FaceStyle.strokePaint(c.px(0.7f), GOLD, alpha = 90)
-            )
+            val oval = RectF(-c.px(rx), -c.px(ry), c.px(rx), c.px(ry))
+            // toro metálico oscuro con filo cobre
+            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF20262B.toInt()))
+            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF0A0E11.toInt(), alpha = 110))
+            canvas.drawOval(RectF(-c.px(rx) - c.px(6f), -c.px(ry) - c.px(6f), c.px(rx) + c.px(6f), c.px(ry) + c.px(6f)),
+                FaceStyle.strokePaint(c.px(1.4f), GOLD_HI, alpha = 170))
+            canvas.drawOval(RectF(-c.px(rx) + c.px(6f), -c.px(ry) + c.px(6f), c.px(rx) - c.px(6f), c.px(ry) - c.px(6f)),
+                FaceStyle.strokePaint(c.px(1.2f), GOLD, alpha = 120))
+            // remaches del anillo
+            for (k in 0 until 4) {
+                val ra = 2f * PI.toFloat() * k / 4f + 0.4f
+                val bx = c.px(rx) * cos(ra); val by = c.px(ry) * sin(ra)
+                canvas.drawCircle(bx, by, c.px(7f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    shader = RadialGradient(bx - c.px(2f), by - c.px(2f), c.px(9f),
+                        0xFF6B563C.toInt(), 0xFF141719.toInt(), Shader.TileMode.CLAMP)
+                })
+                canvas.drawCircle(bx, by, c.px(7f), FaceStyle.strokePaint(c.px(1f), GOLD_HI, alpha = 150))
+            }
             canvas.restore()
         }
     }
@@ -272,7 +284,7 @@ abstract class MechanicalFaceService(
 // ---- Fluid Watch II: seis mecanismos ----
 class TurbineFaceService : MechanicalFaceService(3, Mechanisms::turbine)   // base Vortex
 class PistonFaceService : MechanicalFaceService(1, Mechanisms::piston)     // base Blackwater
-class GyroFaceService : MechanicalFaceService(2, Mechanisms::gyro)         // base Mercury
+class GyroFaceService : MechanicalFaceService(1, Mechanisms::gyro)         // base Blackwater (fluido oscuro)
 class GearflowFaceService : MechanicalFaceService(0, Mechanisms::gearflow) // base Aqua Vault
 class ReactorFaceService : MechanicalFaceService(4, Mechanisms::reactor)   // base Prism
 class HelixFaceService : MechanicalFaceService(5, Mechanisms::helix)       // base Tidal
