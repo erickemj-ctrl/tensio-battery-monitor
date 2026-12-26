@@ -494,4 +494,32 @@
     <string name="apps_permission">Se necesita permiso de acceso a uso</string>
     <string name="apps_grant">Conceder permiso</string>
     <string name="apps_empty">Sin datos de uso todavía</string>
+    <!-- Fondos Super AMOLED -->
+    <string name="row_wallpapers">Fondos AMOLED</string>
+    <string name="row_wallpapers_sub">8 fondos de negro puro para tu móvil</string>
+    <string name="wallpapers_title">Fondos AMOLED</string>
+    <string name="wallpapers_subtitle">Negro puro para tu pantalla — y para tu batería</string>
+    <string name="wallpapers_note">«Negro puro» describe el archivo (píxeles RGB 0,0,0). El ahorro real de batería depende de tu pantalla y del recorte que haga el lanzador.</string>
+    <string name="wp_collection_vector">Colección vectorial · 1440 × 3200</string>
+    <string name="wp_collection_studio">Ediciones Studio · alta fidelidad</string>
+    <string name="wp_noir">Noir</string>
+    <string name="wp_blackwater">Blackwater</string>
+    <string name="wp_eclipse">Eclipse</string>
+    <string name="wp_obsidian">Obsidian</string>
+    <string name="wp_noir_desc">Minimalismo AMOLED con aro oscuro.</string>
+    <string name="wp_blackwater_desc">Fluido cian y reflejos champagne.</string>
+    <string name="wp_eclipse_desc">Aro metálico dorado.</string>
+    <string name="wp_obsidian_desc">Cristal negro facetado y acento naranja.</string>
+    <string name="wp_studio_desc">Edición artística de alta fidelidad.</string>
+    <string name="wp_studio_edition">Edición Studio</string>
+    <string name="wp_black_pct">%s negro puro</string>
+    <string name="wp_set_home">Fondo de inicio</string>
+    <string name="wp_set_lock">Pantalla de bloqueo</string>
+    <string name="wp_set_both">Ambas pantallas</string>
+    <string name="wp_save">Guardar en Descargas</string>
+    <string name="wp_share">Compartir</string>
+    <string name="wp_set_ok">Fondo aplicado ✓</string>
+    <string name="wp_set_error">No se pudo aplicar el fondo</string>
+    <string name="wp_saved_ok">Guardado en Descargas ✓</string>
+    <string name="wp_saved_fallback">Guardado en %s</string>
 </resources>

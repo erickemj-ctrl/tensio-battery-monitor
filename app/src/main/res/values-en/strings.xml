@@ -494,4 +494,32 @@
     <string name="apps_permission">Usage access permission needed</string>
     <string name="apps_grant">Grant permission</string>
     <string name="apps_empty">No usage data yet</string>
+    <!-- Super AMOLED wallpapers -->
+    <string name="row_wallpapers">AMOLED wallpapers</string>
+    <string name="row_wallpapers_sub">8 pure-black wallpapers for your phone</string>
+    <string name="wallpapers_title">AMOLED wallpapers</string>
+    <string name="wallpapers_subtitle">Pure black for your screen — and your battery</string>
+    <string name="wallpapers_note">\'Pure black\' describes the file (RGB 0,0,0 pixels). Real battery savings depend on your screen and the crop your launcher applies.</string>
+    <string name="wp_collection_vector">Vector collection · 1440 × 3200</string>
+    <string name="wp_collection_studio">Studio editions · high fidelity</string>
+    <string name="wp_noir">Noir</string>
+    <string name="wp_blackwater">Blackwater</string>
+    <string name="wp_eclipse">Eclipse</string>
+    <string name="wp_obsidian">Obsidian</string>
+    <string name="wp_noir_desc">AMOLED minimalism with a dark ring.</string>
+    <string name="wp_blackwater_desc">Cyan fluid and champagne reflections.</string>
+    <string name="wp_eclipse_desc">Golden metallic ring.</string>
+    <string name="wp_obsidian_desc">Faceted black crystal with orange accent.</string>
+    <string name="wp_studio_desc">High-fidelity artistic edition.</string>
+    <string name="wp_studio_edition">Studio edition</string>
+    <string name="wp_black_pct">%s pure black</string>
+    <string name="wp_set_home">Home screen</string>
+    <string name="wp_set_lock">Lock screen</string>
+    <string name="wp_set_both">Both screens</string>
+    <string name="wp_save">Save to Downloads</string>
+    <string name="wp_share">Share</string>
+    <string name="wp_set_ok">Wallpaper applied ✓</string>
+    <string name="wp_set_error">Could not apply the wallpaper</string>
+    <string name="wp_saved_ok">Saved to Downloads ✓</string>
+    <string name="wp_saved_fallback">Saved to %s</string>
 </resources>

@@ -16,6 +16,9 @@
     <!-- Base obligatoria para cualquier servicio en primer plano (API 28+) -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Aplicar fondos AMOLED (WallpaperManager.setBitmap) -->
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <!-- Popup de alerta sobre otras apps (opcional; lo concede el usuario) -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <!-- Apps y salud: tiempo en pantalla (concedido por el usuario) -->
@@ -57,6 +60,17 @@
             android:name=".SettingsActivity"
             android:exported="false"
             android:label="@string/settings_title"
+            android:theme="@style/Theme.Tensio" />
+
+        <!-- Fondos Super AMOLED aplicables desde la app -->
+        <activity
+            android:name=".WallpapersActivity"
+            android:exported="false"
+            android:label="@string/wallpapers_title"
+            android:theme="@style/Theme.Tensio" />
+        <activity
+            android:name=".WallpaperPreviewActivity"
+            android:exported="false"
             android:theme="@style/Theme.Tensio" />
 
         <!-- F3d: pestaña Historial (sesiones de carga locales) -->

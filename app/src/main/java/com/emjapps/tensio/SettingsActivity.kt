@@ -285,6 +285,11 @@ class SettingsActivity : Activity() {
             }
         }
 
+        // --- Fondos Super AMOLED (galería + aplicar) ---
+        findViewById<View>(R.id.row_wallpapers).setOnClickListener {
+            startActivity(Intent(this, WallpapersActivity::class.java))
+        }
+
         // --- Reloj (Wear OS) ---
         findViewById<View>(R.id.row_watch).setOnClickListener {
             startActivity(Intent(this, WatchActivity::class.java))
