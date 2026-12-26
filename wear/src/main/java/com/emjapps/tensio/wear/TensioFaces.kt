@@ -43,7 +43,7 @@ class DialFaceService : BaseFaceService() {
             val phone = FaceData.phone
             val level = phone?.level ?: -1
             val hasData = level in 0..100
-            val color = FaceStyle.fillColor(level, phone?.charging == true)
+            val color = FaceStyle.fillColor(level, FaceData.phoneCharging())
 
             // Pista r210 · aro champagne r199
             canvas.drawCircle(c.cx, c.cy, c.px(210f), strokePaint(c.px(2f), FaceStyle.TRACK))
@@ -177,7 +177,7 @@ class FluidFaceService : BaseFaceService() {
             val phone = FaceData.phone
             val level = phone?.level ?: -1
             if (level !in 0..100) return
-            val color = FaceStyle.fillColor(level, phone?.charging == true)
+            val color = FaceStyle.fillColor(level, FaceData.phoneCharging())
             val r = c.px(174f)
             val top = c.cy - r
             val bottom = c.cy + r
@@ -199,21 +199,21 @@ class FluidFaceService : BaseFaceService() {
                 val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { shader = g2 }
                 canvas.drawRect(c.cx - r, surfaceY, c.cx + r, bottom, fill)
 
-                // Ondas vectoriales (fase ligada a los minutos)
+                // Ondas vectoriales (fase ligada a los minutos) — 3 líneas finas
                 val phase = (c.zdt.second + c.zdt.minute * 60) / 20f
-                for (wave in 0..1) {
-                    val amp = c.px(if (wave == 0) 9f else 5f)
+                for (wave in 0..2) {
+                    val amp = c.px(when (wave) { 0 -> 9f; 1 -> 5f; else -> 7f })
                     val path = Path()
                     path.moveTo(c.cx - r, surfaceY)
                     var x = -r
                     while (x <= r) {
-                        val y = surfaceY + amp * Math.sin((x / c.px(110f) + phase + wave * 1.7f) * Math.PI).toFloat()
+                        val y = surfaceY + amp * Math.sin((x / c.px(110f) + phase + wave * 1.7f + if (wave == 2) 0.6f else 0f) * Math.PI).toFloat()
                         path.lineTo(c.cx + x, y)
                         x += c.px(6f)
                     }
                     canvas.drawPath(
                         path,
-                        strokePaint(c.px(if (wave == 0) 2.2f else 1.2f), color, Paint.Cap.ROUND, if (wave == 0) 255 else 150)
+                        strokePaint(c.px(when (wave) { 0 -> 2.2f; 1 -> 1.2f; else -> 1f }), color, Paint.Cap.ROUND, when (wave) { 0 -> 255; 1 -> 150; else -> 90 })
                     )
                 }
             }
@@ -241,7 +241,7 @@ class FluidFaceService : BaseFaceService() {
             )
             val (pv, level) = FaceData.phoneValue()
             val phone = FaceData.phone
-            val color = if (phone?.charging == true) FaceStyle.GREEN else FaceStyle.semantic(level)
+            val color = if (FaceData.phoneCharging()) FaceStyle.GREEN else FaceStyle.semantic(level)
             canvas.drawText(pv, c.X(225f), c.Y(315f), FaceStyle.textPaint(c.px(46f), color, -0.6f / 46f))
             canvas.drawLine(
                 c.X(182f), c.Y(334f), c.X(268f), c.Y(334f),
@@ -310,7 +310,7 @@ class CapsuleFaceService : BaseFaceService() {
             val canvas = c.canvas
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val color = FaceStyle.fillColor(level, phone?.charging == true)
+            val color = FaceStyle.fillColor(level, FaceData.phoneCharging())
 
             // Tapa superior
             canvas.drawRoundRect(
@@ -377,7 +377,7 @@ class CapsuleFaceService : BaseFaceService() {
 
             val (pv, level) = FaceData.phoneValue()
             val phone = FaceData.phone
-            val color = if (phone?.charging == true) FaceStyle.GREEN else FaceStyle.semantic(level)
+            val color = if (FaceData.phoneCharging()) FaceStyle.GREEN else FaceStyle.semantic(level)
             canvas.drawText(pv, c.X(290f), c.Y(339f), FaceStyle.textPaint(c.px(33f), color, -0.4f / 33f))
             canvas.drawText(
                 context.getString(R.string.label_phone), c.X(290f), c.Y(360f),
@@ -447,7 +447,7 @@ class SegmentsFaceService : BaseFaceService() {
             val canvas = c.canvas
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val color = FaceStyle.fillColor(level, phone?.charging == true)
+            val color = FaceStyle.fillColor(level, FaceData.phoneCharging())
 
             canvas.drawCircle(c.cx, c.cy, c.px(188f), strokePaint(c.px(0.8f), FaceStyle.CHAMPAGNE, alpha = 107))
             // 12 ticks champagne
@@ -490,7 +490,7 @@ class SegmentsFaceService : BaseFaceService() {
             canvas.drawText(context.getString(R.string.label_phone), c.X(147f), c.Y(298f), label)
             canvas.drawText(context.getString(R.string.label_watch), c.X(303f), c.Y(298f), label)
             val (pv, lv) = FaceData.phoneValue()
-            val vColor = if (phone?.charging == true) FaceStyle.GREEN else FaceStyle.semantic(lv)
+            val vColor = if (FaceData.phoneCharging()) FaceStyle.GREEN else FaceStyle.semantic(lv)
             canvas.drawText(pv, c.X(147f), c.Y(334f), FaceStyle.textPaint(c.px(35f), vColor, -0.4f / 35f))
             canvas.drawText(
                 FaceData.watchValue(context), c.X(303f), c.Y(334f),
@@ -585,7 +585,7 @@ class MinimalFaceService : BaseFaceService() {
             )
             val (pv, lv) = FaceData.phoneValue()
             val phone = FaceData.phone
-            val color = if (phone?.charging == true) FaceStyle.GREEN else FaceStyle.semantic(lv)
+            val color = if (FaceData.phoneCharging()) FaceStyle.GREEN else FaceStyle.semantic(lv)
             canvas.drawCircle(c.X(128f), c.Y(310f), c.px(3.8f), fillPaint(color))
             canvas.drawText(
                 context.getString(R.string.label_phone), c.X(146f), c.Y(316f),
@@ -663,7 +663,7 @@ class DataFaceService : BaseFaceService() {
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
 

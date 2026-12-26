@@ -25,6 +25,18 @@ object FaceData {
     @Volatile
     var lastPhoneDataMs: Long = 0L
 
+    /** El dato del móvil caduca a los 5 min (como el evento STALE). */
+    const val STALE_MS = 5 * 60 * 1000L
+
+    /** true si el dato del móvil está caducado (reloj desconectado). */
+    fun phoneStale(): Boolean {
+        val t = lastPhoneDataMs
+        return t == 0L || System.currentTimeMillis() - t > STALE_MS
+    }
+
+    /** Carga solo con dato vivo: si está caducado, nunca «cargando». */
+    fun phoneCharging(): Boolean = phone?.charging == true && !phoneStale()
+
     /** Paquete de notificaciones elegido en el móvil. */
     val alertStyle: String
         get() = phone?.alertStyle ?: "classic"

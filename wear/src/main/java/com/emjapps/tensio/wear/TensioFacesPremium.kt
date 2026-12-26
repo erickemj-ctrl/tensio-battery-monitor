@@ -160,7 +160,7 @@ object Premium {
                 body.moveTo(c.cx - clipR, surfaceY)
                 var x = c.cx - clipR
                 while (x <= c.cx + clipR) {
-                    body.lineTo(x, surfaceY + twoWaves(x, 2 * clipR, t, c.px(17f)))
+                    body.lineTo(x, surfaceY + twoWaves(x, 2 * clipR, t, c.px(9f)))
                     x += clipR / 16f
                 }
                 body.lineTo(c.cx + clipR, c.cy + clipR)
@@ -168,17 +168,28 @@ object Premium {
                 body.close()
                 canvas.drawPath(body, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     shader = LinearGradient(0f, surfaceY, 0f, c.cy + clipR,
-                        CYAN, 0xFF0A3A48.toInt(), Shader.TileMode.CLAMP)
-                    alpha = 235
+                        0xFF0A2E36.toInt(), 0xFF051417.toInt(), Shader.TileMode.CLAMP)
                 })
                 val crest = Path()
                 crest.moveTo(c.cx - clipR, surfaceY)
                 x = c.cx - clipR
                 while (x <= c.cx + clipR) {
-                    crest.lineTo(x, surfaceY + twoWaves(x, 2 * clipR, t, c.px(17f)))
+                    crest.lineTo(x, surfaceY + twoWaves(x, 2 * clipR, t, c.px(9f)))
                     x += clipR / 16f
                 }
-                canvas.drawPath(crest, FaceStyle.strokePaint(c.px(1.4f), 0xFF65D4E3.toInt(), Paint.Cap.ROUND, 200))
+                canvas.drawPath(crest, FaceStyle.strokePaint(c.px(1.2f), 0xFF65D4E3.toInt(), Paint.Cap.ROUND, 175))
+                // dos líneas de corriente finas sobre la superficie (detalle del mockup)
+                for ((k, off) in listOf(16f to 2.2f, 34f to 4.1f)) {
+                    val flow = Path()
+                    flow.moveTo(c.cx - clipR, surfaceY - c.px(k))
+                    x = c.cx - clipR
+                    while (x <= c.cx + clipR) {
+                        flow.lineTo(x, surfaceY - c.px(k) + twoWaves(x, 2 * clipR, t + off, c.px(7f)))
+                        x += clipR / 16f
+                    }
+                    canvas.drawPath(flow, FaceStyle.strokePaint(
+                        c.px(1.1f), FaceStyle.CYAN, Paint.Cap.ROUND, if (k < 20f) 130 else 85))
+                }
                 // velo para legibilidad de hora/etiquetas
                 canvas.drawRect(c.cx - clipR, c.Y(180f), c.cx + clipR, c.Y(330f),
                     Paint().apply {
@@ -314,7 +325,7 @@ object Premium {
             canvas.drawRoundRect(pill, c.px(25f), c.px(25f), FaceStyle.strokePaint(c.px(1f), TRACK))
             // punto de estado
             canvas.drawCircle(c.X(118f), c.Y(303f), c.px(5f),
-                FaceStyle.fillPaint(if (data.charging || data.phoneLevel >= 100) FaceStyle.GREEN else FaceStyle.semantic(data.phoneLevel)))
+                FaceStyle.fillPaint(if (!data.stale && (data.charging || data.phoneLevel >= 100)) FaceStyle.GREEN else FaceStyle.semantic(data.phoneLevel)))
         }
         canvas.drawText(context2(c).labelPhone(), c.X(139f), c.Y(310f), FaceStyle.textPaint(c.px(16f), if (aod) Color.WHITE else MUT))
         canvas.drawText(data.phonePct, c.X(329f), c.Y(313f), FaceStyle.textPaint(c.px(30f), FaceStyle.semantic(data.phoneLevel)))
@@ -325,7 +336,7 @@ object Premium {
     private fun dataPanel(context: Context, c: FaceStyle.Ctx, data: FluidData, aod: Boolean) {
         val canvas = c.canvas
         canvas.drawText(timeText(c), c.X(225f), c.Y(146f), FaceStyle.textPaint(c.px(68f), Color.WHITE))
-        if (!aod && (data.charging || data.phoneLevel >= 100)) {
+        if (!aod && !data.stale && (data.charging || data.phoneLevel >= 100)) {
             val pill = RectF(c.X(122f), c.Y(161f), c.X(328f), c.Y(193f))
             canvas.drawRoundRect(pill, c.px(16f), c.px(16f), FaceStyle.fillPaint(PANEL))
             canvas.drawRoundRect(pill, c.px(16f), c.px(16f), FaceStyle.strokePaint(c.px(1f), TRACK))

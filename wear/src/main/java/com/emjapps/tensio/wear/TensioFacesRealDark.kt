@@ -42,7 +42,7 @@ class BlackwaterFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Anillo de nivel grueso (track + progreso) + arco fino exterior
@@ -133,7 +133,7 @@ class TitanFaceService : BaseFaceService() {
             RealDark.divider(c, 225f, 285f, 225f, 348f, 128)
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
             subFluid(c, 150f, 315f, if (lv in 0..100) lv else -1, vColor, context.getString(com.emjapps.tensio.wear.R.string.label_phone), pv)
@@ -179,7 +179,7 @@ class AquaVaultFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
             val watchLevel = FaceData.watchBattery(context)
 
@@ -258,7 +258,7 @@ class GraphiteFaceService : BaseFaceService() {
             canvas.drawText(timeText(c), c.X(225f), c.Y(218f), FaceStyle.textPaint(c.px(72f), FaceStyle.WHITE, 1f / 72f))
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
             val lab = FaceStyle.textPaint(c.px(13f), FaceStyle.MUTED, 1.2f / 13f)
@@ -322,7 +322,7 @@ class ObsidianFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Anillo de nivel fino
@@ -415,7 +415,7 @@ class NightfallFaceService : BaseFaceService() {
             RealDark.bolt(c, 210f, 85f, 0.2778f)
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
 

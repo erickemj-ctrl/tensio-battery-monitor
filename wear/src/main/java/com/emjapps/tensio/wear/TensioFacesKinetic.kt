@@ -355,7 +355,7 @@ object Kinetic {
         canvas.drawText(data.phonePct, c.X(225f), c.Y(270f),
             FaceStyle.textPaint(c.px(58f), FaceStyle.WHITE, -0.5f / 58f))
 
-        if (!aod) {
+        if (!aod && data.charging) {
             val stPaint = FaceStyle.textPaint(c.px(14f), FaceStyle.GREEN, 0.06f)
             val stText = context.getString(com.emjapps.tensio.wear.R.string.label_charging)
                 .uppercase(java.util.Locale.getDefault())

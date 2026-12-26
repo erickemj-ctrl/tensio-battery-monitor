@@ -48,7 +48,7 @@ class RegentFaceService : BaseFaceService() {
             val canvas = c.canvas
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Anillos exteriores
@@ -161,7 +161,7 @@ class EclipseFaceService : BaseFaceService() {
             val canvas = c.canvas
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Luna (círculo tras RELOJ)
@@ -228,7 +228,7 @@ class RetrogradeFaceService : BaseFaceService() {
             val canvas = c.canvas
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             canvas.drawText(FaceStyle.dateText(c.zdt), c.X(225f), c.Y(112f), FaceStyle.textPaint(c.px(15f), FaceStyle.MUTED, 2f / 15f))
@@ -326,7 +326,7 @@ class ApertureFaceService : BaseFaceService() {
             canvas.drawCircle(c.X(225f), c.Y(214f), c.px(2.8f), fillPaint(FaceStyle.CHAMPAGNE))
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
             val label = FaceStyle.textPaint(c.px(14f), FaceStyle.MUTED, 1.6f / 14f)
@@ -395,7 +395,7 @@ class NocturneFaceService : BaseFaceService() {
             FaceStyle.drawMonogram(canvas, c.X(207f), c.Y(52f), c.px(36f), fillPaint(FaceStyle.CHAMPAGNE))
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
             canvas.drawText(FaceStyle.dateText(c.zdt), c.X(326f), c.Y(128f), FaceStyle.textPaint(c.px(14f), FaceStyle.MUTED, 1.4f / 14f))
@@ -440,7 +440,7 @@ class AtlasFaceService : BaseFaceService() {
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
 
             FaceStyle.drawMonogram(canvas, c.X(207f), c.Y(50f), c.px(36f), fillPaint(FaceStyle.CHAMPAGNE))

@@ -414,7 +414,7 @@ object Finest {
             FaceStyle.textPaint(c.px(72f), FaceStyle.WHITE, -0.5f / 72f))
         canvas.drawText("${context.getString(com.emjapps.tensio.wear.R.string.label_watch)} ${data.watchPct}",
             c.X(225f), c.Y(280f), FaceStyle.textPaint(c.px(16f), FaceStyle.WHITE, 1.2f / 16f))
-        if (!aod) {
+        if (!aod && data.charging) {
             val stText = context.getString(com.emjapps.tensio.wear.R.string.label_charging)
                 .uppercase(java.util.Locale.getDefault())
             canvas.drawText(stText, c.X(225f), c.Y(311f),

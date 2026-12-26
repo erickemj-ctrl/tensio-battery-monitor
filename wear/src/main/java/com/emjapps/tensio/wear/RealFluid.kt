@@ -28,8 +28,9 @@ data class FluidData(
     val phoneLevel: Int,        // 0..100 o -1 sin dato
     val phonePct: String,       // "75%" o "-"
     val charging: Boolean,
-    val etaText: String,        // "18 min hasta el 85%" o "—"
-    val watchPct: String        // "68%" o "-"
+    val etaText: String,        // "18 min hasta el 85%" o "-"
+    val watchPct: String,       // "68%" o "-"
+    val stale: Boolean = false  // dato caducado (reloj desconectado del móvil)
 )
 
 object RealFluid {

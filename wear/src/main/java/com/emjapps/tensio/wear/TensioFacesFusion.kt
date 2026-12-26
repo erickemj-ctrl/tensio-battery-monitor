@@ -39,7 +39,7 @@ class AbyssFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Anillo de nivel (track + progreso) a r=194
@@ -141,7 +141,7 @@ class ChronosFaceService : BaseFaceService() {
             RealDark.divider(c, 225f, 301f, 225f, 358f, 179)
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
             subFluid(c, 147f, 330f, if (lv in 0..100) lv else -1, vColor, context.getString(com.emjapps.tensio.wear.R.string.label_phone), pv)
@@ -186,7 +186,7 @@ class HydraFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
 
@@ -276,7 +276,7 @@ class SpectraFaceService : BaseFaceService() {
             RealDark.bolt(c, 206.5f, 77.5f, 0.3426f)
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val (pv, lv) = FaceData.phoneValue()
             val vColor = if (charging) FaceStyle.GREEN else FaceStyle.semantic(lv)
 
@@ -344,7 +344,7 @@ class MatrixFaceService : BaseFaceService() {
             RealDark.bolt(c, 209.5f, 52.5f, 0.287f)
 
             val phone = FaceData.phone
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             canvas.drawText(timeText(c), c.X(225f), c.Y(142f), FaceStyle.textPaint(c.px(70f), FaceStyle.WHITE, 1f / 70f))
             if (charging) {
                 // Rayo verde pequeño junto a CARGANDO
@@ -440,7 +440,7 @@ class VortexFaceService : BaseFaceService() {
 
             val phone = FaceData.phone
             val level = phone?.level ?: -1
-            val charging = phone?.charging == true
+            val charging = FaceData.phoneCharging()
             val color = FaceStyle.fillColor(level, charging)
 
             // Banda entre 168 y 199 + anillo de nivel a r=181.5

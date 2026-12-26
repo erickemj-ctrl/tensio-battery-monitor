@@ -12,19 +12,21 @@ import androidx.wear.watchface.style.CurrentUserStyleRepository
 /** Datos reales del móvil (o "-" honesto sin dato) para el motor Real Fluid. */
 fun liveFluidData(context: Context): FluidData {
     val p = FaceData.phone
+    val stale = FaceData.phoneStale()
     val level = p?.level ?: -1
     val (pv, _) = FaceData.phoneValue()
     val eta = p?.etaMin ?: -1
     val target = p?.etaTarget ?: -1
     val etaText = if (eta in 1..2000 && target in 1..100) {
         context.getString(com.emjapps.tensio.wear.R.string.fluid_eta, eta, target)
-    } else "—"
+    } else "-"
     return FluidData(
         phoneLevel = level,
         phonePct = pv,
-        charging = p?.charging == true,
+        charging = p?.charging == true && !stale,
         etaText = etaText,
-        watchPct = FaceData.watchValue(context)
+        watchPct = FaceData.watchValue(context),
+        stale = stale
     )
 }
 
