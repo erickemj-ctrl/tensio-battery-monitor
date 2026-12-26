@@ -293,7 +293,9 @@ object Premium {
                     partial -> 130
                     else -> 60
                 }
-                val color = if (on || partial) FaceStyle.semantic(level) else TRACK
+                val color = if (on || partial) {
+                    if (i % 2 == 0) FaceStyle.semantic(level) else CHAMP
+                } else TRACK
                 val oval = RectF(c.cx - c.px(204f), c.cy - c.px(204f), c.cx + c.px(204f), c.cy + c.px(204f))
                 canvas.drawArc(oval, -90f + i * 9f + 1.05f, if (partial) 6.9f * (filled % 1f) else 6.9f, false,
                     FaceStyle.strokePaint(c.px(6.5f), color, Paint.Cap.ROUND, alpha))
@@ -354,8 +356,14 @@ object Premium {
         canvas.drawText(context2(c).labelWatch(), c.X(309.5f), c.Y(230f), FaceStyle.textPaint(c.px(16f), if (aod) Color.WHITE else MUT))
         canvas.drawText(data.watchPct, c.X(309.5f), c.Y(261f), FaceStyle.textPaint(c.px(32f), CYAN))
         if (!aod) {
-            canvas.drawText(context.getString(com.emjapps.tensio.wear.R.string.label_eta_generic), c.X(150.5f), c.Y(310f), FaceStyle.textPaint(c.px(16f), MUT))
-            canvas.drawText(data.etaText, c.X(150.5f), c.Y(341f), FaceStyle.textPaint(c.px(32f), CHAMP))
+            // ETA: valor corto + subtítulo (evita desbordes como la referencia)
+            val et = data.etaText.trim()
+            val sp = et.split(" ", limit = 3)
+            val numeric = sp.size == 3 && sp[0].all { it.isDigit() }
+            val etaVal = if (numeric) "${sp[0]} ${sp[1]}" else et
+            val etaSub = if (numeric) sp[2] else context.getString(com.emjapps.tensio.wear.R.string.label_eta_generic)
+            canvas.drawText(etaSub, c.X(150.5f), c.Y(310f), FaceStyle.textPaint(c.px(14f), MUT))
+            canvas.drawText(etaVal, c.X(150.5f), c.Y(341f), FaceStyle.textPaint(c.px(32f), CHAMP))
             canvas.drawText(context.getString(com.emjapps.tensio.wear.R.string.label_temp), c.X(299.5f), c.Y(310f), FaceStyle.textPaint(c.px(16f), MUT))
             canvas.drawText(FaceData.tempValue(), c.X(299.5f), c.Y(341f), FaceStyle.textPaint(c.px(32f), Color.WHITE))
         }
