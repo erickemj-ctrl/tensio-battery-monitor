@@ -90,6 +90,44 @@ class AlertsActivity : Activity() {
                 refreshWhen()
             }
         }
+        // --- Animación de carga: interruptor + estilo (6 conceptos) ---
+        bindPrefSwitch(R.id.switch_anim, Prefs.CHARGE_ANIM, true)
+        val tvAnimStyle = findViewById<TextView>(R.id.tv_anim_style)
+        fun refreshAnimStyle() {
+            val v = Prefs.get(this).getString(Prefs.CHARGE_ANIM_STYLE, "fluid") ?: "fluid"
+            tvAnimStyle.text = getString(
+                when (v) {
+                    "ring" -> R.string.style_ring
+                    "aurora" -> R.string.style_aurora
+                    "battery" -> R.string.style_battery
+                    "metal" -> R.string.style_metal
+                    "neon" -> R.string.style_neon
+                    else -> R.string.style_fluid
+                }
+            )
+        }
+        refreshAnimStyle()
+        findViewById<View>(R.id.row_anim_style).setOnClickListener {
+            val current = Prefs.get(this).getString(Prefs.CHARGE_ANIM_STYLE, "fluid") ?: "fluid"
+            PremiumPicker.show(
+                this,
+                getString(R.string.charge_anim_style_title),
+                listOf(
+                    PremiumPicker.Option("fluid", getString(R.string.style_fluid)),
+                    PremiumPicker.Option("ring", getString(R.string.style_ring)),
+                    PremiumPicker.Option("aurora", getString(R.string.style_aurora)),
+                    PremiumPicker.Option("battery", getString(R.string.style_battery)),
+                    PremiumPicker.Option("metal", getString(R.string.style_metal)),
+                    PremiumPicker.Option("neon", getString(R.string.style_neon))
+                ),
+                current
+            ) { selected ->
+                Prefs.get(this).edit().putString(Prefs.CHARGE_ANIM_STYLE, selected).apply()
+                refreshAnimStyle()
+                // Vista previa del estilo elegido (5 s)
+                ChargeAnimation.preview(this, selected)
+            }
+        }
         bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
     }
 

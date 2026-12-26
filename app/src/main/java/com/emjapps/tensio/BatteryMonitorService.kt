@@ -86,12 +86,20 @@ class BatteryMonitorService : Service() {
                         ?: VoicePlayer.pickVoice(popupCandidates, snapshot.percent)
                 } else null
                 popupAlert?.let {
-                    val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
-                    val uA = runCatching {
-                        bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
-                    }.getOrDefault(0L)
-                    AlertPopup.show(context, it, snapshot,
-                        intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1), uA)
+                    // Al conectar el cargador: la animación a pantalla
+                    // completa (opcional, estilo elegible) sustituye al
+                    // popup tradicional. El resto de avisos usan el popup.
+                    val animOn = Prefs.get(context).getBoolean(Prefs.CHARGE_ANIM, true)
+                    if (it.type == AlertType.PLUGGED && animOn && snapshot.plugged != 0) {
+                        ChargeAnimation.show(context, snapshot)
+                    } else {
+                        val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
+                        val uA = runCatching {
+                            bm.getLongProperty(BatteryManager.BATTERY_PROPERTY_CURRENT_NOW)
+                        }.getOrDefault(0L)
+                        AlertPopup.show(context, it, snapshot,
+                            intent.getIntExtra(BatteryManager.EXTRA_VOLTAGE, -1), uA)
+                    }
                 }
                 // Aviso por voz (si el usuario lo activó): primer aviso.
                 // Al conectar el cargador suena el saludo elegido en

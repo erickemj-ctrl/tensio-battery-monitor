@@ -74,6 +74,8 @@ object Prefs {
     const val VOICE_CHOSEN = "voice_chosen"  // true cuando el usuario elige Sarah/James
     const val POPUP_WHEN = "popup_when"      // Popup: "always" | "programmed"
 const val SOUND_THEME = "sound_theme"   // Estilo de sonido: classic|alerta|futuristic|soft
+const val CHARGE_ANIM = "charge_anim"   // Animación de carga al conectar (opcional)
+const val CHARGE_ANIM_STYLE = "charge_anim_style" // fluid|ring|aurora|battery|metal|neon
     const val RING_STYLE = "ring_style"     // Anillo: "classic" | "neon" | "segments"
     const val BATTERY_STYLE = "battery_style" // Batería: "classic" | "fluid"
     const val ENABLE_POPUP = "enable_popup" // Popup visual sobre cualquier pantalla

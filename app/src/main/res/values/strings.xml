@@ -361,6 +361,12 @@
     <string name="popup_when_programmed">Solo con alarmas programadas</string>
     <string name="popup_when_screen_off">Solo con la pantalla apagada</string>
     <string name="popup_when_not_using">Solo cuando no lo estés usando</string>
+    <string name="charge_anim_switch">Animación de carga al conectar</string>
+    <string name="charge_anim_style_title">Estilo de la animación</string>
+    <string name="style_aurora">Aurora</string>
+    <string name="style_metal">Metal</string>
+    <string name="charge_anim_eta">%1$d min hasta el %2$d%%</string>
+    <string name="charge_anim_close">Toca para cerrar</string>
 
     <!-- Detalle de sesión -->
     <string name="sess_detail_title">Sesión de carga</string>
