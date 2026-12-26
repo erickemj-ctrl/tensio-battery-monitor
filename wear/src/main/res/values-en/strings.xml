@@ -16,4 +16,19 @@
     <string name="alert_temp">High temperature %1$s</string>
     <string name="alert_plugged">Charger connected</string>
     <string name="alert_unplugged">Charger disconnected</string>
+
+    <!-- Smart Alerts (TENSIO_Wear_Smart_Alerts) -->
+    <string name="smart_title_threshold">TARGET REACHED</string>
+    <string name="smart_detail_threshold">You can unplug</string>
+    <string name="smart_title_critical">CRITICAL BATTERY</string>
+    <string name="smart_detail_critical">Connect the charger</string>
+    <string name="smart_title_temp">HIGH TEMPERATURE</string>
+    <string name="smart_detail_temp">Check your phone</string>
+    <string name="smart_title_full">CHARGE COMPLETE</string>
+    <string name="smart_detail_full">You can unplug</string>
+    <string name="smart_title_plugged">CHARGER CONNECTED</string>
+    <string name="smart_detail_plugged">Charging</string>
+    <string name="smart_plugged_eta">Charging · %1$d min to %2$d%%</string>
+    <string name="smart_title_unplugged">CHARGE FINISHED</string>
+    <string name="smart_detail_unplugged">Charger disconnected</string>
 </resources>

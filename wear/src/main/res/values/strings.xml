@@ -16,4 +16,19 @@
     <string name="alert_temp">Temperatura alta %1$s</string>
     <string name="alert_plugged">Cargador conectado</string>
     <string name="alert_unplugged">Cargador desconectado</string>
+
+    <!-- Smart Alerts (TENSIO_Wear_Smart_Alerts) -->
+    <string name="smart_title_threshold">UMBRAL ALCANZADO</string>
+    <string name="smart_detail_threshold">Puedes desconectar</string>
+    <string name="smart_title_critical">BATERÍA CRÍTICA</string>
+    <string name="smart_detail_critical">Conecta el cargador</string>
+    <string name="smart_title_temp">TEMPERATURA ALTA</string>
+    <string name="smart_detail_temp">Revisa tu teléfono</string>
+    <string name="smart_title_full">CARGA COMPLETA</string>
+    <string name="smart_detail_full">Puedes desconectar</string>
+    <string name="smart_title_plugged">CARGADOR CONECTADO</string>
+    <string name="smart_detail_plugged">Cargando</string>
+    <string name="smart_plugged_eta">Cargando · %1$d min al %2$d%%</string>
+    <string name="smart_title_unplugged">CARGA FINALIZADA</string>
+    <string name="smart_detail_unplugged">Cargador desconectado</string>
 </resources>

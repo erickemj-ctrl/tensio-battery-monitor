@@ -61,9 +61,16 @@ android {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
         }
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+    }
 }
 
 dependencies {
+    testImplementation(libs.junit)
+    testImplementation("org.robolectric:robolectric:4.11.1")
+    testImplementation("org.robolectric:nativeruntime-dist-compat:1.0.17")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.wear.wear)
     implementation(libs.androidx.wear.watchface)

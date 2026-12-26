@@ -38,21 +38,29 @@ object FaceAlert {
 
     fun trigger(context: Context, type: String, value: Int, percent: Int) {
         android.util.Log.d("TensioWear", "ALERTA popup: type=$type value=$value percent=$percent")
-        active = Alert(type, value, percent)
+        val alert = Alert(type, value, percent)
+        active = alert
         handler.removeCallbacks(clear)
         handler.postDelayed(clear, VISIBLE_MS)
-        vibrate(context, type)
+        vibrate(context, alert)
     }
 
-    private fun vibrate(context: Context, type: String) {
+    /**
+     * Patrones hápticos por evento (notification_specs.json), respetando
+     * la preferencia de vibración del usuario y sin repetición excesiva.
+     */
+    private fun vibrate(context: Context, alert: Alert) {
         try {
             val vibrator = context.getSystemService(Vibrator::class.java) ?: return
-            // Patrón por tipo: doble en carga completa, triple en temperatura
-            val pattern = when (type) {
-                "FULL" -> longArrayOf(0, 200, 120, 420)
-                "TEMP" -> longArrayOf(0, 150, 100, 150, 100, 320)
-                "PLUGGED", "UNPLUGGED" -> longArrayOf(0, 130)
-                else -> longArrayOf(0, 320, 160, 320)
+            val critical = alert.type == "LEVEL" &&
+                (alert.value in 1..20 || alert.percent in 0..20)
+            val pattern = when {
+                alert.type == "TEMP" -> longArrayOf(0, 160, 140, 160)
+                alert.type == "FULL" -> longArrayOf(0, 160)
+                alert.type == "PLUGGED" -> longArrayOf(0, 95)
+                alert.type == "UNPLUGGED" -> longArrayOf(0, 65)
+                critical -> longArrayOf(0, 75, 100, 75, 100, 75)
+                else -> longArrayOf(0, 70, 120, 70)
             }
             vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
         } catch (e: Exception) {

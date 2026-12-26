@@ -1,0 +1,111 @@
+{
+  "canvas": {
+    "width": 450,
+    "height": 450,
+    "background": "#000000"
+  },
+  "note": "Valores ilustrativos. Patrones de vibración propuestos en milisegundos, alternando pulso y pausa; no son API definida ni valores de seguridad.",
+  "brand": {
+    "champagne": "#F2CA81",
+    "coral": "#FF5C68",
+    "amber": "#FFB547",
+    "cyan": "#29B6D8",
+    "green": "#42D66B",
+    "secondary": "#9AA3AA"
+  },
+  "alerts": [
+    {
+      "id": "01_Threshold",
+      "event": "Umbral alcanzado",
+      "value": "85%",
+      "level": 85,
+      "title": "UMBRAL ALCANZADO",
+      "detail": "Puedes desconectar",
+      "color": "#42D66B",
+      "title_color": "#F2CA81",
+      "symbol": "check",
+      "haptics_ms": [
+        70,
+        120,
+        70
+      ],
+      "trigger": "Al alcanzar el objetivo de carga configurado."
+    },
+    {
+      "id": "02_Critical",
+      "event": "Batería crítica",
+      "value": "10%",
+      "level": 10,
+      "title": "BATERÍA CRÍTICA",
+      "detail": "Conecta el cargador",
+      "color": "#FF5C68",
+      "symbol": "warning",
+      "haptics_ms": [
+        75,
+        100,
+        75,
+        100,
+        75
+      ],
+      "trigger": "Al cruzar el umbral crítico configurado."
+    },
+    {
+      "id": "03_Temperature",
+      "event": "Temperatura alta",
+      "value": "42.0°",
+      "level": null,
+      "title": "TEMPERATURA ALTA",
+      "detail": "Revisa tu teléfono",
+      "color": "#FFB547",
+      "symbol": "thermometer",
+      "haptics_ms": [
+        160,
+        140,
+        160
+      ],
+      "trigger": "Al alcanzar el límite configurable de temperatura del móvil."
+    },
+    {
+      "id": "04_Full",
+      "event": "Carga completa",
+      "value": "100%",
+      "level": 100,
+      "title": "CARGA COMPLETA",
+      "detail": "Puedes desconectar",
+      "color": "#42D66B",
+      "symbol": "check",
+      "haptics_ms": [
+        160
+      ],
+      "trigger": "Cuando el móvil reporte carga completa."
+    },
+    {
+      "id": "05_Connected",
+      "event": "Cargador conectado",
+      "value": "75%",
+      "level": 75,
+      "title": "CARGADOR CONECTADO",
+      "detail": "Cargando · 18 min al 85%",
+      "color": "#29B6D8",
+      "symbol": "bolt",
+      "haptics_ms": [
+        95
+      ],
+      "trigger": "Cuando el móvil cambie al estado conectado y cargando. ETA solo si está disponible."
+    },
+    {
+      "id": "06_Disconnected",
+      "event": "Cargador desconectado",
+      "value": "85%",
+      "level": 85,
+      "title": "CARGA FINALIZADA",
+      "detail": "Cargador desconectado",
+      "color": "#F2CA81",
+      "symbol": "plug",
+      "haptics_ms": [
+        65
+      ],
+      "trigger": "Cuando el móvil reporte la desconexión del cargador."
+    }
+  ]
+}
