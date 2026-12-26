@@ -15,7 +15,7 @@ App premium de batería para Android + Wear OS: alertas inteligentes, widgets, v
 - **Alertas inteligentes** con popup a pantalla completa, 4 modos de visualización (incl. «solo con la pantalla apagada») y **animación de carga estilo Xiaomi** con **10 estilos animados** (Fluido · Anillo · Aurora · Batería · Metal · Neón · Obsidiana · Hidro · Prisma · Eclipse)
 - **Voces asistentes** Sarah/James en ES/EN (63 frases reales del TENSIO_VOICE_KIT) + **4 estilos de sonido** (Clásico/Alerta/Futurista/Suave) y vibración diferenciada por evento
 - 10 widgets (incl. Panel Fluido), historial con datos reales, ETA honesta («—» sin dato), estadísticas locales
-- **Fondos AMOLED**: 8 fondos de negro puro (4 vectoriales de 1440×3200 + 4 ediciones Studio) aplicables desde la app — inicio, pantalla de bloqueo o ambas
+- **Fondos AMOLED**: 16 fondos de negro puro (8 conceptos de 1440×3200 — Noir, Blackwater, Eclipse, Obsidian, Auric, Pulse, Sapphire y Monogram — × ediciones vectorial y Studio) aplicables desde la app — inicio, pantalla de bloqueo o ambas
 - **Instalador del reloj sin PC** (ADB embebido por red local): **un solo toque** con IP recordada, pareo + instalación + permisos de alerta automáticos — APK de solo **11,9 MB**
 
 ## ⌚ Wear OS (54 esferas en 9 colecciones)

@@ -29,10 +29,18 @@ class WallpapersActivity : Activity() {
             AmoledWallpaper("wallpapers/blackwater.png", R.string.wp_blackwater, R.string.wp_blackwater_desc, "82,82 %"),
             AmoledWallpaper("wallpapers/eclipse.png", R.string.wp_eclipse, R.string.wp_eclipse_desc, "98,21 %"),
             AmoledWallpaper("wallpapers/obsidian.png", R.string.wp_obsidian, R.string.wp_obsidian_desc, "88,39 %"),
+            AmoledWallpaper("wallpapers/auric.png", R.string.wp_auric, R.string.wp_auric_desc, "93,22 %"),
+            AmoledWallpaper("wallpapers/pulse.png", R.string.wp_pulse, R.string.wp_pulse_desc, "98,57 %"),
+            AmoledWallpaper("wallpapers/sapphire.png", R.string.wp_sapphire, R.string.wp_sapphire_desc, "88,47 %"),
+            AmoledWallpaper("wallpapers/monogram.png", R.string.wp_monogram, R.string.wp_monogram_desc, "91,52 %"),
             AmoledWallpaper("wallpapers/noir_studio.png", R.string.wp_noir, R.string.wp_studio_desc, null),
             AmoledWallpaper("wallpapers/blackwater_studio.png", R.string.wp_blackwater, R.string.wp_studio_desc, null),
             AmoledWallpaper("wallpapers/eclipse_studio.png", R.string.wp_eclipse, R.string.wp_studio_desc, null),
-            AmoledWallpaper("wallpapers/obsidian_studio.png", R.string.wp_obsidian, R.string.wp_studio_desc, null)
+            AmoledWallpaper("wallpapers/obsidian_studio.png", R.string.wp_obsidian, R.string.wp_studio_desc, null),
+            AmoledWallpaper("wallpapers/auric_studio.png", R.string.wp_auric, R.string.wp_studio_desc, null),
+            AmoledWallpaper("wallpapers/pulse_studio.png", R.string.wp_pulse, R.string.wp_studio_desc, null),
+            AmoledWallpaper("wallpapers/sapphire_studio.png", R.string.wp_sapphire, R.string.wp_studio_desc, null),
+            AmoledWallpaper("wallpapers/monogram_studio.png", R.string.wp_monogram, R.string.wp_studio_desc, null)
         )
     }
 
@@ -48,7 +56,7 @@ class WallpapersActivity : Activity() {
 
         items.forEachIndexed { i, wp ->
             // cabecera de colección antes del primer fondo de cada una
-            if (i == 0 || i == 4) {
+            if (i == 0 || i == 8) {
                 row = null
                 grid.addView(sectionHeader(if (i == 0) R.string.wp_collection_vector else R.string.wp_collection_studio))
             }

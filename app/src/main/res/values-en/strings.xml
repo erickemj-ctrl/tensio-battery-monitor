@@ -496,7 +496,7 @@
     <string name="apps_empty">No usage data yet</string>
     <!-- Super AMOLED wallpapers -->
     <string name="row_wallpapers">AMOLED wallpapers</string>
-    <string name="row_wallpapers_sub">8 pure-black wallpapers for your phone</string>
+    <string name="row_wallpapers_sub">16 pure-black wallpapers for your phone</string>
     <string name="wallpapers_title">AMOLED wallpapers</string>
     <string name="wallpapers_subtitle">Pure black for your screen — and your battery</string>
     <string name="wallpapers_note">\'Pure black\' describes the file (RGB 0,0,0 pixels). Real battery savings depend on your screen and the crop your launcher applies.</string>
@@ -510,6 +510,14 @@
     <string name="wp_blackwater_desc">Cyan fluid and champagne reflections.</string>
     <string name="wp_eclipse_desc">Golden metallic ring.</string>
     <string name="wp_obsidian_desc">Faceted black crystal with orange accent.</string>
+    <string name="wp_auric">Auric</string>
+    <string name="wp_pulse">Pulse</string>
+    <string name="wp_sapphire">Sapphire</string>
+    <string name="wp_monogram">Monogram</string>
+    <string name="wp_auric_desc">Champagne liquid-metal ribbon.</string>
+    <string name="wp_pulse_desc">Orange energy traces.</string>
+    <string name="wp_sapphire_desc">Dark faceted crystal in cyan.</string>
+    <string name="wp_monogram_desc">Original TENSIO symbol in dark titanium relief.</string>
     <string name="wp_studio_desc">High-fidelity artistic edition.</string>
     <string name="wp_studio_edition">Studio edition</string>
     <string name="wp_black_pct">%s pure black</string>

@@ -496,7 +496,7 @@
     <string name="apps_empty">Sin datos de uso todavía</string>
     <!-- Fondos Super AMOLED -->
     <string name="row_wallpapers">Fondos AMOLED</string>
-    <string name="row_wallpapers_sub">8 fondos de negro puro para tu móvil</string>
+    <string name="row_wallpapers_sub">16 fondos de negro puro para tu móvil</string>
     <string name="wallpapers_title">Fondos AMOLED</string>
     <string name="wallpapers_subtitle">Negro puro para tu pantalla — y para tu batería</string>
     <string name="wallpapers_note">«Negro puro» describe el archivo (píxeles RGB 0,0,0). El ahorro real de batería depende de tu pantalla y del recorte que haga el lanzador.</string>
@@ -510,6 +510,14 @@
     <string name="wp_blackwater_desc">Fluido cian y reflejos champagne.</string>
     <string name="wp_eclipse_desc">Aro metálico dorado.</string>
     <string name="wp_obsidian_desc">Cristal negro facetado y acento naranja.</string>
+    <string name="wp_auric">Auric</string>
+    <string name="wp_pulse">Pulse</string>
+    <string name="wp_sapphire">Sapphire</string>
+    <string name="wp_monogram">Monogram</string>
+    <string name="wp_auric_desc">Cinta de metal líquido champagne.</string>
+    <string name="wp_pulse_desc">Trazas de energía naranja.</string>
+    <string name="wp_sapphire_desc">Cristal oscuro facetado en cian.</string>
+    <string name="wp_monogram_desc">Símbolo original de TENSIO en relieve de titanio oscuro.</string>
     <string name="wp_studio_desc">Edición artística de alta fidelidad.</string>
     <string name="wp_studio_edition">Edición Studio</string>
     <string name="wp_black_pct">%s negro puro</string>
