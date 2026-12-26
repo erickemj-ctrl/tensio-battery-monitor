@@ -128,3 +128,13 @@ Cambios: Grand Reserve = oro líquido llenando la cámara r200 (menisco y=425−
 | Resto | — | estable (±0,02) | — |
 
 **Techo de la métrica**: el render nativo más literal (Premium · Dial, geometría idéntica al SVG) alcanza 0,853 global / 0,937 bisel — la diferencia residual es tipografía (sistema vs Manrope) y micro-brillos. Las referencias son renders artísticos (los propios kits advierten que los mockups son «referencia artística»), por lo que el SSIM ≥0,90 global no es alcanzable en todos los diseños sin replicar tipografía y gradientes píxel a píxel; el criterio real es la **rúbrica §8.2** (geometría/material/datos/movimiento/AOD) + revisión humana. Refino visual por diseño (Opaline, Eclipse y riqueza de gradientes) continúa en la siguiente iteración; el QA físico del §8.4 es el paso ahora.
+
+---
+
+## 9. Signature Alerts y encendido de pantalla (verificado 26/12/2026)
+
+- **Paquete Signature (8 diseños)** implementado (`SignatureAlerts.kt`): Carga completa, Objetivo alcanzado, Batería crítica, Temperatura elevada, Carga interrumpida, Móvil desconectado, Batería baja del reloj y Cargando — verificados con renders QA + secuencia real de 6 alertas sobre el Galaxy Watch 4.
+- **Menú «Notificaciones del reloj»** en la app (Clásico TENSIO / Signature), sincronizado por Data Layer al instante.
+- **Encendido de pantalla verificado en dispositivo**: full-screen intent (patrón despertador) + `AlertWakeupActivity` (turn-screen-on + show-when-locked) + wakelock de respaldo. Corrección aplicada tras la primera prueba fallida (las restricciones BAL bloquean el arranque directo de actividades desde segundo plano; `ACQUIRE_CAUSES_WAKEUP` requiere permiso de sistema).
+- **Eventos nuevos del reloj**: WATCH_LOW (20 %/10 %, rearme >25 %) y STALE (dato del móvil >5 min, marcado como última lectura, nunca como dato vivo).
+- Botones «Cerrar»/«Ver estado» como referencia visual; tocar la pantalla cierra la alerta.
