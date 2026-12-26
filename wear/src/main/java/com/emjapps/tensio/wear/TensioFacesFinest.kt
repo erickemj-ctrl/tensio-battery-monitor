@@ -18,6 +18,7 @@ import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
 import android.os.SystemClock
 import android.view.SurfaceHolder
 import androidx.wear.watchface.ComplicationSlotsManager
@@ -88,11 +89,24 @@ object Finest {
     private fun sovereign(c: FaceStyle.Ctx, t: Float, idle: Float) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        // Banda de oro cepillado r133-196
+        // Banda de oro cepillado r133-196 con ILUMINACIÓN DIRECCIONAL
+        // (champán brillante arriba-izquierda → bronce profundo abajo-derecha,
+        // como la referencia del kit)
         val band = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(
-                c.cx - c.px(196f), c.cy - c.px(196f), c.cx + c.px(196f), c.cy + c.px(196f),
-                0xFFC79456.toInt(), 0xFF6B4A28.toInt(), Shader.TileMode.CLAMP
+            shader = SweepGradient(
+                c.cx, c.cy,
+                intArrayOf(
+                    0xFFB98A52.toInt(),  // 0° derecha
+                    0xFF5A3D22.toInt(),  // 45° abajo-derecha (bronce profundo)
+                    0xFF6B4A28.toInt(),  // 90° abajo
+                    0xFF9C7040.toInt(),  // 135° abajo-izquierda
+                    0xFFE2C292.toInt(),  // 180° izquierda
+                    0xFFFFE9C6.toInt(),  // 225° arriba-izquierda (champán)
+                    0xFFEFD0A0.toInt(),  // 270° arriba
+                    0xFFC89761.toInt(),  // 315° arriba-derecha
+                    0xFFB98A52.toInt()   // 360°
+                ),
+                floatArrayOf(0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.625f, 0.75f, 0.875f, 1f)
             )
         }
         val outer = Path().apply { addCircle(c.cx, c.cy, c.px(196f), Path.Direction.CW) }
@@ -100,15 +114,33 @@ object Finest {
         outer.fillType = Path.FillType.EVEN_ODD
         outer.addPath(inner)
         canvas.drawPath(outer, band)
-        // 96 estrías radiales
+        // Perfil cóncavo: bordes interno/externo en sombra, banda central clara
+        val rOut = c.px(196f)
+        canvas.drawPath(outer, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                c.cx, c.cy, rOut,
+                intArrayOf(0x77000000, 0x00000000, 0x00000000, 0x66000000),
+                floatArrayOf(0.675f, 0.80f, 0.90f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        })
+        // 96 estrías radiales (el cepillado) moduladas por la luz
         canvas.save()
         canvas.translate(c.cx, c.cy)
         for (i in 0 until 96) {
+            val a = i * 3.75f
             canvas.save()
-            canvas.rotate(i * 3.75f)
+            canvas.rotate(a)
+            val lit = 0.5f + 0.5f * cos(Math.toRadians((a - 225.0))).toFloat()
+            val lineColor = if (lit > 0.55f) 0xFFFFF2D8.toInt() else 0xFF3A2A18.toInt()
+            val lineAlpha = if (lit > 0.55f) {
+                (70 + 150 * (lit - 0.55f) / 0.45f).toInt()
+            } else {
+                (60 + 90 * (0.55f - lit) / 0.55f).toInt()
+            }
             canvas.drawLine(
                 c.px(136f), 0f, c.px(193f), 0f,
-                FaceStyle.strokePaint(c.px(1.1f), 0xFF3A2A18.toInt(), alpha = 120)
+                FaceStyle.strokePaint(c.px(1.1f), lineColor, alpha = lineAlpha)
             )
             canvas.restore()
         }
