@@ -187,7 +187,7 @@ h2 { font-size: clamp(30px, 4.6vw, 52px); margin: 12px 0 16px; letter-spacing: .
   background: linear-gradient(140deg, rgba(242, 202, 129, .65), transparent 40%, transparent 60%, rgba(41, 182, 216, .5));
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: .35s;
+  opacity: 0; transition: .35s; pointer-events: none;
 }
 .card:hover { transform: translateY(-6px); box-shadow: 0 26px 50px -22px rgba(242, 202, 129, .28); }
 .card:hover::before { opacity: 1; }
