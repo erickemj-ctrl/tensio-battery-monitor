@@ -125,27 +125,33 @@ class ChargeAnimView(context: Context) : View(context) {
         val pct = percent.coerceIn(0, 100)
         canvas.drawText("$pct%", w / 2f, h * yPct, goldPaint(w * 0.30f))
 
-        // Rayo + CARGANDO (verde)
+        // Rayo + CARGANDO (verde): grupo centrado (rayo + texto)
         val label = if (full) context.getString(R.string.status_full)
             .uppercase(Locale.getDefault())
         else context.getString(R.string.status_charging)
             .uppercase(Locale.getDefault())
+        val labelPaint = textPaint(w * 0.055f, green, bold = true, spacing = 0.08f)
+        val labelW = labelPaint.measureText(label)
+        val s = w * 0.055f / 32f
+        val boltW = s * 26f
+        val gap = s * 12f
+        val cx = w / 2f
+        val startX = cx - (boltW + gap + labelW) / 2f
+        val bx = startX + boltW / 2f
         val boltPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = green; style = Paint.Style.FILL
         }
-        val s = w * 0.055f / 32f
-        val cx = w / 2f
         val p = Path().apply {
-            moveTo(cx - s * 22f, h * yBolt - s * 26f)
-            lineTo(cx - s * 40f, h * yBolt + s * 2f)
-            lineTo(cx - s * 30f, h * yBolt + s * 2f)
-            lineTo(cx - s * 36f, h * yBolt + s * 26f)
-            lineTo(cx - s * 16f, h * yBolt - s * 2f)
-            lineTo(cx - s * 26f, h * yBolt - s * 2f)
+            moveTo(bx + s * 2f, h * yBolt - s * 26f)
+            lineTo(bx - s * 16f, h * yBolt + s * 2f)
+            lineTo(bx - s * 6f, h * yBolt + s * 2f)
+            lineTo(bx - s * 12f, h * yBolt + s * 26f)
+            lineTo(bx + s * 8f, h * yBolt - s * 2f)
+            lineTo(bx - s * 2f, h * yBolt - s * 2f)
             close()
         }
         canvas.drawPath(p, boltPaint)
-        canvas.drawText(label, cx + s * 8f, h * yBolt + s * 8f, textPaint(w * 0.055f, green, bold = true, spacing = 0.08f))
+        canvas.drawText(label, startX + boltW + gap + labelW / 2f, h * yBolt + s * 8f, labelPaint)
 
         // ETA honesta
         val etaText = when {
