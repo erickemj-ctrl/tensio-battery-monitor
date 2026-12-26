@@ -17,6 +17,7 @@ class FacesPreviewActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FaceStyle.initTypeface(this)
         val outDir = File(getExternalFilesDir(null), "faces").apply { mkdirs() }
         val sample = FluidData(
             phoneLevel = 75, phonePct = "75%", charging = true,

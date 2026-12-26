@@ -46,6 +46,7 @@ object FaceData {
 
     @Synchronized
     fun attach(context: Context, onUpdated: () -> Unit) {
+        FaceStyle.initTypeface(context)
         callbacks.add(onUpdated)
         if (repository == null) {
             repository = PhoneBatteryRepository(context.applicationContext) {
@@ -92,7 +93,19 @@ object FaceData {
 /** Identidad visual común (kit TENSIO). */
 object FaceStyle {
 
-    val TYPE: Typeface = Typeface.create("sans-serif", Typeface.NORMAL)
+    /** Manrope del kit (OFL). Si no carga, sans del sistema. */
+    private var kitType: Typeface? = null
+
+    fun initTypeface(context: Context) {
+        if (kitType == null) {
+            kitType = runCatching {
+                Typeface.createFromAsset(context.assets, "fonts/Manrope.ttf")
+            }.getOrNull()
+        }
+    }
+
+    val TYPE: Typeface
+        get() = kitType ?: Typeface.create("sans-serif", Typeface.NORMAL)
 
     val BLACK = Color.BLACK
     val TRACK = Color.rgb(0x28, 0x2D, 0x30)

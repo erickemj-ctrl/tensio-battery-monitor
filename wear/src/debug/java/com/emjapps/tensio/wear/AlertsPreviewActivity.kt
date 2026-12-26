@@ -18,6 +18,7 @@ class AlertsPreviewActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        FaceStyle.initTypeface(this)
         val outDir = File(getExternalFilesDir(null), "alerts").apply { mkdirs() }
         val cases = listOf(
             "01_threshold" to FaceAlert.Alert("LEVEL", 85, 85),
