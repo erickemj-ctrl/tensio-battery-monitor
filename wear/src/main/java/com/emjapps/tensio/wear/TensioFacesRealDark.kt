@@ -32,7 +32,7 @@ class BlackwaterFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
@@ -98,7 +98,7 @@ class TitanFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         private fun subFluid(c: FaceStyle.Ctx, x: Float, y: Float, level: Int, color: Int, label: String, value: String) {
             val canvas = c.canvas
@@ -169,7 +169,7 @@ class AquaVaultFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
@@ -229,7 +229,7 @@ class GraphiteFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         /** Medidor de guiones a lo largo del borde inferior (r=196). */
         private fun gauge(c: FaceStyle.Ctx, pct: Int, color: Int) {
@@ -303,7 +303,7 @@ class ObsidianFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             val canvas = c.canvas
@@ -379,7 +379,7 @@ class NightfallFaceService : BaseFaceService() {
         context: Context, surfaceHolder: SurfaceHolder, watchState: WatchState,
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 50L) {
 
         private fun bar(c: FaceStyle.Ctx, y: Float, pct: Int, color: Int) {
             val canvas = c.canvas

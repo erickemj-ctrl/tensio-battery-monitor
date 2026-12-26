@@ -31,7 +31,7 @@ object Mechanisms {
     // ---- 1 · TURBINE — impulsor centrífugo (9 s/vuelta, reposo 2.4x) ----
     fun turbine(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
-        val period = if (charging) 9f else 9f * 2.4f
+        val period = if (charging) 4.5f else 4.5f * 2.4f
         val cx = c.X(225f); val cy = c.Y(300f)
         val r = c.px(86f)
         canvas.drawCircle(cx, cy, r, FaceStyle.fillPaint(CHAMBER))
@@ -62,7 +62,7 @@ object Mechanisms {
     // ---- 2 · PISTON — dos pistones hidráulicos (±27px, 5.6 s, reposo 1.8x) ----
     fun piston(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
-        val period = if (charging) 5.6f else 5.6f * 1.8f
+        val period = if (charging) 2.8f else 2.8f * 1.8f
         val off = c.px(27f) * sin(2f * PI.toFloat() * t / period)
         for (side in 0..1) {
             val cx = if (side == 0) c.X(75f) else c.X(375f)
@@ -104,9 +104,9 @@ object Mechanisms {
         val m = if (charging) 1f else 1.8f
         val cx = c.X(225f); val cy = c.Y(292f)
         val specs = listOf(
-            Triple(148f, 56f, 0f) to (10f to 9.8f),
-            Triple(148f, 56f, 60f) to (20f to 11.8f),
-            Triple(140f, 66f, 120f) to (31f to 13.8f)
+            Triple(148f, 56f, 0f) to (10f to 4.9f),
+            Triple(148f, 56f, 60f) to (20f to 5.9f),
+            Triple(140f, 66f, 120f) to (31f to 6.9f)
         )
         for ((geo, mov) in specs) {
             val (rx, ry, base) = geo
@@ -131,9 +131,9 @@ object Mechanisms {
     fun gearflow(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
         val m = if (charging) 1f else 2.4f
-        gear(c, c.X(118f), c.Y(300f), c.px(52f), 24, 360f * t / (12f * m))
-        gear(c, c.X(338f), c.Y(295f), c.px(40f), 15, -360f * t / (7.5f * m))
-        gear(c, c.X(225f), c.Y(352f), c.px(32f), 12, 360f * t / (6f * m))
+        gear(c, c.X(118f), c.Y(300f), c.px(52f), 24, 360f * t / (6f * m))
+        gear(c, c.X(338f), c.Y(295f), c.px(40f), 15, -360f * t / (3.75f * m))
+        gear(c, c.X(225f), c.Y(352f), c.px(32f), 12, 360f * t / (3f * m))
     }
 
     private fun gear(c: FaceStyle.Ctx, cx: Float, cy: Float, r: Float, teeth: Int, angleDeg: Float) {
@@ -170,7 +170,7 @@ object Mechanisms {
         for (i in 0 until 16) {
             val a = 2f * PI.toFloat() * i / 16f
             val brightness = if (charging) {
-                val ph = 2f * PI.toFloat() * (t / 3.2f - i * 0.2f / 3.2f)
+                val ph = 2f * PI.toFloat() * (t / 1.6f - i * 0.1f / 1.6f)
                 0.35f + 0.65f * ((sin(ph) + 1f) / 2f)
             } else 0.45f
             canvas.save()
@@ -193,7 +193,7 @@ object Mechanisms {
     // ---- 6 · HELIX — dos bombas de tornillo (paso 23px, 3.6 s, opuestas) ----
     fun helix(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
-        val period = if (charging) 3.6f else 3.6f * 2.4f
+        val period = if (charging) 1.8f else 1.8f * 2.4f
         for (side in 0..1) {
             val cx = if (side == 0) c.X(75f) else c.X(375f)
             val cy = c.Y(285f)
@@ -248,7 +248,7 @@ abstract class MechanicalFaceService(
         currentUserStyleRepository: CurrentUserStyleRepository,
         private val variant: Int,
         private val mechanism: (FaceStyle.Ctx, Float, Boolean) -> Unit
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 33L) {
 
         override fun drawNormal(c: FaceStyle.Ctx) {
             RealFluid.draw(

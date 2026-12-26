@@ -34,6 +34,9 @@ data class FluidData(
 
 object RealFluid {
 
+    /** Multiplicador de velocidad del movimiento (el spec es el diseño base). */
+    private const val MOTION_SPEED = 2f
+
     /** Material por variante (colores + ciclo de onda en segundos). */
     data class Mat(val base: Int, val highlight: Int, val accent: Int, val cycleS: Float)
 
@@ -121,7 +124,7 @@ object RealFluid {
 
         // Barrido decorativo de carga alrededor del borde (cada 6 s)
         if (charging) {
-            val phase = (t % 6f) / 6f
+            val phase = ((t * MOTION_SPEED) % 6f) / 6f
             val sweep = 55f
             val start = -90f + 360f * phase
             val sr = c.px(218f)
@@ -187,7 +190,7 @@ object RealFluid {
                 for (i in 0 until 11) {
                     val seed = i * 0.377f
                     val bx = c.cx + ((seed * 7f) % 1f - 0.5f) * w * 0.86f
-                    val speed = (c.px(28f) + c.px(9f) * (i % 4)) / cycle
+                    val speed = (c.px(28f) + c.px(9f) * (i % 4)) / cycle * MOTION_SPEED
                     val span = (c.cy + clipR) - surfaceY + c.px(30f)
                     val by = (c.cy + clipR) - (((seed * 13f) % 1f) * span + speed * t) % span
                     if (by < surfaceY) continue
@@ -204,8 +207,8 @@ object RealFluid {
 
     /** Onda de superficie con fase; variant modula el perfil. */
     private fun waveY(x: Float, w: Float, t: Float, cycleS: Float, amp: Float, variant: Int): Float {
-        val ph = 2f * PI.toFloat() * t / cycleS
-        val a = amp * (0.5f + 0.35f * sin(ph * 0.6f))
+        val ph = 2f * PI.toFloat() * t * MOTION_SPEED / cycleS
+        val a = amp * 1.25f * (0.5f + 0.35f * sin(ph * 0.6f))
         val freq = if (variant == 5) 1.35f else 1.1f
         return (sin(2f * PI.toFloat() * freq * x / w + ph) * a +
             sin(2f * PI.toFloat() * freq * 0.55f * x / w - ph * 0.7f) * a * 0.55f)

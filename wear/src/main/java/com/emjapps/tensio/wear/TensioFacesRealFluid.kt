@@ -42,7 +42,7 @@ abstract class RealFluidBaseService(private val variant: Int) : BaseFaceService(
         complicationSlotsManager: ComplicationSlotsManager,
         currentUserStyleRepository: CurrentUserStyleRepository,
         private val variant: Int
-    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 333L) {
+    ) : FaceRenderer(context, surfaceHolder, watchState, complicationSlotsManager, currentUserStyleRepository, 33L) {
 
         private val mat get() = RealFluid.MATS[variant]!!
 
