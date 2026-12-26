@@ -69,10 +69,10 @@ object Finest {
         val oval = RectF(c.cx - c.px(r), c.cy - c.px(r), c.cx + c.px(r), c.cy + c.px(r))
         c.canvas.drawArc(oval, -90f, 360f, false,
             FaceStyle.strokePaint(c.px(w * 0.8f), 0xFF202324.toInt(), Paint.Cap.ROUND))
-        if (level >= 0) {
+            if (level >= 0) {
             val color = FaceStyle.semantic(level)
             if (!aod) c.canvas.drawArc(oval, -90f, 3.6f * level, false,
-                FaceStyle.strokePaint(c.px(w * 1.7f), color, Paint.Cap.ROUND, 45))
+                FaceStyle.strokePaint(c.px(w * 1.4f), color, Paint.Cap.ROUND, 28))
             c.canvas.drawArc(oval, -90f, 3.6f * level, false,
                 FaceStyle.strokePaint(c.px(w), color, Paint.Cap.ROUND))
         }
@@ -173,24 +173,24 @@ object Finest {
         val canvas = c.canvas
         val ts = t * SPEED / idle
         canvas.drawCircle(c.cx, c.cy, c.px(196f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF070809.toInt() })
-        // Guilloché: 35 contornos entrelazados (roseta) girando 48 s
+        // Guilloché: 52 contornos entrelazados (roseta) girando 48 s
         canvas.save()
         canvas.translate(c.cx, c.cy)
         canvas.rotate(360f * (ts % 48f) / 48f)
-        for (i in 0 until 35) {
-            val rr = c.px(120f + i * 2.1f)
+        for (i in 0 until 52) {
+            val rr = c.px(108f + i * 1.7f)
             val p = Path()
             for (k in 0..48) {
                 val a = 2f * PI.toFloat() * k / 48f
-                val r2 = rr * (1f + 0.06f * sin(a * 5f + i * 0.35f))
+                val r2 = rr * (1f + 0.075f * sin(a * 5f + i * 0.35f))
                 val x = r2 * cos(a); val y = r2 * sin(a)
                 if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close()
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.55f), 0xFF23282B.toInt(), alpha = 130))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.55f), 0xFF2B3942.toInt(), alpha = 155))
         }
         canvas.restore()
-        // Índices champagne finos
+        // Índices champagne finos + cian cortos intermedios
         canvas.save()
         canvas.translate(c.cx, c.cy)
         for (i in 0 until 12) {
@@ -199,7 +199,14 @@ object Finest {
             canvas.drawLine(c.px(190f), 0f, c.px(198f), 0f,
                 FaceStyle.strokePaint(c.px(1.4f), CHAMP, Paint.Cap.ROUND, 190))
             canvas.restore()
+            canvas.save()
+            canvas.rotate(i * 30f + 15f)
+            canvas.drawLine(c.px(193f), 0f, c.px(198f), 0f,
+                FaceStyle.strokePaint(c.px(1f), CYAN, Paint.Cap.ROUND, 170))
+            canvas.restore()
         }
+        // Aro champagne fino + cian (como la referencia)
+        canvas.drawCircle(0f, 0f, c.px(201f), FaceStyle.strokePaint(c.px(0.8f), CHAMP, alpha = 120))
         canvas.restore()
         // Destello independiente (23 s)
         val ga = 360f * (ts % 23f) / 23f
@@ -219,37 +226,46 @@ object Finest {
     private fun sapphire(c: FaceStyle.Ctx, t: Float, idle: Float, idleRot: Float, level: Int) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        // Facetas r139-196 (dos tonos + arista clara, como el SVG)
+        // Cristal facetado azul r122-196: 16 triángulos apuntando al centro
         val sweepAng = 360f * (t * SPEED / idleRot % 13.5f) / 13.5f
         for (i in 0 until 16) {
             val a0 = i * 22.5f
             val lit = 0.5f + 0.5f * cos(Math.toRadians((a0 - sweepAng).toDouble())).toFloat()
             val p = Path().apply {
-                moveTo(c.cx + c.px(139f) * cos(Math.toRadians((a0 + 2).toDouble()).toFloat()),
-                    c.cy + c.px(139f) * sin(Math.toRadians((a0 + 2).toDouble()).toFloat()))
-                lineTo(c.cx + c.px(196f) * cos(Math.toRadians((a0 - 8).toDouble()).toFloat()),
-                    c.cy + c.px(196f) * sin(Math.toRadians((a0 - 8).toDouble()).toFloat()))
-                lineTo(c.cx + c.px(196f) * cos(Math.toRadians((a0 + 12).toDouble()).toFloat()),
-                    c.cy + c.px(196f) * sin(Math.toRadians((a0 + 12).toDouble()).toFloat()))
-                lineTo(c.cx + c.px(139f) * cos(Math.toRadians((a0 + 20).toDouble()).toFloat()),
-                    c.cy + c.px(139f) * sin(Math.toRadians((a0 + 20).toDouble()).toFloat()))
+                moveTo(c.cx + c.px(122f) * cos(Math.toRadians((a0 + 11.25).toDouble()).toFloat()),
+                    c.cy + c.px(122f) * sin(Math.toRadians((a0 + 11.25).toDouble()).toFloat()))
+                lineTo(c.cx + c.px(191f) * cos(Math.toRadians((a0 - 10).toDouble()).toFloat()),
+                    c.cy + c.px(191f) * sin(Math.toRadians((a0 - 10).toDouble()).toFloat()))
+                lineTo(c.cx + c.px(191f) * cos(Math.toRadians((a0 + 10).toDouble()).toFloat()),
+                    c.cy + c.px(191f) * sin(Math.toRadians((a0 + 10).toDouble()).toFloat()))
                 close()
             }
-            val baseCol = if (i % 2 == 0) 0xFF2E7CA8.toInt() else 0xFF164A6E.toInt()
+            val baseCol = if (i % 2 == 0) 0xFF3E8FB8.toInt() else 0xFF17496B.toInt()
             canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = LinearGradient(
-                    c.cx + c.px(139f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
-                    c.cy + c.px(139f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
-                    c.cx + c.px(196f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
-                    c.cy + c.px(196f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
-                    baseCol, 0xFF0B2C42.toInt(), Shader.TileMode.CLAMP
+                    c.cx + c.px(122f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cy + c.px(122f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cx + c.px(191f) * cos(Math.toRadians(a0.toDouble()).toFloat()),
+                    c.cy + c.px(191f) * sin(Math.toRadians(a0.toDouble()).toFloat()),
+                    baseCol, 0xFF0A2437.toInt(), Shader.TileMode.CLAMP
                 )
-                alpha = (120 + 110 * lit).toInt()
+                alpha = (130 + 115 * lit).toInt()
             })
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.7f), 0xFF4FA0C8.toInt(), alpha = 110))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.8f), 0xFF7FD4F0.toInt(), alpha = 150))
         }
-        // Cámara líquida azul r200 (nivel)
-        liquidChamber(c, level, ts, c.px(7f), 0xFF17506E.toInt(), 0xFF65D4E3.toInt())
+        // Aro exterior pulido (acero, como la referencia)
+        canvas.drawCircle(c.cx, c.cy, c.px(196f), FaceStyle.strokePaint(c.px(1.6f), 0xFF9AA3AA.toInt(), alpha = 210))
+        canvas.drawCircle(c.cx, c.cy, c.px(192f), FaceStyle.strokePaint(c.px(0.8f), 0xFF3A4247.toInt(), alpha = 200))
+        // Disco negro con degradado teal sutil + anillos finos (la referencia
+        // es cristal + disco oscuro, sin cámara líquida)
+        canvas.drawCircle(c.cx, c.cy, c.px(122f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(c.cx, c.cy, c.px(122f),
+                0xFF0A1C28.toInt(), DISC, Shader.TileMode.CLAMP)
+        })
+        for (i in 0..3) {
+            val r = 115f - i * 5f
+            canvas.drawCircle(c.cx, c.cy, c.px(r), FaceStyle.strokePaint(c.px(0.5f), 0xFF1C3A4C.toInt(), alpha = 150))
+        }
     }
 
     // ---- 3 · Platine: anillos escalonados + reflejo viajante ----
@@ -264,14 +280,27 @@ object Finest {
             val r = 133f + i * 3f
             canvas.drawCircle(c.cx, c.cy, c.px(r), FaceStyle.strokePaint(c.px(0.4f), 0xFF4A4F53.toInt(), alpha = 70))
         }
-        // Reflejo viajante (20 s/vuelta)
+        // Reflejo viajante (20 s/vuelta) + bandas de cromo estáticas
+        canvas.save()
+        canvas.translate(c.cx, c.cy)
+        canvas.rotate(-18f)
+        for ((start, span, al) in listOf(Triple(-75f, 44f, 85), Triple(28f, 26f, 60), Triple(150f, 32f, 50))) {
+            val rb = c.px(164.5f)
+            canvas.drawArc(RectF(-rb, -rb, rb, rb), start, span, false,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; strokeWidth = c.px(50f); alpha = al
+                    shader = LinearGradient(-rb, -rb, rb, rb,
+                        0x00FFFFFF.toInt(), 0x99FFFFFF.toInt(), Shader.TileMode.CLAMP)
+                })
+        }
+        canvas.restore()
         val ang = 360f * (ts % 20f) / 20f
         canvas.save()
         canvas.rotate(ang, c.cx, c.cy)
         val rr = c.px(164.5f)
         canvas.drawArc(RectF(c.cx - rr, c.cy - rr, c.cx + rr, c.cy + rr), -40f, 70f, false,
             Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE; strokeWidth = c.px(52f); alpha = 60
+                style = Paint.Style.STROKE; strokeWidth = c.px(52f); alpha = 85
                 shader = LinearGradient(c.cx - rr, c.cy - rr, c.cx + rr, c.cy + rr,
                     0x00FFFFFF.toInt(), 0x88FFFFFF.toInt(), Shader.TileMode.CLAMP)
             })
@@ -294,8 +323,8 @@ object Finest {
                 0xFF20242C.toInt(), 0xFF05060A.toInt(), Shader.TileMode.CLAMP
             )
         })
-        // Guilloché: ~40 contornos entrelazados de bajo contraste (refracción 15 s)
-        val cols = intArrayOf(CHAMP, 0xFF9AA3AA.toInt(), CYAN, 0xFFB79A72.toInt())
+        // Guilloché: ~40 contornos entrelazados iridiscentes (refracción 15 s)
+        val cols = intArrayOf(CHAMP, COPPER, 0xFFB79A72.toInt(), 0xFFD8B98C.toInt(), CYAN)
         canvas.save()
         canvas.translate(c.cx, c.cy)
         canvas.rotate(360f * (tor % 24f) / 24f)
@@ -309,7 +338,7 @@ object Finest {
                 if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close()
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.55f), cols[i % 4], alpha = 52))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(0.55f), cols[i % 5], alpha = 68))
         }
         canvas.restore()
         // Velo central para la lectura
