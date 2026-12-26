@@ -32,4 +32,27 @@
     <string name="smart_title_unplugged">CHARGE FINISHED</string>
     <string name="smart_detail_unplugged">Charger disconnected</string>
     <string name="fluid_eta">%1$d min to %2$d%%</string>
+
+    <!-- Signature Alerts -->
+    <string name="sig_title_full">CHARGE COMPLETE</string>
+    <string name="sig_detail_full">You can unplug</string>
+    <string name="sig_title_target">TARGET REACHED</string>
+    <string name="sig_detail_target">You can unplug</string>
+    <string name="sig_title_critical">CRITICAL BATTERY</string>
+    <string name="sig_detail_critical">Connect the charger</string>
+    <string name="sig_title_temp">HIGH TEMPERATURE</string>
+    <string name="sig_detail_temp">Check your phone</string>
+    <string name="sig_title_interrupted">CHARGE INTERRUPTED</string>
+    <string name="sig_detail_interrupted">CHARGING PAUSED</string>
+    <string name="sig_title_stale">PHONE DISCONNECTED</string>
+    <string name="sig_detail_stale">Last reading · data not updated</string>
+    <string name="sig_title_watchlow">WATCH BATTERY LOW</string>
+    <string name="sig_detail_watchlow">%1$d%% left on the watch</string>
+    <string name="sig_title_charging">CHARGING</string>
+    <string name="sig_detail_charging">Connected</string>
+    <string name="sig_btn_close">Close</string>
+    <string name="sig_btn_status">View status</string>
+    <string name="watch_alert_style_title">Watch notifications</string>
+    <string name="watch_alert_style_classic">TENSIO Classic</string>
+    <string name="watch_alert_style_signature">Signature (premium)</string>
 </resources>

@@ -369,6 +369,9 @@
     <string name="close_mode_always">Solo al tocarla (pantalla de carga)</string>
     <string name="widget_fluid_name">Panel Fluido</string>
     <string name="widget_fluid_desc">Panel fluido con tu nivel de batería, con la estética de la animación de carga.</string>
+    <string name="watch_alert_style_title">Notificaciones del reloj</string>
+    <string name="watch_alert_style_classic">Clásico TENSIO</string>
+    <string name="watch_alert_style_signature">Signature (premium)</string>
     <string name="style_aurora">Aurora</string>
     <string name="style_metal">Metal</string>
     <string name="style_obsidian">Obsidiana</string>

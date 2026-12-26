@@ -369,6 +369,9 @@
     <string name="close_mode_always">Only when tapped (charging screen)</string>
     <string name="widget_fluid_name">Fluid Panel</string>
     <string name="widget_fluid_desc">Fluid panel with your battery level, in the charging-animation style.</string>
+    <string name="watch_alert_style_title">Watch notifications</string>
+    <string name="watch_alert_style_classic">TENSIO Classic</string>
+    <string name="watch_alert_style_signature">Signature (premium)</string>
     <string name="style_aurora">Aurora</string>
     <string name="style_metal">Metal</string>
     <string name="style_obsidian">Obsidian</string>

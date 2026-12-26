@@ -20,7 +20,8 @@ class PhoneBatteryRepository(
         val tempTenths: Int,
         val status: Int,
         val etaMin: Int = -1,
-        val etaTarget: Int = -1
+        val etaTarget: Int = -1,
+        val alertStyle: String = "classic"
     )
 
     @Volatile
@@ -56,8 +57,10 @@ class PhoneBatteryRepository(
                             tempTenths = map.getInt("tempTenths"),
                             status = map.getInt("status"),
                             etaMin = if (map.containsKey("etaMin")) map.getInt("etaMin") else -1,
-                            etaTarget = if (map.containsKey("etaTarget")) map.getInt("etaTarget") else -1
+                            etaTarget = if (map.containsKey("etaTarget")) map.getInt("etaTarget") else -1,
+                            alertStyle = map.getString("alertStyle") ?: "classic"
                         )
+                        FaceData.lastPhoneDataMs = System.currentTimeMillis()
                         Log.d(
                             TAG,
                             "dato del movil: level=${latest?.level} charging=${latest?.charging} " +

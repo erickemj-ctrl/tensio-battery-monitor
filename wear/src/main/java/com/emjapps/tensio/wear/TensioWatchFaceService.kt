@@ -32,12 +32,26 @@ abstract class BaseFaceService : WatchFaceService() {
     private var renderer: FaceRenderer? = null
     private val onUpdated: () -> Unit = { renderer?.invalidate() }
 
+    /** Ticks de la batería del RELOJ: vigilan batería baja y dato móvil antiguo. */
+    private val watchBatteryReceiver = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: android.content.Context, intent: android.content.Intent?) {
+            FaceAlert.onWatchTick(context)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         FaceData.attach(applicationContext, onUpdated)
+        runCatching {
+            registerReceiver(
+                watchBatteryReceiver,
+                android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
+            )
+        }
     }
 
     override fun onDestroy() {
+        runCatching { unregisterReceiver(watchBatteryReceiver) }
         FaceData.detach(onUpdated)
         super.onDestroy()
     }
@@ -113,9 +127,15 @@ abstract class FaceRenderer(
      * bisel con ticks + arco de progreso por evento, jerarquía
      * dispositivo→valor→título→detalle→icono y fluido decorativo.
      * Los datos son reales; la ETA se omite si no existe.
+     * Con el paquete «Signature» se usa el render premium.
      */
     private fun drawAlertOverlay(c: FaceStyle.Ctx, alert: FaceAlert.Alert) {
-        SmartAlertRenderer.draw(context, c, alert)
+        val style = FaceData.phone?.alertStyle ?: "classic"
+        if (style == "signature") {
+            SignatureAlerts.draw(context, c, alert)
+        } else {
+            SmartAlertRenderer.draw(context, c, alert)
+        }
     }
 
     // ---------- helpers compartidos ----------

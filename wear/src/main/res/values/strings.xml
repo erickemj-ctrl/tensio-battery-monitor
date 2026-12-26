@@ -32,4 +32,27 @@
     <string name="smart_title_unplugged">CARGA FINALIZADA</string>
     <string name="smart_detail_unplugged">Cargador desconectado</string>
     <string name="fluid_eta">%1$d min hasta el %2$d%%</string>
+
+    <!-- Signature Alerts (paquete de notificaciones premium) -->
+    <string name="sig_title_full">CARGA COMPLETA</string>
+    <string name="sig_detail_full">Puedes desconectar</string>
+    <string name="sig_title_target">OBJETIVO ALCANZADO</string>
+    <string name="sig_detail_target">Puedes desconectar</string>
+    <string name="sig_title_critical">BATERÍA CRÍTICA</string>
+    <string name="sig_detail_critical">Conecta el cargador</string>
+    <string name="sig_title_temp">TEMPERATURA ELEVADA</string>
+    <string name="sig_detail_temp">Revisa tu teléfono</string>
+    <string name="sig_title_interrupted">CARGA INTERRUMPIDA</string>
+    <string name="sig_detail_interrupted">CARGA DETENIDA</string>
+    <string name="sig_title_stale">MÓVIL DESCONECTADO</string>
+    <string name="sig_detail_stale">Última lectura · dato no actualizado</string>
+    <string name="sig_title_watchlow">RELOJ CON BATERÍA BAJA</string>
+    <string name="sig_detail_watchlow">Queda un %1$d%% en el reloj</string>
+    <string name="sig_title_charging">CARGANDO</string>
+    <string name="sig_detail_charging">Conectado</string>
+    <string name="sig_btn_close">Cerrar</string>
+    <string name="sig_btn_status">Ver estado</string>
+    <string name="watch_alert_style_title">Notificaciones del reloj</string>
+    <string name="watch_alert_style_classic">Clásico TENSIO</string>
+    <string name="watch_alert_style_signature">Signature (premium)</string>
 </resources>

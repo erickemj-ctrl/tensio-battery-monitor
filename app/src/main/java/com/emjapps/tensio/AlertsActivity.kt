@@ -165,6 +165,33 @@ class AlertsActivity : Activity() {
                 refreshClose()
             }
         }
+
+        // --- Notificaciones del reloj: paquete Clásico / Signature ---
+        val tvWatchStyle = findViewById<TextView>(R.id.tv_watch_alert_style)
+        fun refreshWatchStyle() {
+            tvWatchStyle.text = getString(
+                if (Prefs.get(this).getString(Prefs.WATCH_ALERT_STYLE, "classic") == "signature")
+                    R.string.watch_alert_style_signature
+                else R.string.watch_alert_style_classic
+            )
+        }
+        refreshWatchStyle()
+        findViewById<View>(R.id.row_watch_alert_style).setOnClickListener {
+            val current = Prefs.get(this).getString(Prefs.WATCH_ALERT_STYLE, "classic") ?: "classic"
+            PremiumPicker.show(
+                this,
+                getString(R.string.watch_alert_style_title),
+                listOf(
+                    PremiumPicker.Option("classic", getString(R.string.watch_alert_style_classic)),
+                    PremiumPicker.Option("signature", getString(R.string.watch_alert_style_signature))
+                ),
+                current
+            ) { selected ->
+                Prefs.get(this).edit().putString(Prefs.WATCH_ALERT_STYLE, selected).apply()
+                refreshWatchStyle()
+                WatchSync.pushNow(this) // sincroniza el estilo al reloj al instante
+            }
+        }
         bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
     }
 

@@ -21,6 +21,14 @@ object FaceData {
     val phone: PhoneBatteryRepository.PhoneBattery?
         get() = repository?.latest
 
+    /** Momento del último dato del móvil recibido (0 = nunca). */
+    @Volatile
+    var lastPhoneDataMs: Long = 0L
+
+    /** Paquete de notificaciones elegido en el móvil. */
+    val alertStyle: String
+        get() = phone?.alertStyle ?: "classic"
+
     private var repository: PhoneBatteryRepository? = null
     private val callbacks = mutableSetOf<() -> Unit>()
 

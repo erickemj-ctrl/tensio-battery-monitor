@@ -36,6 +36,26 @@ class AlertsPreviewActivity : Activity() {
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
+        // Paquete Signature (8 estados)
+        val sigCases = listOf(
+            "sig_01_full" to FaceAlert.Alert("FULL", 100, 100),
+            "sig_02_target" to FaceAlert.Alert("LEVEL", 85, 85),
+            "sig_03_critical" to FaceAlert.Alert("LEVEL", 5, 5),
+            "sig_04_temp" to FaceAlert.Alert("TEMP", 432, 85),
+            "sig_05_interrupted" to FaceAlert.Alert("UNPLUGGED", 0, 62),
+            "sig_06_stale" to FaceAlert.Alert("STALE", 75, 75),
+            "sig_07_watchlow" to FaceAlert.Alert("WATCH_LOW", 15, 15),
+            "sig_08_charging" to FaceAlert.Alert("PLUGGED", 0, 75)
+        )
+        for ((name, alert) in sigCases) {
+            val bmp = Bitmap.createBitmap(450, 450, Bitmap.Config.ARGB_8888)
+            SignatureAlerts.draw(
+                this, FaceStyle.Ctx(Canvas(bmp), Rect(0, 0, 450, 450), ZonedDateTime.now()), alert
+            )
+            File(outDir, "$name.png").outputStream().use {
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
         finish()
     }
 }

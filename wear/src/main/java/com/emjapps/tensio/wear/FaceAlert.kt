@@ -42,7 +42,58 @@ object FaceAlert {
         active = alert
         handler.removeCallbacks(clear)
         handler.postDelayed(clear, VISIBLE_MS)
+        wakeScreen(context)
         vibrate(context, alert)
+    }
+
+    /** Enciende la pantalla del reloj si está apagada al llegar la alerta. */
+    private fun wakeScreen(context: Context) {
+        runCatching {
+            val pm = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+            pm.newWakeLock(
+                android.os.PowerManager.SCREEN_BRIGHT_WAKE_LOCK or
+                    android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP,
+                "tensio:alert"
+            ).acquire(VISIBLE_MS + 1500L)
+        }
+        runCatching {
+            context.startActivity(
+                android.content.Intent(context, AlertWakeupActivity::class.java)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
+    // ---- Chequeos del propio reloj: batería baja y dato del móvil antiguo ----
+    @Volatile private var lowFired = 0
+    @Volatile private var staleFired = false
+
+    /** Se llama con los ticks de batería del reloj (receiver en BaseFaceService). */
+    fun onWatchTick(context: Context) {
+        runCatching {
+            val wLevel = FaceData.watchBattery(context)
+            when {
+                wLevel in 0..10 && lowFired < 2 -> {
+                    lowFired = 2
+                    trigger(context, "WATCH_LOW", wLevel, wLevel)
+                }
+                wLevel in 0..20 && lowFired == 0 -> {
+                    lowFired = 1
+                    trigger(context, "WATCH_LOW", wLevel, wLevel)
+                }
+                wLevel > 25 -> lowFired = 0
+            }
+            // Dato del móvil no actualizado (>5 min): última lectura marcada
+            val last = FaceData.lastPhoneDataMs
+            val isStale = last > 0L && System.currentTimeMillis() - last > 5 * 60_000L
+            if (isStale && !staleFired) {
+                staleFired = true
+                val lvl = FaceData.phone?.level ?: -1
+                trigger(context, "STALE", lvl, lvl)
+            } else if (!isStale) {
+                staleFired = false
+            }
+        }
     }
 
     /**
@@ -59,6 +110,8 @@ object FaceAlert {
                 alert.type == "FULL" -> longArrayOf(0, 160)
                 alert.type == "PLUGGED" -> longArrayOf(0, 95)
                 alert.type == "UNPLUGGED" -> longArrayOf(0, 65)
+                alert.type == "STALE" -> longArrayOf(0, 80)
+                alert.type == "WATCH_LOW" -> longArrayOf(0, 120, 120, 120)
                 critical -> longArrayOf(0, 75, 100, 75, 100, 75)
                 else -> longArrayOf(0, 70, 120, 70)
             }

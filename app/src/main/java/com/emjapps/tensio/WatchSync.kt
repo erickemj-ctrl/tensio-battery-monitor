@@ -39,6 +39,7 @@ object WatchSync {
                 dataMap.putInt("status", snapshot.status)
                 dataMap.putInt("etaMin", eta ?: -1)
                 dataMap.putInt("etaTarget", next ?: -1)
+                dataMap.putString("alertStyle", p.getString(Prefs.WATCH_ALERT_STYLE, "classic") ?: "classic")
             }.asPutDataRequest().setUrgent()
 
             Wearable.getDataClient(context).putDataItem(request)
@@ -61,6 +62,19 @@ object WatchSync {
                 .addOnFailureListener { Log.w(TAG, "alerta al reloj falló: $it") }
         } catch (e: Exception) {
             Log.w(TAG, "alerta al reloj error", e)
+        }
+    }
+
+    /** Reenvía el estado actual al reloj (p. ej. al cambiar el estilo de alerta). */
+    fun pushNow(context: Context) {
+        try {
+            val sticky = context.registerReceiver(
+                null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
+            )
+            val snap = sticky?.let { BatterySnapshot.from(it) }
+            if (snap != null) push(context, snap)
+        } catch (e: Exception) {
+            Log.w(TAG, "pushNow error", e)
         }
     }
 
