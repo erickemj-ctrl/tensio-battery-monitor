@@ -101,6 +101,7 @@ class ChargeAnimView(context: Context) : View(context) {
             "neon" -> drawNeon(canvas, w, h, t)
             else -> drawFluid(canvas, w, h, t)
         }
+        drawHintScrim(canvas, w, h)
         drawTextLayer(canvas, w, h)
     }
 
@@ -114,23 +115,29 @@ class ChargeAnimView(context: Context) : View(context) {
             w / 2f, h * 0.075f, textPaint(w * 0.045f, Color.WHITE)
         )
 
-        val yPct: Float; val yBolt: Float; val yEta: Float
-        when (style) {
-            "ring" -> { yPct = 0.435f; yBolt = 0.525f; yEta = 0.585f }
-            "battery" -> { yPct = 0.470f; yBolt = 0.555f; yEta = 0.610f }
-            "neon" -> { yPct = 0.330f; yBolt = 0.425f; yEta = 0.500f }
-            else -> { yPct = 0.455f; yBolt = 0.545f; yEta = 0.615f }
+        val yPctBase: Float = when (style) {
+            "ring" -> 0.405f
+            "battery" -> 0.455f
+            "neon" -> 0.315f
+            else -> 0.435f
         }
 
-        val pct = percent.coerceIn(0, 100)
-        canvas.drawText("$pct%", w / 2f, h * yPct, goldPaint(w * 0.30f))
+        // % gigante con autocompactado (que nunca desborde su contenedor)
+        val pctStr = "${percent.coerceIn(0, 100)}%"
+        val maxPctW = w * (if (style == "ring") 0.60f else 0.82f)
+        val probe = textPaint(w * 0.30f, gold)
+        var pctSize = w * (if (style == "ring") 0.26f else 0.30f)
+        val measured = probe.measureText(pctStr)
+        if (measured > maxPctW) pctSize *= maxPctW / measured
+        val pctBase = h * yPctBase
+        canvas.drawText(pctStr, w / 2f, pctBase, goldPaint(pctSize))
 
-        // Rayo + CARGANDO (verde): grupo centrado (rayo + texto)
+        // Rayo + CARGANDO (verde): grupo centrado bajo el %, con holgura real
         val label = if (full) context.getString(R.string.status_full)
             .uppercase(Locale.getDefault())
         else context.getString(R.string.status_charging)
             .uppercase(Locale.getDefault())
-        val labelPaint = textPaint(w * 0.055f, green, bold = true, spacing = 0.08f)
+        val labelPaint = textPaint(w * 0.055f, green, bold = true, spacing = 0.06f)
         val labelW = labelPaint.measureText(label)
         val s = w * 0.055f / 32f
         val boltW = s * 26f
@@ -138,33 +145,55 @@ class ChargeAnimView(context: Context) : View(context) {
         val cx = w / 2f
         val startX = cx - (boltW + gap + labelW) / 2f
         val bx = startX + boltW / 2f
+        val yBoltBase = pctBase + pctSize * 0.34f
         val boltPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = green; style = Paint.Style.FILL
         }
         val p = Path().apply {
-            moveTo(bx + s * 2f, h * yBolt - s * 26f)
-            lineTo(bx - s * 16f, h * yBolt + s * 2f)
-            lineTo(bx - s * 6f, h * yBolt + s * 2f)
-            lineTo(bx - s * 12f, h * yBolt + s * 26f)
-            lineTo(bx + s * 8f, h * yBolt - s * 2f)
-            lineTo(bx - s * 2f, h * yBolt - s * 2f)
+            moveTo(bx + s * 2f, yBoltBase - s * 26f)
+            lineTo(bx - s * 16f, yBoltBase + s * 2f)
+            lineTo(bx - s * 6f, yBoltBase + s * 2f)
+            lineTo(bx - s * 12f, yBoltBase + s * 26f)
+            lineTo(bx + s * 8f, yBoltBase - s * 2f)
+            lineTo(bx - s * 2f, yBoltBase - s * 2f)
             close()
         }
         canvas.drawPath(p, boltPaint)
-        canvas.drawText(label, startX + boltW + gap + labelW / 2f, h * yBolt + s * 8f, labelPaint)
+        canvas.drawText(label, startX + boltW + gap + labelW / 2f, yBoltBase + s * 8f, labelPaint)
 
-        // ETA honesta
+        // ETA honesta: bajo CARGANDO, autocompactada para no desbordar
         val etaText = when {
             etaMin in 1..2000 && etaTarget in 1..100 ->
                 context.getString(R.string.charge_anim_eta, etaMin, etaTarget)
             etaMin in 1..2000 -> context.getString(R.string.eta_minutes, etaMin)
             else -> "—"
         }
-        canvas.drawText(etaText, w / 2f, h * yEta, textPaint(w * 0.058f, Color.WHITE))
+        var etaSize = w * 0.058f
+        val etaProbe = textPaint(etaSize, Color.WHITE)
+        val etaW = etaProbe.measureText(etaText)
+        val maxEtaW = w * (if (style == "ring") 0.58f else 0.84f)
+        if (etaW > maxEtaW) etaSize *= maxEtaW / etaW
+        canvas.drawText(
+            etaText, w / 2f, yBoltBase + w * 0.125f,
+            textPaint(etaSize, Color.WHITE)
+        )
 
         canvas.drawText(
             context.getString(R.string.charge_anim_close),
             w / 2f, h * 0.925f, textPaint(w * 0.042f, muted)
+        )
+    }
+
+    /** Fondo tenue bajo «Toca para cerrar»: garantiza legibilidad sobre arte. */
+    private fun drawHintScrim(canvas: Canvas, w: Float, h: Float) {
+        canvas.drawRect(
+            0f, h * 0.86f, w, h,
+            Paint().apply {
+                shader = LinearGradient(
+                    0f, h * 0.86f, 0f, h,
+                    Color.TRANSPARENT, 0xB0000000.toInt(), Shader.TileMode.CLAMP
+                )
+            }
         )
     }
 
@@ -210,9 +239,9 @@ class ChargeAnimView(context: Context) : View(context) {
             style = Paint.Style.STROKE; strokeWidth = h * 0.0018f; color = 0xCCFFFFFF.toInt()
         })
 
-        // Filamentos dorados (seda) bajo la superficie y en el fondo
+        // Filamentos dorados (seda) en el tercio inferior (nunca bajo textos)
         for (k in 0 until 3) {
-            val yy = surface + (h - surface) * (0.22f + 0.3f * k)
+            val yy = h * (0.63f + 0.11f * k)
             val silk = Path()
             silk.moveTo(0f, yy)
             x = 0f
@@ -222,7 +251,7 @@ class ChargeAnimView(context: Context) : View(context) {
             }
             canvas.drawPath(silk, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE; strokeWidth = h * 0.0035f
-                color = gold; alpha = 120 - k * 30
+                color = gold; alpha = 95 - k * 25
             })
         }
 
@@ -250,8 +279,8 @@ class ChargeAnimView(context: Context) : View(context) {
     private fun drawRing(canvas: Canvas, w: Float, h: Float, t: Float) {
         canvas.drawColor(Color.BLACK)
         val cx = w / 2f
-        val cy = h * 0.42f
-        val r = w * 0.36f
+        val cy = h * 0.40f
+        val r = w * 0.34f
         val pct = percent.coerceIn(0, 100)
 
         // Ticks del bisel (12 mayores champagne + 48 menores)
@@ -308,14 +337,16 @@ class ChargeAnimView(context: Context) : View(context) {
     private fun drawAurora(canvas: Canvas, w: Float, h: Float, t: Float) {
         canvas.drawColor(Color.BLACK)
         val bands = listOf(
-            Triple(h * 0.16f, gold, 0.9f),
-            Triple(h * 0.24f, cyan, 1.25f),
-            Triple(h * 0.74f, cyan, 1.05f),
-            Triple(h * 0.82f, gold, 0.8f)
+            Triple(h * 0.16f, 0xFFE9B978.toInt(), 0.9f),
+            Triple(h * 0.24f, 0xFF5AC8DE.toInt(), 1.25f),
+            Triple(h * 0.74f, 0xFF5AC8DE.toInt(), 1.05f),
+            Triple(h * 0.82f, 0xFFE9B978.toInt(), 0.8f)
         )
         bands.forEachIndexed { i, (baseY, color, freq) ->
-            for (layer in 0 until 4) {
-                val thick = h * (0.10f - layer * 0.018f)
+            // Glow por capas: de gruesa/opaca (lejos del borde) a fina/brillante
+            val layers = listOf(0.085f to 26f, 0.05f to 62f, 0.022f to 135f)
+            layers.forEachIndexed { layer, (thickF, alpha) ->
+                val thick = h * thickF
                 val path = Path()
                 path.moveTo(0f, baseY + wave(t * (0.7f + i * 0.12f) + i * 2f, 0f, w, freq, h * 0.06f))
                 var x = 0f
@@ -330,7 +361,7 @@ class ChargeAnimView(context: Context) : View(context) {
                 path.close()
                 canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     this.color = color
-                    alpha = 22 + layer * 12
+                    this.alpha = alpha.toInt()
                 })
             }
         }
@@ -342,11 +373,11 @@ class ChargeAnimView(context: Context) : View(context) {
     private fun drawBattery(canvas: Canvas, w: Float, h: Float, t: Float) {
         canvas.drawColor(Color.BLACK)
         val pct = percent.coerceIn(0, 100)
-        val left = w * 0.16f
-        val right = w * 0.84f
+        val left = w * 0.14f
+        val right = w * 0.86f
         val top = h * 0.135f
         val bottom = h * 0.85f
-        val rad = w * 0.06f
+        val rad = w * 0.05f
         val rect = RectF(left, top, right, bottom)
 
         // Cristal: relleno tenue + doble filo dorado con glow
@@ -455,12 +486,12 @@ class ChargeAnimView(context: Context) : View(context) {
                 canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                     shader = LinearGradient(
                         0f, baseY - thick, 0f, baseY + thick,
-                        0x00B8763F.toInt(), 0xCC8A5228.toInt(), Shader.TileMode.CLAMP
+                        0x00E2A265.toInt(), 0xE6B06A34.toInt(), Shader.TileMode.CLAMP
                     )
-                    alpha = 200
+                    alpha = 210
                 })
             }
-            // Especular: línea brillante sobre la cresta
+            // Especular: halo + línea brillante sobre la cresta
             val spec = Path()
             spec.moveTo(0f, baseY + wave(t * 0.5f * dir, 0f, w, 0.8f, h * 0.05f))
             var x = 0f
@@ -469,8 +500,12 @@ class ChargeAnimView(context: Context) : View(context) {
                 x += w / 28f
             }
             canvas.drawPath(spec, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE; strokeWidth = h * 0.0032f
-                color = 0xFFFFE0B8.toInt(); alpha = 220
+                style = Paint.Style.STROKE; strokeWidth = h * 0.012f
+                color = 0xFFD99A5C.toInt(); alpha = 70
+            })
+            canvas.drawPath(spec, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = h * 0.0034f
+                color = 0xFFFFE8C8.toInt(); alpha = 235
             })
         }
     }
