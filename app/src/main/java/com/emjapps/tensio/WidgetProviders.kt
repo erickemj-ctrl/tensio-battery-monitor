@@ -56,3 +56,7 @@ class FluidCapsuleWidgetProvider : BaseWidgetProvider() {
 class StatusWidgetProvider : BaseWidgetProvider() {
     override val type = TensioWidgets.Type.STATUS
 }
+
+class FluidWidgetProvider : BaseWidgetProvider() {
+    override val type = TensioWidgets.Type.FLUID
+}

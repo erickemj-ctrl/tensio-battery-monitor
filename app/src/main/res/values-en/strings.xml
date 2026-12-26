@@ -363,6 +363,12 @@
     <string name="popup_when_not_using">Only when you\'re not using it</string>
     <string name="charge_anim_switch">Charging animation on connect</string>
     <string name="charge_anim_style_title">Animation style</string>
+    <string name="close_mode_title">Animation closes</string>
+    <string name="close_mode_30s">After 30 seconds</string>
+    <string name="close_mode_1min">After 1 minute</string>
+    <string name="close_mode_always">Only when tapped (charging screen)</string>
+    <string name="widget_fluid_name">Fluid Panel</string>
+    <string name="widget_fluid_desc">Fluid panel with your battery level, in the charging-animation style.</string>
     <string name="style_aurora">Aurora</string>
     <string name="style_metal">Metal</string>
     <string name="style_obsidian">Obsidian</string>

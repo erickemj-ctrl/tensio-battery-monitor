@@ -43,6 +43,16 @@ class ChargeAnimView(context: Context) : View(context) {
     private val t0 = System.currentTimeMillis()
     private var anim: ValueAnimator? = null
 
+    /** Actualiza los datos reales (pantalla de carga persistente). */
+    fun update(percent: Int, etaMin: Int, etaTarget: Int, charging: Boolean, full: Boolean) {
+        this.percent = percent
+        this.etaMin = etaMin
+        this.etaTarget = etaTarget
+        this.charging = charging
+        this.full = full
+        invalidate()
+    }
+
     // ---- pinturas compartidas ----
     private val aa = Paint(Paint.ANTI_ALIAS_FLAG)
     private val gold = 0xFFF2CA81.toInt()

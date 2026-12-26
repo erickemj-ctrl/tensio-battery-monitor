@@ -17,6 +17,8 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.Typeface
+import java.util.Locale
+import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
@@ -466,6 +468,81 @@ object WidgetRenderer {
             color = ctx.getColor(R.color.battery_border)
         }
         c.drawRoundRect(rect, rad, rad, stroke)
+        return bmp
+    }
+
+    /**
+     * Panel fluido estilo «animación de carga» (widget Fluid): fluido
+     * subiendo según el nivel real, cresta dorada, burbujas al cargar y
+     * el % en degradado champagne.
+     */
+    fun fluidPanel(
+        ctx: Context, w: Int, h: Int, level: Int, charging: Boolean, full: Boolean, stateText: String
+    ): Bitmap {
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp)
+        val rad = dp(ctx, 24f)
+        val rect = RectF(0f, 0f, w.toFloat(), h.toFloat())
+        val clip = Path().apply { addRoundRect(rect, rad, rad, Path.Direction.CW) }
+        c.save()
+        c.clipPath(clip)
+        c.drawColor(Color.rgb(6, 10, 12))
+
+        val lvl = level.coerceIn(0, 100)
+        val surfaceY = h - h * lvl / 100f
+        val body = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, surfaceY, 0f, h.toFloat(),
+                Color.rgb(0x2A, 0x9B, 0xB8), Color.rgb(0x0B, 0x4F, 0x58), Shader.TileMode.CLAMP
+            )
+        }
+        val crest = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dp(ctx, 3f)
+            shader = LinearGradient(
+                0f, 0f, w.toFloat(), 0f,
+                Color.rgb(0xF2, 0xCA, 0x81), Color.rgb(0x29, 0xB6, 0xD8), Shader.TileMode.CLAMP
+            )
+        }
+        val bubbles = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = dp(ctx, 1.2f)
+            color = Color.WHITE; alpha = 110
+        }
+        // Fase según la hora: la onda cambia entre actualizaciones
+        val phase = (System.currentTimeMillis() % 12_000L) / 12_000f * 2f * PI.toFloat()
+        FluidFx.draw(
+            c, clip, 0f, w.toFloat(), surfaceY, h.toFloat(),
+            phase, dp(ctx, 6f), body, crest, bubbles, charging && !full,
+            FluidFx.texture(ctx), Paint(Paint.ANTI_ALIAS_FLAG).apply { alpha = 26 }
+        )
+        c.restore()
+
+        // % gigante en degradado champagne + estado
+        val pctSize = h * 0.30f
+        val pctPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            textSize = pctSize
+            textAlign = Paint.Align.CENTER
+            shader = LinearGradient(0f, h * 0.30f - pctSize, 0f, h * 0.30f,
+                Color.rgb(0xF7, 0xDC, 0xA8), Color.rgb(0xEF, 0xA9, 0x7E), Shader.TileMode.CLAMP)
+        }
+        c.drawText("$lvl%", w / 2f, h * 0.42f, pctPaint)
+
+        val stPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            textSize = h * 0.085f
+            textAlign = Paint.Align.CENTER
+            letterSpacing = 0.06f
+            color = if (charging || full) Color.rgb(0x42, 0xD6, 0x6B) else Color.WHITE
+        }
+        c.drawText(stateText.uppercase(Locale.getDefault()), w / 2f, h * 0.54f, stPaint)
+
+        // Borde sutil del panel
+        c.drawRoundRect(rect, rad, rad, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dp(ctx, 1.5f)
+            color = ctx.getColor(R.color.battery_border)
+        })
         return bmp
     }
 }

@@ -363,6 +363,12 @@
     <string name="popup_when_not_using">Solo cuando no lo estés usando</string>
     <string name="charge_anim_switch">Animación de carga al conectar</string>
     <string name="charge_anim_style_title">Estilo de la animación</string>
+    <string name="close_mode_title">La animación se cierra</string>
+    <string name="close_mode_30s">A los 30 segundos</string>
+    <string name="close_mode_1min">Al minuto</string>
+    <string name="close_mode_always">Solo al tocarla (pantalla de carga)</string>
+    <string name="widget_fluid_name">Panel Fluido</string>
+    <string name="widget_fluid_desc">Panel fluido con tu nivel de batería, con la estética de la animación de carga.</string>
     <string name="style_aurora">Aurora</string>
     <string name="style_metal">Metal</string>
     <string name="style_obsidian">Obsidiana</string>

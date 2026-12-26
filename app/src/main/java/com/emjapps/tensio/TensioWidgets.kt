@@ -17,7 +17,7 @@ import kotlin.math.min
 
 object TensioWidgets {
 
-    enum class Type { DIAL, VERTICAL, LEVEL, TEMP, CHARGING, CAPSULE, CIRCLE, FLUID_CAPSULE, STATUS }
+    enum class Type { DIAL, VERTICAL, LEVEL, TEMP, CHARGING, CAPSULE, CIRCLE, FLUID_CAPSULE, STATUS, FLUID }
 
     data class Data(
         val level: Int,
@@ -45,6 +45,7 @@ object TensioWidgets {
         Type.CIRCLE -> CircleWidgetProvider::class.java
         Type.FLUID_CAPSULE -> FluidCapsuleWidgetProvider::class.java
         Type.STATUS -> StatusWidgetProvider::class.java
+        Type.FLUID -> FluidWidgetProvider::class.java
     }
 
     fun updateAll(context: Context) {
@@ -158,6 +159,15 @@ object TensioWidgets {
                     d.stateLabel, "TENSIO"
                 )
                 v.setImageViewBitmap(R.id.widget_img, bmp)
+                v.setOnClickPendingIntent(R.id.widget_root, pending)
+                v
+            }
+            Type.FLUID -> {
+                val v = RemoteViews(context.packageName, R.layout.widget_fluid)
+                v.setImageViewBitmap(
+                    R.id.widget_img,
+                    WidgetRenderer.fluidPanel(context, wPx, hPx, d.level, d.charging, d.full, d.stateLabel)
+                )
                 v.setOnClickPendingIntent(R.id.widget_root, pending)
                 v
             }

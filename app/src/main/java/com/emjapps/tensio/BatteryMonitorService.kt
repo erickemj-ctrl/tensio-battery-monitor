@@ -81,17 +81,23 @@ class BatteryMonitorService : Service() {
                 val popupCandidates = if (popupWhen == "programmed") {
                     alerts.filter { it.type == AlertType.LEVEL || it.type == AlertType.FULL }
                 } else alerts
+
+                // La animación de carga NO es un aviso: es la experiencia de
+                // "al conectar" y se muestra siempre que esté activada,
+                // independientemente del modo del popup.
+                val plugAlert = alerts.firstOrNull { it.type == AlertType.PLUGGED }
+                val animOn = Prefs.get(context).getBoolean(Prefs.CHARGE_ANIM, true)
+                if (plugAlert != null && animOn && snapshot.plugged != 0) {
+                    ChargeAnimation.show(context, snapshot)
+                }
+
                 val popupAlert = if (timeOk) {
                     popupCandidates.firstOrNull { it.type == AlertType.PLUGGED }
                         ?: VoicePlayer.pickVoice(popupCandidates, snapshot.percent)
                 } else null
                 popupAlert?.let {
-                    // Al conectar el cargador: la animación a pantalla
-                    // completa (opcional, estilo elegible) sustituye al
-                    // popup tradicional. El resto de avisos usan el popup.
-                    val animOn = Prefs.get(context).getBoolean(Prefs.CHARGE_ANIM, true)
                     if (it.type == AlertType.PLUGGED && animOn && snapshot.plugged != 0) {
-                        ChargeAnimation.show(context, snapshot)
+                        // ya cubierto por la animación de carga
                     } else {
                         val bm = context.getSystemService(Context.BATTERY_SERVICE) as BatteryManager
                         val uA = runCatching {

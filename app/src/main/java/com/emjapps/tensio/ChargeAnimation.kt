@@ -21,6 +21,7 @@ import android.widget.FrameLayout
 object ChargeAnimation {
 
     private var showing: View? = null
+    private var viewRef: ChargeAnimView? = null
     private val handler = Handler(Looper.getMainLooper())
     private val dismissRunnable = Runnable { dismiss() }
 
@@ -31,31 +32,17 @@ object ChargeAnimation {
             val app = LocaleHelper.apply(context.applicationContext)
             val wm = app.getSystemService(Context.WINDOW_SERVICE) as WindowManager
 
-            val level = snapshot.percent.coerceIn(0, 100)
-            val charging = snapshot.plugged != 0
-            val full = snapshot.status == BatteryManager.BATTERY_STATUS_FULL || level >= 100
-
-            // ETA honesta hacia el próximo nivel configurado
-            val p = Prefs.get(app)
-            val enabled: (Int) -> Boolean = { lvl ->
-                p.getBoolean(Prefs.levelKey(lvl), lvl in Prefs.DEFAULT_LEVELS)
-            }
-            val next = SessionTracker.nextLevel(level, charging, enabled)
-            val eta = if (charging && level in 0..99 && next != null) {
-                SessionTracker.computeEtaMinutes(
-                    SessionTracker.etaSamples(app), next, System.currentTimeMillis()
-                )
-            } else null
-
+            val etaData = etaFor(app, snapshot)
             val view = ChargeAnimView(app).apply {
-                style = p.getString(Prefs.CHARGE_ANIM_STYLE, "fluid") ?: "fluid"
-                percent = level
-                etaMin = eta ?: -1
-                etaTarget = next ?: -1
-                this.charging = charging
-                this.full = full
+                style = Prefs.get(app).getString(Prefs.CHARGE_ANIM_STYLE, "fluid") ?: "fluid"
+                percent = snapshot.percent.coerceIn(0, 100)
+                etaMin = etaData.first
+                etaTarget = etaData.second
+                charging = snapshot.plugged != 0
+                full = snapshot.status == BatteryManager.BATTERY_STATUS_FULL || snapshot.percent >= 100
                 setOnClickListener { dismiss() }
             }
+            viewRef = view
 
             dismiss()
             val params = WindowManager.LayoutParams(
@@ -83,23 +70,77 @@ object ChargeAnimation {
                         android.os.PowerManager.ACQUIRE_CAUSES_WAKEUP,
                     "tensio:chargeanim"
                 )
-                wl.acquire(AUTO_DISMISS_MS + 2000L)
+                wl.acquire(if (closeMode(app) == "always") 30 * 60_000L else AUTO_DISMISS_MS + 2000L)
             }
 
             handler.removeCallbacks(dismissRunnable)
-            handler.postDelayed(dismissRunnable, AUTO_DISMISS_MS)
+            handler.removeCallbacks(refreshRunnable)
+            if (closeMode(app) == "always") {
+                // Pantalla de carga persistente: datos vivos hasta que se toque
+                handler.postDelayed(refreshRunnable, REFRESH_MS)
+            } else {
+                handler.postDelayed(dismissRunnable, closeTimeoutMs(app))
+            }
         }.onFailure {
             android.util.Log.e("TensioChargeAnim", "charge animation failed", it)
         }
     }
 
+    /** Modo de cierre elegido: "30s" | "1min" | "always" (pantalla de carga). */
+    private fun closeMode(ctx: Context): String =
+        Prefs.get(ctx).getString(Prefs.CHARGE_CLOSE, "30s") ?: "30s"
+
+    private fun closeTimeoutMs(ctx: Context): Long = when (closeMode(ctx)) {
+        "1min" -> 60_000L
+        else -> AUTO_DISMISS_MS
+    }
+
+    /** ETA honesta hacia el próximo nivel configurado. */
+    private fun etaFor(ctx: Context, snapshot: BatterySnapshot): Pair<Int, Int> {
+        val level = snapshot.percent.coerceIn(0, 100)
+        val charging = snapshot.plugged != 0
+        val p = Prefs.get(ctx)
+        val enabled: (Int) -> Boolean = { lvl ->
+            p.getBoolean(Prefs.levelKey(lvl), lvl in Prefs.DEFAULT_LEVELS)
+        }
+        val next = SessionTracker.nextLevel(level, charging, enabled)
+        val eta = if (charging && level in 0..99 && next != null) {
+            SessionTracker.computeEtaMinutes(
+                SessionTracker.etaSamples(ctx), next, System.currentTimeMillis()
+            )
+        } else null
+        return (eta ?: -1) to (next ?: -1)
+    }
+
+    /** Refresco de datos mientras la pantalla de carga está visible. */
+    private val refreshRunnable: Runnable = Runnable {
+        runCatching {
+            val app = viewRef?.context ?: return@Runnable
+            val sticky = app.registerReceiver(
+                null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
+            )
+            val snap = if (sticky != null) BatterySnapshot.from(sticky) else null
+            if (snap != null && viewRef != null) {
+                val eta = etaFor(app, snap)
+                viewRef!!.update(
+                    snap.percent.coerceIn(0, 100), eta.first, eta.second,
+                    snap.plugged != 0,
+                    snap.status == BatteryManager.BATTERY_STATUS_FULL || snap.percent >= 100
+                )
+            }
+        }
+        handler.postDelayed(refreshRunnable, REFRESH_MS)
+    }
+
     fun dismiss() {
+        handler.removeCallbacks(refreshRunnable)
         runCatching {
             val v = showing ?: return
             val wm = v.context.getSystemService(Context.WINDOW_SERVICE) as WindowManager
             wm.removeView(v)
         }
         showing = null
+        viewRef = null
     }
 
     /**
@@ -116,10 +157,12 @@ object ChargeAnimation {
             Prefs.get(app).edit().putString(Prefs.CHARGE_ANIM_STYLE, style).apply()
             show(app, snap, force = true)
             handler.removeCallbacks(dismissRunnable)
+            handler.removeCallbacks(refreshRunnable)
             handler.postDelayed(dismissRunnable, PREVIEW_MS)
         }
     }
 
     private const val AUTO_DISMISS_MS = 30_000L
     private const val PREVIEW_MS = 5_000L
+    private const val REFRESH_MS = 45_000L
 }

@@ -136,6 +136,35 @@ class AlertsActivity : Activity() {
                 ChargeAnimation.preview(this, selected)
             }
         }
+
+        // --- La animación se cierra: 30 s / 1 min / solo al tocarla ---
+        val tvClose = findViewById<TextView>(R.id.tv_close_mode)
+        fun refreshClose() {
+            tvClose.text = getString(
+                when (Prefs.get(this).getString(Prefs.CHARGE_CLOSE, "30s") ?: "30s") {
+                    "1min" -> R.string.close_mode_1min
+                    "always" -> R.string.close_mode_always
+                    else -> R.string.close_mode_30s
+                }
+            )
+        }
+        refreshClose()
+        findViewById<View>(R.id.row_close_mode).setOnClickListener {
+            val current = Prefs.get(this).getString(Prefs.CHARGE_CLOSE, "30s") ?: "30s"
+            PremiumPicker.show(
+                this,
+                getString(R.string.close_mode_title),
+                listOf(
+                    PremiumPicker.Option("30s", getString(R.string.close_mode_30s)),
+                    PremiumPicker.Option("1min", getString(R.string.close_mode_1min)),
+                    PremiumPicker.Option("always", getString(R.string.close_mode_always))
+                ),
+                current
+            ) { selected ->
+                Prefs.get(this).edit().putString(Prefs.CHARGE_CLOSE, selected).apply()
+                refreshClose()
+            }
+        }
         bindPrefSwitch(R.id.switch_unplug, Prefs.ENABLE_UNPLUG, true)
     }
 

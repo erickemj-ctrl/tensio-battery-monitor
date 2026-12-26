@@ -139,6 +139,14 @@ class WidgetsActivity : Activity() {
         }
 
         // status 4x4 (gemelo del popup premium)
+        addPreview(R.string.widget_fluid_name, R.layout.widget_fluid, 156) { v ->
+            v.findViewById<ImageView>(R.id.widget_img).setImageBitmap(
+                WidgetRenderer.fluidPanel(
+                    this, 420, 420, data.level, data.charging, data.full, data.stateLabel
+                )
+            )
+        }
+
         addPreview(R.string.widget_status_name, R.layout.widget_status, 340) { v ->
             v.findViewById<TextView>(R.id.widget_state).text = data.stateLabel
             v.findViewById<TextView>(R.id.widget_pill).text = "${data.stateLabel} · ${data.sourceText}"
