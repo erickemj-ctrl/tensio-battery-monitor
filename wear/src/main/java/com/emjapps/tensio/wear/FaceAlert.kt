@@ -24,9 +24,15 @@ object FaceAlert {
 
     private val handler = Handler(Looper.getMainLooper())
     private var onCleared: (() -> Unit)? = null
+    @Volatile private var appContext: Context? = null
     private val clear = Runnable {
         active = null
         onCleared?.invoke()
+        // retirar la notificación de encendido si quedó visible
+        runCatching {
+            (appContext?.getSystemService(Context.NOTIFICATION_SERVICE) as? android.app.NotificationManager)
+                ?.cancel(WAKE_NOTIF_ID)
+        }
     }
 
     /** Duración del popup sobre la esfera (la barra de cuenta atrás la usa). */
@@ -38,6 +44,7 @@ object FaceAlert {
 
     fun trigger(context: Context, type: String, value: Int, percent: Int) {
         android.util.Log.d("TensioWear", "ALERTA popup: type=$type value=$value percent=$percent")
+        appContext = context.applicationContext
         val alert = Alert(type, value, percent)
         active = alert
         handler.removeCallbacks(clear)
@@ -56,13 +63,44 @@ object FaceAlert {
                 "tensio:alert"
             ).acquire(VISIBLE_MS + 1500L)
         }
+        // Mecanismo principal: notificación con full-screen intent (el
+        // sistema enciende la pantalla y lanza la actividad aunque la
+        // app esté en segundo plano — el patrón de los despertadores).
+        val intent = android.content.Intent(context, AlertWakeupActivity::class.java)
+            .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
         runCatching {
-            context.startActivity(
-                android.content.Intent(context, AlertWakeupActivity::class.java)
-                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            val pi = android.app.PendingIntent.getActivity(
+                context, 0, intent,
+                android.app.PendingIntent.FLAG_UPDATE_CURRENT or
+                    android.app.PendingIntent.FLAG_IMMUTABLE
             )
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                val nm = context.getSystemService(android.app.NotificationManager::class.java) ?: return
+                val ch = android.app.NotificationChannel(
+                    WAKE_CHANNEL, "TENSIO alertas",
+                    android.app.NotificationManager.IMPORTANCE_HIGH
+                ).apply {
+                    setSound(null, null) // el sonido/vibración los pone FaceAlert
+                    enableVibration(false)
+                }
+                nm.createNotificationChannel(ch)
+                val n = android.app.Notification.Builder(context, WAKE_CHANNEL)
+                    .setSmallIcon(com.emjapps.tensio.wear.R.drawable.ic_alert)
+                    .setCategory(android.app.Notification.CATEGORY_ALARM)
+                    .setFullScreenIntent(pi, true)
+                    .setAutoCancel(true)
+                    .build()
+                nm.notify(WAKE_NOTIF_ID, n)
+            } else {
+                context.startActivity(intent)
+            }
         }
+        // Respaldo: intento directo (por si el sistema lo permite)
+        runCatching { context.startActivity(intent) }
     }
+
+    private const val WAKE_CHANNEL = "tensio_wake"
+    private const val WAKE_NOTIF_ID = 9001
 
     // ---- Chequeos del propio reloj: batería baja y dato del móvil antiguo ----
     @Volatile private var lowFired = 0
