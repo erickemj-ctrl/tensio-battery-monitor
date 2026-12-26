@@ -22,8 +22,8 @@ android {
         applicationId = "com.emjapps.tensio"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 4
+        versionName = "2.2"
     }
 
     // F1: sin firma de release todavía. La configuración de firma de la
