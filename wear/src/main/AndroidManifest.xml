@@ -8,6 +8,9 @@
 
     <!-- Encendido de pantalla con full-screen intent al llegar una alerta -->
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Android 13+: sin este permiso la notificación (y con ella el
+         full-screen intent que despierta la pantalla) se descarta en silencio -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"

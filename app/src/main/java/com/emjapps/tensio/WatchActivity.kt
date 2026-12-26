@@ -220,8 +220,47 @@ class WatchActivity : Activity() {
                     log.append(getString(R.string.watch_extract_fail))
                 }
                 val ok = log.contains("Success")
+                if (ok) {
+                    // Permisos de alerta vía adb: sin POST_NOTIFICATIONS,
+                    // Android 13+ descarta la notificación y el full-screen
+                    // intent que despierta la pantalla nunca se dispara
+                    log.append("\n--- permisos de alerta ---\n")
+                    log.append(
+                        WatchInstaller.runAdb(
+                            this,
+                            listOf("-s", host, "shell", "pm", "grant", "com.emjapps.tensio",
+                                "android.permission.POST_NOTIFICATIONS")
+                        )
+                    ).append("\n")
+                    log.append(
+                        WatchInstaller.runAdb(
+                            this,
+                            listOf("-s", host, "shell", "cmd", "appops", "set", "com.emjapps.tensio",
+                                "USE_FULL_SCREEN_INTENT", "allow")
+                        )
+                    ).append("\n")
+                    // Prueba de encendido: lanza la actividad de alerta y
+                    // comprueba si la pantalla queda despierta
+                    log.append(
+                        WatchInstaller.runAdb(
+                            this,
+                            listOf("-s", host, "shell", "am", "start", "-n",
+                                "com.emjapps.tensio/com.emjapps.tensio.wear.AlertWakeupActivity")
+                        )
+                    ).append("\n")
+                    log.append(
+                        WatchInstaller.runAdb(
+                            this,
+                            listOf("-s", host, "shell", "sh", "-c", "dumpsys power | grep mWakefulness")
+                        )
+                    ).append("\n")
+                }
                 runOnUiThread {
-                    out.text = if (ok) getString(R.string.watch_install_ok) else log.toString().takeLast(400)
+                    out.text = if (ok) {
+                        getString(R.string.watch_install_ok) + "\n\n" + log.toString().takeLast(300)
+                    } else {
+                        log.toString().takeLast(400)
+                    }
                 }
             }.start()
         }

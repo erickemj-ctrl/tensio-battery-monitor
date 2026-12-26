@@ -84,6 +84,10 @@ object FaceAlert {
                     enableVibration(false)
                 }
                 nm.createNotificationChannel(ch)
+                android.util.Log.d(
+                    "TensioWear",
+                    "wake: notificaciones=${nm.areNotificationsEnabled()}"
+                )
                 val n = android.app.Notification.Builder(context, WAKE_CHANNEL)
                     .setSmallIcon(com.emjapps.tensio.wear.R.drawable.ic_alert)
                     .setCategory(android.app.Notification.CATEGORY_ALARM)

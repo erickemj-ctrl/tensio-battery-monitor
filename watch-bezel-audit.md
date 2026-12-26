@@ -138,3 +138,10 @@ Cambios: Grand Reserve = oro líquido llenando la cámara r200 (menisco y=425−
 - **Encendido de pantalla verificado en dispositivo**: full-screen intent (patrón despertador) + `AlertWakeupActivity` (turn-screen-on + show-when-locked) + wakelock de respaldo. Corrección aplicada tras la primera prueba fallida (las restricciones BAL bloquean el arranque directo de actividades desde segundo plano; `ACQUIRE_CAUSES_WAKEUP` requiere permiso de sistema).
 - **Eventos nuevos del reloj**: WATCH_LOW (20 %/10 %, rearme >25 %) y STALE (dato del móvil >5 min, marcado como última lectura, nunca como dato vivo).
 - Botones «Cerrar»/«Ver estado» como referencia visual; tocar la pantalla cierra la alerta.
+
+### Causa raiz del encendido (verificado 26/12/2026)
+
+- **Sintoma**: la alerta vibraba pero la pantalla no se encendia (incluso con full-screen intent).
+- **Causa raiz**: al manifest del reloj le faltaba `POST_NOTIFICATIONS`. Desde Android 13, sin ese permiso el sistema DESCARTA la notificacion en silencio, y con ella el full-screen intent que debe despertar la pantalla (la vibracion llega igual porque va por Vibrator directo).
+- **Solucion**: permiso declarado en el manifest + concedido automaticamente por el instalador via ADB (`pm grant` + `appops set USE_FULL_SCREEN_INTENT allow`) + test de encendido al instalar (`am start AlertWakeupActivity` + `dumpsys power | grep mWakefulness`).
+- **Verificado en Galaxy Watch 4** (One UI Watch): la pantalla se enciende sola con la alerta Signature, confirmado por el usuario 26/12/2026.
