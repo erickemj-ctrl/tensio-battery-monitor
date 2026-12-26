@@ -42,12 +42,12 @@ object RealFluid {
     data class Mat(val base: Int, val highlight: Int, val accent: Int, val cycleS: Float)
 
     val MATS = mapOf(
-        0 to Mat(0xFF29B6D8.toInt(), 0xFF65D4E3.toInt(), 0xFF082F40.toInt(), 7.2f),  // Aqua Vault
-        1 to Mat(0xFF16758A.toInt(), 0xFF29B6D8.toInt(), 0xFF071419.toInt(), 9.6f),  // Blackwater
-        2 to Mat(0xFFC79456.toInt(), 0xFFF2CA81.toInt(), 0xFF2E1D12.toInt(), 10f),   // Mercury
-        3 to Mat(0xFF176C95.toInt(), 0xFF29B6D8.toInt(), 0xFF071F32.toInt(), 8.4f),  // Vortex
-        4 to Mat(0xFF238A9D.toInt(), 0xFFF2CA81.toInt(), 0xFF0C2633.toInt(), 9f),    // Prism
-        5 to Mat(0xFF2589AF.toInt(), 0xFF65DBE2.toInt(), 0xFF082637.toInt(), 6.4f)   // Tidal
+        0 to Mat(0xFF1A6B7C.toInt(), 0xFF65D4E3.toInt(), 0xFF082F40.toInt(), 7.2f),  // Aqua Vault
+        1 to Mat(0xFF0E4A57.toInt(), 0xFF29B6D8.toInt(), 0xFF071419.toInt(), 9.6f),  // Blackwater
+        2 to Mat(0xFF9A6E3F.toInt(), 0xFFF2CA81.toInt(), 0xFF2E1D12.toInt(), 10f),   // Mercury
+        3 to Mat(0xFF12495F.toInt(), 0xFF29B6D8.toInt(), 0xFF071F32.toInt(), 8.4f),  // Vortex
+        4 to Mat(0xFF1A6272.toInt(), 0xFFF2CA81.toInt(), 0xFF0C2633.toInt(), 9f),    // Prism
+        5 to Mat(0xFF195E75.toInt(), 0xFF65DBE2.toInt(), 0xFF082637.toInt(), 6.4f)   // Tidal
     )
 
     /**
@@ -167,9 +167,9 @@ object RealFluid {
             canvas.drawPath(body, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = LinearGradient(
                     0f, surfaceY, 0f, c.cy + clipR,
-                    mat.base, mat.accent, Shader.TileMode.CLAMP
+                    intArrayOf(mat.base, mat.accent, mat.accent),
+                    floatArrayOf(0f, 0.62f, 1f), Shader.TileMode.CLAMP
                 )
-                alpha = 235
             })
             // Banda de luz bajo la superficie (riqueza del material)
             canvas.drawRect(
