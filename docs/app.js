@@ -175,6 +175,17 @@
     });
   });
 
+  /* ---------- Galería: pestañas esferas / animaciones ---------- */
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.add("hidden"));
+      const panel = document.getElementById("tab-" + btn.getAttribute("data-tab"));
+      if (panel) panel.classList.remove("hidden");
+    });
+  });
+
   /* ---------- Marquee: duplicar contenido para bucle continuo ---------- */
   const marquee = document.getElementById("marquee");
   if (marquee) marquee.innerHTML += marquee.innerHTML;
