@@ -33,7 +33,7 @@
 <meta name="twitter:description" content="App premium para monitorear la batería: alertas inteligentes, 9 widgets y voz asistente. Sin cuentas, sin rastreo, sin internet." />
 <meta name="twitter:image" content="https://erickemj-ctrl.github.io/tensio-battery-monitor/assets/og_tensio.png" />
 
-<link rel="stylesheet" href="styles.css?v=20261230" />
+<link rel="stylesheet" href="styles.css?v=2026122601" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -264,40 +264,47 @@
       <h2 class="reveal" data-es="Negro puro para tu pantalla" data-en="Pure black for your screen">Negro puro para tu pantalla</h2>
       <p class="lead reveal" data-es="Ocho fondos originales del kit TENSIO — entre un 82,82 % y un 99,05 % de píxeles exactamente negros (RGB 0,0,0) — que se aplican desde la propia app: Ajustes → Fondos AMOLED. Inicio, pantalla de bloqueo o ambas, con un toque y sin apps de terceros. La app incluye además 8 ediciones Studio de alta fidelidad."
          data-en="Eight original wallpapers from the TENSIO kit — between 82.82% and 99.05% exactly-black pixels (RGB 0,0,0) — applied straight from the app: Settings → AMOLED wallpapers. Home, lock screen or both, one tap, no third-party apps. The app also includes 8 high-fidelity Studio editions.">Ocho fondos originales del kit TENSIO — entre un 82,82 % y un 99,05 % de píxeles exactamente negros (RGB 0,0,0) — que se aplican desde la propia app: Ajustes → Fondos AMOLED. Inicio, pantalla de bloqueo o ambas, con un toque y sin apps de terceros. La app incluye además 8 ediciones Studio de alta fidelidad.</p>
-      <div class="grid grid-2">
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/noir.png" alt="Fondo TENSIO Noir: minimalismo AMOLED con aro oscuro" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Noir — 99,05 % negro puro" data-en="Noir — 99.05% pure black">Noir — 99,05 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/blackwater.png" alt="Fondo TENSIO Blackwater: fluido cian y reflejos champagne" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Blackwater — 82,82 % negro puro" data-en="Blackwater — 82.82% pure black">Blackwater — 82,82 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/eclipse.png" alt="Fondo TENSIO Eclipse: aro metálico dorado" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Eclipse — 98,21 % negro puro" data-en="Eclipse — 98.21% pure black">Eclipse — 98,21 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/obsidian.png" alt="Fondo TENSIO Obsidian: cristal negro facetado y acento naranja" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Obsidian — 88,39 % negro puro" data-en="Obsidian — 88.39% pure black">Obsidian — 88,39 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/auric.png" alt="Fondo TENSIO Auric: cinta de metal líquido champagne" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Auric — 93,22 % negro puro" data-en="Auric — 93.22% pure black">Auric — 93,22 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/pulse.png" alt="Fondo TENSIO Pulse: trazas de energía naranja" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Pulse — 98,57 % negro puro" data-en="Pulse — 98.57% pure black">Pulse — 98,57 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/sapphire.png" alt="Fondo TENSIO Sapphire: cristal oscuro facetado en cian" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Sapphire — 88,47 % negro puro" data-en="Sapphire — 88.47% pure black">Sapphire — 88,47 % negro puro</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="assets/wallpapers/monogram.png" alt="Fondo TENSIO Monogram: símbolo TENSIO en relieve de titanio oscuro" width="1440" height="3200" loading="lazy" />
-          <figcaption class="cap" data-es="Monogram — 91,52 % negro puro" data-en="Monogram — 91.52% pure black">Monogram — 91,52 % negro puro</figcaption>
-        </figure>
+      <div class="wp-carousel reveal" id="wpCarousel">
+        <button class="wp-nav wp-prev" type="button" aria-label="Anterior / Previous">‹</button>
+        <div class="wp-viewport">
+          <div class="wp-track">
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/noir.png" alt="Fondo TENSIO Noir: minimalismo AMOLED con aro oscuro" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Noir — 99,05 % negro puro" data-en="Noir — 99.05% pure black">Noir — 99,05 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/blackwater.png" alt="Fondo TENSIO Blackwater: fluido cian y reflejos champagne" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Blackwater — 82,82 % negro puro" data-en="Blackwater — 82.82% pure black">Blackwater — 82,82 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/eclipse.png" alt="Fondo TENSIO Eclipse: aro metálico dorado" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Eclipse — 98,21 % negro puro" data-en="Eclipse — 98.21% pure black">Eclipse — 98,21 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/obsidian.png" alt="Fondo TENSIO Obsidian: cristal negro facetado y acento naranja" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Obsidian — 88,39 % negro puro" data-en="Obsidian — 88.39% pure black">Obsidian — 88,39 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/auric.png" alt="Fondo TENSIO Auric: cinta de metal líquido champagne" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Auric — 93,22 % negro puro" data-en="Auric — 93.22% pure black">Auric — 93,22 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/pulse.png" alt="Fondo TENSIO Pulse: trazas de energía naranja" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Pulse — 98,57 % negro puro" data-en="Pulse — 98.57% pure black">Pulse — 98,57 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/sapphire.png" alt="Fondo TENSIO Sapphire: cristal oscuro facetado en cian" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Sapphire — 88,47 % negro puro" data-en="Sapphire — 88.47% pure black">Sapphire — 88,47 % negro puro</figcaption>
+            </figure>
+            <figure class="wp-slide">
+              <img src="assets/wallpapers/monogram.png" alt="Fondo TENSIO Monogram: símbolo TENSIO en relieve de titanio oscuro" width="1440" height="3200" loading="lazy" />
+              <figcaption class="cap" data-es="Monogram — 91,52 % negro puro" data-en="Monogram — 91.52% pure black">Monogram — 91,52 % negro puro</figcaption>
+            </figure>
+          </div>
+        </div>
+        <button class="wp-nav wp-next" type="button" aria-label="Siguiente / Next">›</button>
       </div>
+      <div class="wp-dots" id="wpDots"></div>
       <div class="note-box reveal" style="margin-top:26px">
         <img src="assets/icons/info.svg" alt="" width="22" height="22" loading="lazy" />
         <p data-es="«Negro puro» describe el archivo (píxeles RGB 0,0,0). El ahorro real de batería depende de tu pantalla y del recorte que haga el lanzador."
@@ -752,6 +759,6 @@
   <b>⬇</b>
 </a>
 
-<script src="app.js?v=20261228"></script>
+<script src="app.js?v=2026122601"></script>
 </body>
 </html>

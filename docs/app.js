@@ -190,3 +190,50 @@
   const marquee = document.getElementById("marquee");
   if (marquee) marquee.innerHTML += marquee.innerHTML;
 })();
+
+/* ===== Carrusel fondos AMOLED ===== */
+(function () {
+  const root = document.getElementById("wpCarousel");
+  if (!root) return;
+  const track = root.querySelector(".wp-track");
+  const slides = Array.from(track.children);
+  const dotsWrap = document.getElementById("wpDots");
+  let i = 0, timer = null;
+
+  slides.forEach((_, n) => {
+    const b = document.createElement("button");
+    b.className = "wp-dot" + (n === 0 ? " active" : "");
+    b.type = "button";
+    b.setAttribute("aria-label", "Fondo " + (n + 1));
+    b.addEventListener("click", () => { go(n); restart(); });
+    dotsWrap.appendChild(b);
+  });
+  const dots = Array.from(dotsWrap.children);
+
+  function go(n) {
+    i = (n + slides.length) % slides.length;
+    track.style.transform = "translateX(" + (-i * 100) + "%)";
+    dots.forEach((d, k) => d.classList.toggle("active", k === i));
+  }
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(() => go(i + 1), 7000);
+  }
+
+  root.querySelector(".wp-prev").addEventListener("click", () => { go(i - 1); restart(); });
+  root.querySelector(".wp-next").addEventListener("click", () => { go(i + 1); restart(); });
+  root.addEventListener("mouseenter", () => { if (timer) clearInterval(timer); });
+  root.addEventListener("mouseleave", restart);
+
+  // arrastre tactil
+  let x0 = null;
+  root.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+    x0 = null;
+  });
+
+  restart();
+})();
