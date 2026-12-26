@@ -14,18 +14,21 @@ App premium de batería para Android + Wear OS: alertas inteligentes, widgets, v
 ## 📱 App móvil
 - **Alertas inteligentes** con popup a pantalla completa, 4 modos de visualización (incl. «solo con la pantalla apagada») y **animación de carga estilo Xiaomi** con **10 estilos animados** (Fluido · Anillo · Aurora · Batería · Metal · Neón · Obsidiana · Hidro · Prisma · Eclipse)
 - **Voces asistentes** Sarah/James en ES/EN (63 frases reales del TENSIO_VOICE_KIT) + **4 estilos de sonido** (Clásico/Alerta/Futurista/Suave) y vibración diferenciada por evento
-- 9 widgets, historial con datos reales, ETA honesta («—» sin dato), estadísticas locales
-- **Instalador del reloj sin PC** (ADB embebido por red local) — APK de solo **11,9 MB**
+- 10 widgets (incl. Panel Fluido), historial con datos reales, ETA honesta («—» sin dato), estadísticas locales
+- **Instalador del reloj sin PC** (ADB embebido por red local): **un solo toque** con IP recordada, pareo + instalación + permisos de alerta automáticos — APK de solo **11,9 MB**
 
-## ⌚ Wear OS (36 esferas en 6 colecciones)
-- **Reserve** · **Atelier** · **Real Dark** · **Fusion** — 24 esferas al píxel
+## ⌚ Wear OS (54 esferas en 9 colecciones)
+- **Premium** · **Reserve** · **Atelier** · **Fusion** · **Real Dark** — 30 esferas al píxel
 - **Real Fluid** (animadas): Aqua Vault, Blackwater, Mercury, Vortex, Prism, Tidal — cámara de fluido con nivel real, cáusticas, burbujas y barrido de carga
 - **Mechanical Series** (animadas): Turbine, Piston, Gyro, Gearflow, Reactor, Helix — mecanismos de relojería industrial en movimiento (30 fps)
-- **Smart Alerts**: 6 avisos diseñados a medida (Umbral · Crítica · Temperatura · Completa · Conectado · Desconectada) con hápticos por evento
-- Modo AOD, alertas nativas con vibración, datos por Data Layer local (Bluetooth/Wi-Fi)
+- **Kinetic Signature** (animadas): Eclipse, Ferro, Ripple, Iris, Flux, Gravity
+- **TENSIO Finest** (animadas): Sovereign, Noir, Sapphire, Platine, Opaline, Grand Reserve
+- **Smart Alerts** (6 avisos: Umbral · Crítica · Temperatura · Completa · Conectado · Desconectada) y **Signature Alerts** (8 diseños premium: Cargando · Objetivo alcanzado · Crítica · Temperatura · Interrumpida · Desconectado · Reloj bajo · Carga completa) — eliges el paquete desde el móvil
+- **La pantalla se enciende sola al alertar** (full-screen intent, como un despertador) + eventos de batería baja del reloj (20 %/10 %) y «última lectura» si el móvil se desconecta
+- Modo AOD, hápticos por evento, datos por Data Layer local (Bluetooth/Wi-Fi)
 
 ## 🌐 Web
-Galería completa (36 esferas + 10 animaciones), reproductor de voces Sarah/James, guía de instalación con consejo de red y descargas con SHA-256.
+Galería completa (54 esferas + 10 animaciones), reproductor de voces Sarah/James, guía de instalación con consejo de red y descargas con SHA-256.
 
 ## 📦 Descarga
 | Dispositivo | Archivo | Tamaño |
@@ -33,7 +36,7 @@ Galería completa (36 esferas + 10 animaciones), reproductor de voces Sarah/Jame
 | 📱 Android 8.0+ | [TENSIO-v2.3.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/latest) | 11,9 MB |
 | ⌚ Wear OS 3+ | [TENSIO-Wear-v2.3.apk](https://github.com/erickemj-ctrl/tensio-battery-monitor/releases/latest) | 4,2 MB |
 
-APK firmados con SHA-256 publicado. La app del reloj también se instala desde la app móvil con «Instalar en el reloj ⌚» (sin PC).
+APK firmados con SHA-256 publicado. La app del reloj también se instala desde la app móvil con «Parear e instalar en el reloj ⌚» (sin PC, con IP recordada y permisos automáticos).
 
 ## 🛠️ Desarrollo
 - Kotlin + Canvas propio (watch faces y animaciones), sin dependencias de red
