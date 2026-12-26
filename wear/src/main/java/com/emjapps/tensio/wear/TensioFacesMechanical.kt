@@ -28,12 +28,12 @@ object Mechanisms {
     private val DARK = 0xF20B1216.toInt()
     private val CHAMBER = 0xF606090C.toInt()
 
-    // ---- 1 · TURBINE — impulsor centrífugo (9 s/vuelta, reposo 2.4x) ----
+    // ---- 1 · TURBINE — impulsor de 12 alabes (envolvente r121, 4.5 s/vuelta) ----
     fun turbine(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
         val period = if (charging) 4.5f else 4.5f * 2.4f
-        val cx = c.X(225f); val cy = c.Y(300f)
-        val r = c.px(86f)
+        val cx = c.X(225f); val cy = c.Y(277f)
+        val r = c.px(121f)
         canvas.drawCircle(cx, cy, r, FaceStyle.fillPaint(CHAMBER))
         canvas.drawCircle(cx, cy, r, FaceStyle.strokePaint(c.px(1.6f), GOLD, alpha = 170))
         canvas.drawCircle(cx, cy, r * 0.93f, FaceStyle.strokePaint(c.px(0.8f), GOLD, alpha = 70))
@@ -41,13 +41,13 @@ object Mechanisms {
         canvas.save()
         canvas.translate(cx, cy)
         canvas.rotate(ang)
-        for (i in 0 until 8) {
+        for (i in 0 until 12) {
             canvas.save()
-            canvas.rotate(i * 45f)
+            canvas.rotate(i * 30f)
             val p = Path().apply {
                 moveTo(0f, 0f)
-                cubicTo(c.px(22f), -c.px(16f), c.px(56f), -c.px(24f), c.px(76f), -c.px(5f))
-                cubicTo(c.px(60f), c.px(20f), c.px(24f), c.px(22f), 0f, 0f)
+                cubicTo(c.px(30f), -c.px(22f), c.px(78f), -c.px(34f), c.px(106f), -c.px(8f))
+                cubicTo(c.px(88f), c.px(28f), c.px(36f), c.px(30f), 0f, 0f)
                 close()
             }
             canvas.drawPath(p, FaceStyle.fillPaint(0xFF0A1014.toInt()))
@@ -55,8 +55,8 @@ object Mechanisms {
             canvas.restore()
         }
         canvas.restore()
-        canvas.drawCircle(cx, cy, c.px(12f), FaceStyle.fillPaint(0xFF141719.toInt()))
-        canvas.drawCircle(cx, cy, c.px(12f), FaceStyle.strokePaint(c.px(1.4f), GOLD_HI, alpha = 200))
+        canvas.drawCircle(cx, cy, c.px(18f), FaceStyle.fillPaint(0xFF141719.toInt()))
+        canvas.drawCircle(cx, cy, c.px(18f), FaceStyle.strokePaint(c.px(1.4f), GOLD_HI, alpha = 200))
     }
 
     // ---- 2 · PISTON — dos pistones hidráulicos (±27px, 5.6 s, reposo 1.8x) ----
@@ -65,20 +65,20 @@ object Mechanisms {
         val period = if (charging) 2.8f else 2.8f * 1.8f
         val off = c.px(27f) * sin(2f * PI.toFloat() * t / period)
         for (side in 0..1) {
-            val cx = if (side == 0) c.X(75f) else c.X(375f)
-            val cy = c.Y(285f)
+            val cx = if (side == 0) c.X(83f) else c.X(367f)
+            val cy = c.Y(240f)
             val d = if (side == 0) off else -off
-            // cilindro
+            // cilindro (cámara y139-341)
             canvas.drawRoundRect(
-                cx - c.px(15f), cy - c.px(88f), cx + c.px(15f), cy + c.px(88f),
+                cx - c.px(15f), c.Y(139f), cx + c.px(15f), c.Y(341f),
                 c.px(7f), c.px(7f), FaceStyle.fillPaint(CHAMBER)
             )
             canvas.drawRoundRect(
-                cx - c.px(15f), cy - c.px(88f), cx + c.px(15f), cy + c.px(88f),
+                cx - c.px(15f), c.Y(139f), cx + c.px(15f), c.Y(341f),
                 c.px(7f), c.px(7f), FaceStyle.strokePaint(c.px(1.6f), GOLD, alpha = 180)
             )
-            // vástago + cabeza del pistón
-            canvas.drawLine(cx, cy - c.px(88f), cx, cy + d,
+            // vástago + cabeza del pistón (dentro de la guía)
+            canvas.drawLine(cx, c.Y(139f), cx, cy + d,
                 FaceStyle.strokePaint(c.px(4f), GOLD, Paint.Cap.ROUND, 150))
             canvas.drawRoundRect(
                 cx - c.px(11f), cy + d - c.px(18f), cx + c.px(11f), cy + d + c.px(18f),
@@ -98,15 +98,15 @@ object Mechanisms {
         }
     }
 
-    // ---- 3 · GYRO — tres elipses cardánicas (±10/20/31°, reposo 1.8x) ----
+    // ---- 3 · GYRO — tres elipses cardánicas (167x112 / 151x114 / 134x89) ----
     fun gyro(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
         val m = if (charging) 1f else 1.8f
-        val cx = c.X(225f); val cy = c.Y(292f)
+        val cx = c.X(225f); val cy = c.Y(225f)
         val specs = listOf(
-            Triple(148f, 56f, 0f) to (10f to 4.9f),
-            Triple(148f, 56f, 60f) to (20f to 5.9f),
-            Triple(140f, 66f, 120f) to (31f to 6.9f)
+            Triple(167f, 112f, 0f) to (10f to 4.9f),
+            Triple(151f, 114f, 60f) to (20f to 5.9f),
+            Triple(134f, 89f, 120f) to (31f to 6.9f)
         )
         for ((geo, mov) in specs) {
             val (rx, ry, base) = geo
@@ -127,13 +127,16 @@ object Mechanisms {
         }
     }
 
-    // ---- 4 · GEARFLOW — engranajes 24/15/12 dientes (12/7.5/6 s, alterno) ----
+    // ---- 4 · GEARFLOW — 5 engranajes (24/15/12 dientes, sentido alterno) ----
     fun gearflow(c: FaceStyle.Ctx, t: Float, charging: Boolean) {
         val canvas = c.canvas
         val m = if (charging) 1f else 2.4f
-        gear(c, c.X(118f), c.Y(300f), c.px(52f), 24, 360f * t / (6f * m))
-        gear(c, c.X(338f), c.Y(295f), c.px(40f), 15, -360f * t / (3.75f * m))
-        gear(c, c.X(225f), c.Y(352f), c.px(32f), 12, 360f * t / (3f * m))
+        // Central 24 dientes + dos laterales 15 + dos exteriores 12
+        gear(c, c.X(225f), c.Y(285f), c.px(52f), 24, 360f * t / (6f * m))
+        gear(c, c.X(126f), c.Y(318f), c.px(36f), 15, -360f * t / (3.75f * m))
+        gear(c, c.X(324f), c.Y(318f), c.px(36f), 15, -360f * t / (3.75f * m))
+        gear(c, c.X(128f), c.Y(238f), c.px(29f), 12, 360f * t / (3f * m))
+        gear(c, c.X(322f), c.Y(238f), c.px(29f), 12, 360f * t / (3f * m))
     }
 
     private fun gear(c: FaceStyle.Ctx, cx: Float, cy: Float, r: Float, teeth: Int, angleDeg: Float) {
@@ -195,7 +198,7 @@ object Mechanisms {
         val canvas = c.canvas
         val period = if (charging) 1.8f else 1.8f * 2.4f
         for (side in 0..1) {
-            val cx = if (side == 0) c.X(75f) else c.X(375f)
+            val cx = if (side == 0) c.X(85f) else c.X(365f)
             val cy = c.Y(285f)
             val dir = if (side == 0) 1f else -1f
             // carcasa

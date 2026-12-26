@@ -1,0 +1,75 @@
+{
+  "name": "TENSIO Kinetic Signature",
+  "canvas": [
+    450,
+    450
+  ],
+  "center": [
+    225,
+    225
+  ],
+  "bezelRadius": 224,
+  "clipRadius": 200,
+  "progressRadius": 206,
+  "sampleMobile": 75,
+  "sampleWatch": 68,
+  "progressAngle": "3.6 * mobilePercent",
+  "fluidHeight": "425 - 4 * mobilePercent",
+  "modes": [
+    "charging",
+    "idle",
+    "static",
+    "aod"
+  ],
+  "motion": {
+    "eclipse": {
+      "orbitalPeriods": [
+        17,
+        12,
+        9
+      ],
+      "idleFactor": 2.4
+    },
+    "ferro": {
+      "meniscusPeriod": 8.2,
+      "idleFactor": 1.8,
+      "liquidLevel": true
+    },
+    "ripple": {
+      "waveFronts": 7,
+      "period": 7.4,
+      "idleFactor": 1.8,
+      "liquidLevel": true
+    },
+    "iris": {
+      "leaves": 9,
+      "period": 7.6,
+      "apertureRadius": [
+        114,
+        138
+      ],
+      "idleFactor": 1.8
+    },
+    "flux": {
+      "ribbons": 9,
+      "shapePeriod": 8.4,
+      "orbitPeriod": 9.2,
+      "idleFactorShape": 1.8,
+      "idleFactorOrbit": 2.4
+    },
+    "gravity": {
+      "orbitPeriods": [
+        22,
+        26,
+        18,
+        16
+      ],
+      "idleFactorOrbit": 2.4,
+      "liquidLevel": true
+    }
+  },
+  "chargingSweepSeconds": 7,
+  "aod": "static",
+  "reducedMotion": "static",
+  "note": "SVG previews are fixed examples. Preview.html simulates live progress, not real device data."
+}

@@ -47,6 +47,30 @@ class FacesPreviewActivity : Activity() {
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
+        // Kinetic Signature (6)
+        val kineticNames = listOf("kn_01_eclipse", "kn_02_ferro", "kn_03_ripple", "kn_04_iris", "kn_05_flux", "kn_06_gravity")
+        for ((idx, name) in kineticNames.withIndex()) {
+            val bmp = Bitmap.createBitmap(450, 450, Bitmap.Config.ARGB_8888)
+            Kinetic.draw(
+                this, FaceStyle.Ctx(Canvas(bmp), Rect(0, 0, 450, 450), ZonedDateTime.now()),
+                idx, sample, aod = false, t = 3.5f
+            )
+            File(outDir, "$name.png").outputStream().use {
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
+        // Finest (6)
+        val finestNames = listOf("fn_01_sovereign", "fn_02_noir", "fn_03_sapphire", "fn_04_platine", "fn_05_opaline", "fn_06_grand_reserve")
+        for ((idx, name) in finestNames.withIndex()) {
+            val bmp = Bitmap.createBitmap(450, 450, Bitmap.Config.ARGB_8888)
+            Finest.draw(
+                this, FaceStyle.Ctx(Canvas(bmp), Rect(0, 0, 450, 450), ZonedDateTime.now()),
+                idx, sample, aod = false, t = 3.5f
+            )
+            File(outDir, "$name.png").outputStream().use {
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
         finish()
     }
 }

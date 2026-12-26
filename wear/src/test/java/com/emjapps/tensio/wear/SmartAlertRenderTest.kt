@@ -14,13 +14,16 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.ZonedDateTime
 
+/**
+ * Smoke-test de render: valida que las 6 alertas se dibujan sin excepciones.
+ * La verificación visual de píxeles se hace en dispositivo con
+ * AlertsPreviewActivity (Robolectric NATIVE no está disponible en Windows).
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [33])
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SmartAlertRenderTest {
 
     @Test

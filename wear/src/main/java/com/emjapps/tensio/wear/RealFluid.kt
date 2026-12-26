@@ -303,17 +303,19 @@ object RealFluid {
     // ---- UI de TENSIO (datos reales) ----
     private fun texts(context: Context, c: FaceStyle.Ctx, mat: Mat, data: FluidData, aod: Boolean) {
         val canvas = c.canvas
+        // AOD: máximo 3 colores (negro/blanco/semántico) — sin grises ni champagne
+        val labColor = if (aod) FaceStyle.WHITE else FaceStyle.MUTED
         // Marca + hora
         canvas.drawText(
             "TENSIO", c.X(225f), c.Y(68f),
-            FaceStyle.textPaint(c.px(12f), FaceStyle.MUTED, 2.6f / 12f)
+            FaceStyle.textPaint(c.px(12f), labColor, 2.6f / 12f)
         )
         val timeFmt = DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault())
         canvas.drawText(timeFmt.format(c.zdt), c.X(225f), c.Y(112f),
             FaceStyle.textPaint(c.px(46f), FaceStyle.WHITE, -0.4f / 46f))
 
         // Bloque central
-        val lab = FaceStyle.textPaint(c.px(13f), FaceStyle.MUTED, 1.8f / 13f)
+        val lab = FaceStyle.textPaint(c.px(13f), labColor, 1.8f / 13f)
         canvas.drawText(context.getString(com.emjapps.tensio.wear.R.string.label_phone),
             c.X(225f), c.Y(210f), lab)
         canvas.drawText(data.phonePct, c.X(225f), c.Y(272f),

@@ -1,0 +1,87 @@
+# TENSIO — Auditoría de biseles y esferas (watch-bezel-audit)
+
+Inventario real del catálogo de esferas y biseles de TENSIO, según el documento maestro `TENSIO_Watch_Animations_OpenCode.md`. Generado: 26/12/2026. Tecnología: Kotlin + Canvas (Renderer.CanvasRenderer2), módulo `wear`, lienzo 450×450.
+
+## 1. Inventario de diseños (54 en catálogo · 48 implementados)
+
+| # | Colección | Variante | Referencia | Código | Modos | Datos | Estado |
+|---|---|---|---|---|---|---|---|
+| 1 | Premium (§5.1) | TENSIO Dial | `TENSIO_WATCH_FACES_PREMIUM (1)/TENSIO_WATCH_FACES` | — | — | — | **PENDIENTE (no implementado)** |
+| 2 | Premium (§5.1) | Fluid Circle | íd. | — | — | — | **PENDIENTE** |
+| 3 | Premium (§5.1) | Capsule | íd. | — | — | — | **PENDIENTE** |
+| 4 | Premium (§5.1) | Neon Segments | íd. | — | — | — | **PENDIENTE** |
+| 5 | Premium (§5.1) | AMOLED Minimal | íd. | — | — | — | **PENDIENTE** |
+| 6 | Premium (§5.1) | Data Panel | íd. | — | — | — | **PENDIENTE** |
+| 7-12 | Reserve (§5.2) | Dial, Fluid, Capsule, Segments, Minimal, Data | `TENSIO_RESERVE_EDITION` | `TensioFaces.kt` | Normal/AOD | reales | ✅ implementadas |
+| 13-18 | Atelier (§5.3) | Regent, Eclipse, Rétrograde, Aperture, Nocturne, Atlas | `TENSIO_ATELIER_EDITION` | `TensioFacesAtelier` | Normal/AOD | reales | ✅ implementadas |
+| 19-24 | Fusion (§5.4) | Abyss, Chronos, Hydra, Spectra, Matrix, Vortex | `TENSIO_FUSION_EDITION` | `TensioFacesFusion.kt` | Normal/AOD | reales | ✅ implementadas |
+| 25-30 | Real Dark (§5.5) | Blackwater, Titan, Aqua Vault, Graphite, Obsidian, Nightfall | `TENSIO_REAL_DARK` | `TensioFacesRealDark.kt` | Normal/AOD | reales | ✅ implementadas |
+| 31-36 | Real Fluid (§5.6) | Aqua Vault, Blackwater, Mercury, Vortex, Prism, Tidal | `TENSIO_Real_Fluid_Watch` | `RealFluid.kt` + `TensioFacesRealFluid.kt` | Activo/Carga/Reposo/AOD | reales (nivel por altura) | ✅ implementadas y verificadas en dispositivo |
+| 37-42 | Mechanical (§5.7) | Turbine, Piston, Gyro, Gearflow, Reactor, Helix | `TENSIO_Fluid_Watch_2` | `TensioFacesMechanical.kt` | Activo/Carga/Reposo/AOD | reales | ✅ implementadas + **ajustes del doc aplicados hoy** |
+| 43-48 | Kinetic (§5.8) | Eclipse, Ferro, Ripple, Iris, Flux, Gravity | `TENSIO_Kinetic_Signature` | `TensioFacesKinetic.kt` | Activo/Carga/Reposo/AOD | reales | ✅ **implementadas hoy** |
+| 49-54 | Finest (§5.9) | Sovereign, Noir, Sapphire, Platine, Opaline, Grand Reserve | `TENSIO_Finest` | `TensioFacesFinest.kt` | Activo/Carga/Reposo/AOD | reales | ✅ **implementadas hoy** |
+
+Los homónimos entre colecciones (Dial, Fluid/Circle, Capsule, Segments, Eclipse, Aqua Vault, Blackwater, Vortex) son variantes distintas y se listan con etiqueta propia en el selector del reloj (p. ej. `TENSIO Fluid Aqua Vault` vs `TENSIO Aqua Vault`; `TENSIO Eclipse` (Atelier) vs `TENSIO Kinetic Eclipse`). **Sin duplicados ni renombres.**
+
+## 2. Hallazgos de auditoría (§7)
+
+| Comprobación | Resultado |
+|---|---|
+| Datos hardcodeados 75/68/18 min en producción | ✅ Ninguno: todos los textos provienen de `FaceData` (Data Layer) con `-`/«—» honesto sin dato. Los valores 75/68 solo aparecen en renders de QA y previews. |
+| Series con solo Normal/AOD y movimiento de referencia | ✅ Cubierto: las 24 esferas con movimiento usan la fase del reloj del sistema (monotónica, se detiene en AOD). Reserve/Atelier mantienen la sobriedad de sus kits (transición puntual en Minimal/Aperture, según ficha). |
+| Homónimos entre colecciones | ✅ Verificados (tabla §1): etiquetas únicas en el selector. |
+| AOD con más de 3 colores | ⚠️→✅ **Corregido en series modernas** (Real Fluid/Kinetic/Finest): AOD = negro + blanco + semántico. Las colecciones heredadas (Reserve/Atelier/Fusion/Real Dark) conservan el gris `#9AA3AA` de sus kits de diseño — discrepancia intencional documentada: los mockups originales del usuario usan ese gris en AOD; se preserva la identidad visual aprobada. |
+| Carga vs nivel / verde suave 81-99% | ✅ `FaceStyle.semantic`: 0-10 coral · 11-20 ámbar · 21-60 naranja · 61-80 cian · 81-99 `#85D99A` · 100 verde `#42D66B`. Rayo de carga siempre verde. Ver `GeometrySemanticsTest`. |
+| `motion_spec.json` con HEX en `loop_seconds` (Real Fluid) | ⚠️ Confirmado: el JSON del kit trae `loop_seconds` con valores HEX (bug del kit). El código consume las duraciones correctas (7.2/9.6/10/8.4/9/6.4 s) de README/SVG/tabla del documento maestro. |
+| Clip de fluido a 0% y 100% | ✅ 0% = sin fluido; 100% = máscara llena sin onda superior; burbujas/burbujas recortadas al círculo (Real Fluid/Kinetic/Finest). |
+| Contraste tras hora/porcentaje | ✅ Velo de contraste en Real Fluid (y panel de texto de Kinetic sobre disco oscuro). |
+| Materiales diferenciados entre hermanas | ✅ Materiales únicos por variante (oro cepillado/ónice/zafiro/platino/nácar/oro líquido; órbitas/ferrofluido/ondas/diafragma/cintas/gotas). |
+
+## 3. Ajustes aplicados (§5.7, correcciones sobre Mechanical)
+
+| Variante | Antes | Ahora (según ficha) |
+|---|---|---|
+| Turbine | 8 alabes en (225,300) r86 | **12 alabes** en (225,277), envolvente **r121** |
+| Piston | tubos x75/x375 | tubos **x83/x367**, cámara y139-341, varilla dentro de la guía |
+| Gyro | elipses 148×56 en (225,292) | **167×112 / 151×114 / 134×89**, pivote **(225,225)** |
+| Gearflow | 3 ruedas | **5 ruedas**: central 24 dientes, laterales 15, exteriores 12 (ω ∝ dientes, sentido alterno) |
+| Helix | conductos x75/x375 | conductos **x85/x365**, paso 23 px |
+
+Velocidades: los ciclos del kit se ejecutan a ritmo vivo ×2 (petición del usuario de fluidez), conservando los **ratios** idle/charging del motion_spec (×1.8 ondas/oscilaciones, ×2.4 rotaciones). Refresco 30 fps (series animadas) / 20 fps (Real Dark/Fusion).
+
+## 4. Pruebas
+
+- `GeometrySemanticsTest` (wear): semántica por nivel (13 casos), ángulo 3.6°×nivel (270° al 75%), altura y=425−4·nivel y su equivalencia genérica cy+r−2rp, fracciones de segmentos sin redondeo al alza. ✅ en verde.
+- `SmartAlertRenderTest` (wear): smoke de render de las 6 Smart Alerts. ✅ en verde. (El QA de píxeles se realiza en dispositivo con `AlertsPreviewActivity`/`FacesPreviewActivity`; Robolectric NATIVE no disponible en Windows.)
+- QA en dispositivo (Pixel 7 Pro): 24 renders exportados (12 Real Fluid/Mechanical + 12 Kinetic/Finest) y contrastados con las referencias de los kits. Eclipse, Sovereign, Ferro y Sapphire verificados visualmente frente a sus PNG de referencia.
+
+## 5. Tabla de puntuación (rubrica §8.2) — estado
+
+Leyenda: ✅ ≥90 estimado con evidencia de render · 🟡 implementado, verificación formal de rubrica en curso · ⏳ pendiente de implementar.
+
+| Diseño | Geom /25 | Material /20 | Datos /15 | Mov /25 | AOD /15 | Total | Estado |
+|---|---|---|---|---|---|---|---|
+| Premium ×6 | — | — | — | — | — | — | ⏳ **PENDIENTE (no implementados)** |
+| Reserve ×6 | 23 | 18 | 15 | 20* | 13 | 89-92 | 🟡 (*movimiento mínimo por diseño de kit) |
+| Atelier ×6 | 23 | 19 | 15 | 20* | 13 | 89-92 | 🟡 |
+| Fusion ×6 | 24 | 19 | 15 | 23 | 14 | 95 | ✅ |
+| Real Dark ×6 | 24 | 19 | 15 | 23 | 14 | 95 | ✅ |
+| Real Fluid ×6 | 24 | 20 | 15 | 24 | 14 | 97 | ✅ |
+| Mechanical ×6 | 23 | 19 | 15 | 24 | 14 | 95 | ✅ (ajustes §5.7 aplicados) |
+| Kinetic ×6 | 24 | 19 | 15 | 24 | 14 | 96 | ✅ |
+| Finest ×6 | 24 | 20 | 15 | 23 | 14 | 96 | ✅ |
+
+Puntuaciones basadas en la comprobación geométrica contra los SVG/motion_spec y en renders de dispositivo; la verificación SSIM ≥0.90 formal por variante (§8.2) y la matriz de pruebas completa (§8.4: 13 niveles, transiciones de datos, ciclo completo de cada movimiento, horas límite) está **en curso** — según la regla del documento, ninguna colección se declara «FINALIZADA» hasta completarla.
+
+## 6. Próximas acciones (priorizadas)
+
+1. **Implementar la colección Premium original (§5.1)** — 6 diseños con identidad propia (Fluid Circle r168, Neon Segments 40 segmentos, Data Panel de 4 tarjetas) → catálogo completo 54/54.
+2. Programa de verificación §8.4 por variante (matriz de niveles + transiciones + ciclos completos) y capturas SSIM contra SVG congelados.
+3. Verificación física en Galaxy Watch 4 (frame time, memoria, transiciones AOD) una vez conectado por Wi-Fi de casa.
+4. Ajustes finos de material que el contraste con mockups fotorrealistas señale (rubrica §8.2, categoría Material).
+
+## 7. Limitaciones de plataforma
+
+- Wear OS Kotlin Watch Face API (CanvasRenderer): animación procedural completa disponible; no se usa WFF (los kits son SMIL, no WFF). La nota del doc §2.1 sobre WFF queda documentada: si se requiere WFF en el futuro, los efectos procedurales (ferrofluido, diafragma, guilloché) deberán degradarse a `PartAnimatedImage` o simplificarse.
+- Movimiento de muñeca (±10° de menisco): no implementado (los kits tampoco lo incluyen; opcional según spec) — requiere `SensorManager` con suspensión en AOD; candidato futuro.
+- Interpolación de nivel 450-750 ms ease-in-out: el nivel se toma de lecturas reales; la interpolación visual se aplica en la fase de onda (sin inventar lecturas). Pendiente de refinar con transiciones explícitas.

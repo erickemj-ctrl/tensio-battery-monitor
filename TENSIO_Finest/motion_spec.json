@@ -1,0 +1,62 @@
+{
+  "name": "TENSIO Finest",
+  "canvas": [
+    450,
+    450
+  ],
+  "center": [
+    225,
+    225
+  ],
+  "bezelRadius": 224,
+  "clipRadius": 200,
+  "progressRadius": 206,
+  "samplePhone": 75,
+  "sampleWatch": 68,
+  "levelAngle": "3.6 * phonePercent",
+  "fluidHeight": "425 - 4 * phonePercent",
+  "modes": [
+    "charging",
+    "idle",
+    "static",
+    "aod"
+  ],
+  "motion": {
+    "sovereign": {
+      "rays": 96,
+      "reflectionPeriod": 16,
+      "idleFactor": 2.4
+    },
+    "noir": {
+      "rosetteContours": 35,
+      "rotationPeriod": 48,
+      "highlightPeriod": 23,
+      "idleFactor": 2.4
+    },
+    "sapphire": {
+      "facets": 16,
+      "liquidLevel": true,
+      "wavePeriod": 10.2,
+      "facetSweepPeriod": 13.5
+    },
+    "platine": {
+      "reflectionPeriod": 20,
+      "idleFactor": 2.4
+    },
+    "opaline": {
+      "ribbons": 9,
+      "refractionPeriod": 15,
+      "highlightPeriod": 24
+    },
+    "grand_reserve": {
+      "liquidLevel": true,
+      "wavePeriod": 11.2,
+      "reflectionPeriod": 7.8,
+      "reflectionAmplitudeDegrees": 31
+    }
+  },
+  "chargingSweepSeconds": 7,
+  "redMotion": "static",
+  "aod": "static",
+  "note": "SVG prototipos SMIL y datos de ejemplo; no compatibles nativamente con WFF sin adaptación."
+}
