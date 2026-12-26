@@ -365,6 +365,10 @@
     <string name="charge_anim_style_title">Animation style</string>
     <string name="style_aurora">Aurora</string>
     <string name="style_metal">Metal</string>
+    <string name="style_obsidian">Obsidian</string>
+    <string name="style_hydro">Hydro</string>
+    <string name="style_prismatic">Prism</string>
+    <string name="style_eclipse">Eclipse</string>
     <string name="charge_anim_eta">%1$d min to %2$d%%</string>
     <string name="charge_anim_close">Tap to close</string>
 

@@ -99,6 +99,10 @@ class ChargeAnimView(context: Context) : View(context) {
             "battery" -> drawBattery(canvas, w, h, t)
             "metal" -> drawMetal(canvas, w, h, t)
             "neon" -> drawNeon(canvas, w, h, t)
+            "obsidian" -> drawObsidian(canvas, w, h, t)
+            "hydro" -> drawHydro(canvas, w, h, t)
+            "prismatic" -> drawPrismatic(canvas, w, h, t)
+            "eclipse" -> drawEclipse(canvas, w, h, t)
             else -> drawFluid(canvas, w, h, t)
         }
         drawHintScrim(canvas, w, h)
@@ -119,6 +123,10 @@ class ChargeAnimView(context: Context) : View(context) {
             "ring" -> 0.405f
             "battery" -> 0.455f
             "neon" -> 0.315f
+            "obsidian" -> 0.495f
+            "hydro" -> 0.518f
+            "prismatic" -> 0.518f
+            "eclipse" -> 0.499f
             else -> 0.435f
         }
 
@@ -555,6 +563,357 @@ class ChargeAnimView(context: Context) : View(context) {
                     this.color = color; alpha = 200 - k * 16
                 })
             }
+        }
+    }
+
+    // ============================================================
+    // ELITE 01 · Obsidian Perimeter — perímetro facetado + escala 100
+    // ============================================================
+    private fun drawObsidian(canvas: Canvas, w: Float, h: Float, t: Float) {
+        canvas.drawColor(Color.BLACK)
+        val pct = percent.coerceIn(0, 100)
+        val sx = w / 900f; val sy = h / 1950f
+
+        // Perímetro facetado (esquinas achaflanadas) en dos capas
+        fun facet(inset: Float, color: Int, width: Float, alpha: Int) {
+            val p = Path().apply {
+                val a = inset
+                moveTo((82 + a) * sx, (8 + a) * sy)
+                lineTo((818 - a) * sx, (8 + a) * sy)
+                lineTo((892 - a) * sx, (82 + a) * sy)
+                lineTo((892 - a) * sx, (1868 - a) * sy)
+                lineTo((818 - a) * sx, (1942 - a) * sy)
+                lineTo((82 + a) * sx, (1942 - a) * sy)
+                lineTo((8 + a) * sx, (1868 - a) * sy)
+                lineTo((8 + a) * sx, (82 + a) * sy)
+                close()
+            }
+            canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = width
+                this.color = color; this.alpha = alpha
+            })
+        }
+        facet(0f, 0xFF6B563C.toInt(), w * 0.010f, 220)
+        facet(13f, gold, w * 0.0022f, 120)
+
+        // Facetes de esquina (destellos tenues)
+        val corners = listOf(
+            floatArrayOf(8f, 82f, 82f, 8f, 105f, 24f, 30f, 105f),
+            floatArrayOf(818f, 8f, 892f, 82f, 870f, 105f, 795f, 24f),
+            floatArrayOf(892f, 1868f, 818f, 1942f, 795f, 1926f, 870f, 1845f),
+            floatArrayOf(82f, 1942f, 8f, 1868f, 30f, 1845f, 105f, 1926f)
+        )
+        corners.forEach { c ->
+            val p = Path().apply {
+                moveTo(c[0] * sx, c[1] * sy); lineTo(c[2] * sx, c[3] * sy)
+                lineTo(c[4] * sx, c[5] * sy); lineTo(c[6] * sx, c[7] * sy); close()
+            }
+            canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = gold; alpha = 42
+            })
+        }
+
+        // Ruta del perímetro (rounded-rect desde el centro superior)
+        val track = Path().apply {
+            moveTo(450f * sx, 20f * sy)
+            lineTo(736f * sx, 20f * sy)
+            arcTo(RectF(591f * sx, 20f * sy, 881f * sx, 310f * sy), 270f, 90f)
+            lineTo(881f * sx, 1785f * sy)
+            arcTo(RectF(591f * sx, 1640f * sy, 881f * sx, 1930f * sy), 0f, 90f)
+            lineTo(164f * sx, 1930f * sy)
+            arcTo(RectF(19f * sx, 1640f * sy, 309f * sx, 1930f * sy), 90f, 90f)
+            lineTo(19f * sx, 165f * sy)
+            arcTo(RectF(19f * sx, 20f * sy, 309f * sx, 310f * sy), 180f, 90f)
+            close()
+        }
+        canvas.drawPath(track, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = w * 0.007f; color = 0xFF2A2E30.toInt()
+        })
+
+        // Escala de 100 marcas alrededor del perímetro
+        val pm = android.graphics.PathMeasure(track, false)
+        val pos = FloatArray(2); val tan = FloatArray(2)
+        for (i in 0 until 100) {
+            if (!pm.getPosTan(pm.length * i / 100f, pos, tan)) continue
+            val major = i % 5 == 0
+            val len = w * (if (major) 0.016f else 0.008f)
+            canvas.drawLine(
+                pos[0] - tan[1] * len, pos[1] + tan[0] * len,
+                pos[0] + tan[1] * len, pos[1] - tan[0] * len,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    strokeWidth = w * (if (major) 0.0045f else 0.0022f)
+                    color = if (major) gold else 0xFF5C6A72.toInt()
+                    strokeCap = Paint.Cap.ROUND
+                }
+            )
+        }
+
+        // Progreso del perímetro (con glow)
+        val out = Path()
+        pm.getSegment(0f, pm.length * pct / 100f, out, true)
+        val prog = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
+            shader = LinearGradient(0f, 0f, w, h, gold, gold2, Shader.TileMode.CLAMP)
+        }
+        prog.strokeWidth = w * 0.016f; prog.alpha = 45
+        canvas.drawPath(out, prog)
+        prog.strokeWidth = w * 0.007f; prog.alpha = 255
+        canvas.drawPath(out, prog)
+
+        // Divisor cyan con glow entre % y CARGANDO
+        canvas.drawRoundRect(
+            292f * sx, 1081f * sy, 608f * sx, 1093f * sy, 6f * sx, 6f * sx,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = cyan; alpha = 60 }
+        )
+        canvas.drawRoundRect(
+            278f * sx, 1084f * sy, 622f * sx, 1090f * sy, 2f * sx, 2f * sx,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF8FE8FF.toInt(); alpha = 230 }
+        )
+    }
+
+    // ============================================================
+    // ELITE 02 · Hydro Chronograph — bisel circular con líquido
+    // ============================================================
+    private fun drawHydro(canvas: Canvas, w: Float, h: Float, t: Float) {
+        canvas.drawColor(Color.BLACK)
+        val pct = percent.coerceIn(0, 100)
+        val cx = w / 2f
+        val cy = h * 0.487f
+        val u = w / 900f
+
+        // Bisel circular multicapa (bronce)
+        fun ring(r: Float, sw: Float, color: Int, alpha: Int = 255, fill: Int = Color.TRANSPARENT) {
+            canvas.drawCircle(cx, cy, r * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = if (fill == Color.TRANSPARENT) Paint.Style.STROKE else Paint.Style.FILL
+                if (fill == Color.TRANSPARENT) { strokeWidth = sw * u } else { this.color = fill }
+                if (fill == Color.TRANSPARENT) { this.color = color; this.alpha = alpha }
+            })
+        }
+        ring(442f, 6f, 0xFF8A6A48.toInt())
+        ring(432f, 2f, gold, 140)
+        ring(425f, 10f, 0xFF7A5C3E.toInt())
+        ring(417f, 1f, 0xFF5C4A35.toInt(), 165)
+        ring(414f, 1f, 0xFF5C4A35.toInt(), 165)
+        ring(410f, 1f, 0xFF5C4A35.toInt(), 165)
+        ring(405f, 1f, 0xFF3F342A.toInt(), 165)
+        ring(400f, 2f, 0xFF312821.toInt(), 255, 0xFF040403.toInt())
+        ring(377f, 4f, 0xFF8A6A48.toInt(), 255, 0xFF060909.toInt())
+        ring(373f, 1f, 0xFF15191A.toInt())
+
+        // Líquido dentro de la lente (nivel en altura)
+        val lensR = 373f * u
+        canvas.save()
+        val clip = Path().apply { addCircle(cx, cy, lensR, Path.Direction.CW) }
+        canvas.clipPath(clip)
+        val surface = cy + lensR - 2 * lensR * pct / 100f
+        val body = Path()
+        body.moveTo(cx - lensR, surface)
+        var x = cx - lensR
+        while (x <= cx + lensR) {
+            body.lineTo(x, surface + wave(t, x - cx + lensR, 2 * lensR, 1.1f, h * 0.008f))
+            x += w / 32f
+        }
+        body.lineTo(cx + lensR, cy + lensR); body.lineTo(cx - lensR, cy + lensR); body.close()
+        canvas.drawPath(body, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, surface, 0f, cy + lensR, 0x802AA9B8.toInt(), 0xCC0B4F58.toInt(), Shader.TileMode.CLAMP)
+        })
+        // Cresta + ondas de reparto
+        for (k in 0..5) {
+            val yy = surface + (cy + lensR - surface) * k / 5f
+            val line = Path()
+            line.moveTo(cx - lensR, yy)
+            x = cx - lensR
+            while (x <= cx + lensR) {
+                line.lineTo(x, yy + wave(t + k * 0.9f, x - cx + lensR, 2 * lensR, 1.1f, h * 0.008f))
+                x += w / 30f
+            }
+            canvas.drawPath(line, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = if (k == 0) h * 0.004f else h * 0.0016f
+                color = if (k == 0) gold else cyan
+                alpha = if (k == 0) 235 else 60
+            })
+        }
+        // Burbujas
+        for (i in 0 until 12) {
+            val seed = i * 0.437f
+            val bx = cx + ((seed * 7f) % 1f - 0.5f) * lensR * 1.7f
+            val speed = h * (0.02f + (i % 4) * 0.008f)
+            val span = 2 * lensR
+            val by = cy + lensR - ((seed * 11f) % 1f) * span + (speed * t) % span
+            canvas.drawCircle(bx, by, w * (0.004f + (i % 3) * 0.002f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = w * 0.0018f
+                color = cyan; alpha = 128
+            })
+        }
+        canvas.restore()
+    }
+
+    // ============================================================
+    // ELITE 03 · Prismatic Reservoir — cápsula de vidrio + carriles
+    // ============================================================
+    private fun drawPrismatic(canvas: Canvas, w: Float, h: Float, t: Float) {
+        canvas.drawColor(Color.BLACK)
+        val pct = percent.coerceIn(0, 100)
+        val sx = w / 900f; val sy = h / 1950f
+
+        // Cápsula multicapa (bronce + grafito + lente)
+        fun capsule(inset: Float, stroke: Int, sw: Float, alpha: Int, fill: Int, radius: Float) {
+            val r = RectF(
+                (125 + inset) * sx, (167 + inset) * sy,
+                (775 - inset) * sx, (1763 - inset) * sy
+            )
+            canvas.drawRoundRect(r, radius * sx, radius * sy, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                if (fill != Color.TRANSPARENT) { this.color = fill } else { style = Paint.Style.STROKE }
+                if (fill == Color.TRANSPARENT) { strokeWidth = sw; this.color = stroke; this.alpha = alpha }
+            })
+        }
+        capsule(0f, 0xFF8A6A48.toInt(), 4f * sx, 255, 0xFF060707.toInt(), 325f)
+        capsule(8f, 0xFFB79A72.toInt(), 3f * sx, 180, Color.TRANSPARENT, 317f)
+        capsule(17f, 0xFF8A6A48.toInt(), 8f * sx, 255, 0xFF0C0E0F.toInt(), 308f)
+        capsule(26f, 0xFFB79A72.toInt(), 4f * sx, 150, 0xFF090A0B.toInt(), 299f)
+        capsule(36f, 0xFFB79A72.toInt(), 4f * sx, 130, 0xFF020607.toInt(), 289f)
+        capsule(41f, 0xFF171A1B.toInt(), 1f * sx, 255, 0xFF020607.toInt(), 284f)
+
+        // Carriles luminosos verticales
+        for (side in 0..1) {
+            val x = if (side == 0) 172f * sx else 728f * sx
+            canvas.drawLine(
+                x, 320f * sy, x, 1620f * sy,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    strokeWidth = w * 0.006f
+                    shader = LinearGradient(
+                        0f, 320f * sy, 0f, 1620f * sy,
+                        intArrayOf(Color.TRANSPARENT, gold, Color.TRANSPARENT),
+                        floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
+                    )
+                    alpha = 110
+                }
+            )
+        }
+
+        // Fluido interior (nivel en altura) + ondas + burbujas
+        val innerL = 166f * sx; val innerT = 213f * sy
+        val innerR = 734f * sx; val innerB = 1717f * sy
+        canvas.save()
+        val capsuleClip = Path().apply {
+            addRoundRect(RectF(innerL, innerT, innerR, innerB), 284f * sx, 284f * sy, Path.Direction.CW)
+        }
+        canvas.clipPath(capsuleClip)
+        val surface = innerB - (innerB - innerT) * pct / 100f
+        val body = Path()
+        body.moveTo(innerL, surface)
+        var x = innerL
+        while (x <= innerR) {
+            body.lineTo(x, surface + wave(t, x, w, 1.1f, h * 0.008f))
+            x += w / 32f
+        }
+        body.lineTo(innerR, innerB); body.lineTo(innerL, innerB); body.close()
+        canvas.drawPath(body, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(0f, surface, 0f, innerB, 0x802AA9B8.toInt(), 0xCC0B4F58.toInt(), Shader.TileMode.CLAMP)
+        })
+        for (k in 0..5) {
+            val yy = surface + (innerB - surface) * k / 5f
+            val line = Path()
+            line.moveTo(innerL, yy)
+            x = innerL
+            while (x <= innerR) {
+                line.lineTo(x, yy + wave(t + k * 0.9f, x, w, 1.1f, h * 0.008f))
+                x += w / 30f
+            }
+            canvas.drawPath(line, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = if (k == 0) h * 0.004f else h * 0.0016f
+                color = if (k == 0) gold else cyan
+                alpha = if (k == 0) 235 else 55
+            })
+        }
+        for (i in 0 until 14) {
+            val seed = i * 0.413f
+            val bx = innerL + ((seed * 7f) % 1f) * (innerR - innerL)
+            val speed = h * (0.02f + (i % 4) * 0.008f)
+            val span = innerB - innerT
+            val by = innerB - ((seed * 11f) % 1f) * span + (speed * t) % span
+            val r = w * (0.004f + (i % 3) * 0.0022f)
+            canvas.drawCircle(bx, by, r, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = r * 0.4f
+                color = cyan; alpha = 128
+            })
+        }
+        canvas.restore()
+    }
+
+    // ============================================================
+    // ELITE 04 · Magnetic Eclipse — anillo de 270° + filamentos
+    // ============================================================
+    private fun drawEclipse(canvas: Canvas, w: Float, h: Float, t: Float) {
+        canvas.drawColor(Color.BLACK)
+        val pct = percent.coerceIn(0, 100)
+        val cx = w / 2f
+        val cy = h * 0.474f
+        val u = w / 900f
+
+        // Filamentos de energía girando alrededor del anillo
+        for (i in 0 until 12) {
+            val p = Path()
+            for (k in 0..30) {
+                val f = k / 30f
+                val a = Math.toRadians((-110.0 + 360.0 * f) + i * 9.0 + t * 6.0)
+                val rr = (398f + 62f * sin(2.2f * f * Math.PI.toFloat() + i * 0.7f + t * 0.55f)) * u
+                val x = cx + rr * cos(a).toFloat()
+                val y = cy + rr * sin(a).toFloat()
+                if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
+            }
+            canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = w * 0.0016f
+                shader = LinearGradient(cx - w / 2f, cy - h / 2f, cx + w / 2f, cy + h / 2f, gold, gold2, Shader.TileMode.CLAMP)
+                alpha = 34 + (i % 3) * 14
+            })
+        }
+
+        // Anillos del eclipse
+        canvas.drawCircle(cx, cy, 421f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 1.6f * u; color = 0xFF8A6A48.toInt(); alpha = 180
+        })
+        canvas.drawCircle(cx, cy, 400f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 2f * u; color = gold; alpha = 150
+        })
+        canvas.drawCircle(cx, cy, 383f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL; color = 0xFF040505.toInt()
+        })
+        canvas.drawCircle(cx, cy, 383f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 4f * u; color = 0xFF3B3A33.toInt()
+        })
+        canvas.drawCircle(cx, cy, 374f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.FILL; color = Color.BLACK
+        })
+        canvas.drawCircle(cx, cy, 355f * u, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 2f * u; color = 0xFF262B2D.toInt()
+        })
+
+        // Anillo de progreso 270° (hueco inferior)
+        val oval = RectF(cx - 334f * u, cy - 334f * u, cx + 334f * u, cy + 334f * u)
+        canvas.drawArc(oval, 135f, 270f, false, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeWidth = 14f * u; color = 0xFF202324.toInt(); strokeCap = Paint.Cap.ROUND
+        })
+        val prog = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
+            shader = LinearGradient(cx - 334f * u, cy - 334f * u, cx + 334f * u, cy + 334f * u, gold, gold2, Shader.TileMode.CLAMP)
+        }
+        prog.strokeWidth = 26f * u; prog.alpha = 42
+        canvas.drawArc(oval, 135f, 270f * pct / 100f, false, prog)
+        prog.strokeWidth = 14f * u; prog.alpha = 255
+        canvas.drawArc(oval, 135f, 270f * pct / 100f, false, prog)
+
+        // Partículas doradas
+        for (i in 0 until 18) {
+            val seed = i * 0.377f
+            val a = (seed * 2 * Math.PI + t * 0.04).toFloat()
+            val rr = (330f + 110f * ((seed * 13f) % 1f)) * u
+            val alpha = (80 + 120 * sin(t * 1.7f + i * 1.1f)).toInt().coerceIn(25, 210)
+            canvas.drawCircle(cx + rr * cos(a), cy + rr * sin(a), w * 0.0028f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = gold; this.alpha = alpha
+            })
         }
     }
 }

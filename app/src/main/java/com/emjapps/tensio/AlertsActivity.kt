@@ -102,6 +102,10 @@ class AlertsActivity : Activity() {
                     "battery" -> R.string.style_battery
                     "metal" -> R.string.style_metal
                     "neon" -> R.string.style_neon
+                    "obsidian" -> R.string.style_obsidian
+                    "hydro" -> R.string.style_hydro
+                    "prismatic" -> R.string.style_prismatic
+                    "eclipse" -> R.string.style_eclipse
                     else -> R.string.style_fluid
                 }
             )
@@ -118,7 +122,11 @@ class AlertsActivity : Activity() {
                     PremiumPicker.Option("aurora", getString(R.string.style_aurora)),
                     PremiumPicker.Option("battery", getString(R.string.style_battery)),
                     PremiumPicker.Option("metal", getString(R.string.style_metal)),
-                    PremiumPicker.Option("neon", getString(R.string.style_neon))
+                    PremiumPicker.Option("neon", getString(R.string.style_neon)),
+                    PremiumPicker.Option("obsidian", getString(R.string.style_obsidian)),
+                    PremiumPicker.Option("hydro", getString(R.string.style_hydro)),
+                    PremiumPicker.Option("prismatic", getString(R.string.style_prismatic)),
+                    PremiumPicker.Option("eclipse", getString(R.string.style_eclipse))
                 ),
                 current
             ) { selected ->
