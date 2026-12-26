@@ -16,6 +16,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
 import android.os.SystemClock
 import android.view.SurfaceHolder
 import androidx.wear.watchface.ComplicationSlotsManager
@@ -148,6 +149,21 @@ object Kinetic {
     private fun eclipse(c: FaceStyle.Ctx, t: Float, idle: Float) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
+        // Banda de bronce bruñido (el anillo de la referencia)
+        val band = Path().apply { addCircle(c.cx, c.cy, c.px(196f), Path.Direction.CW) }
+        band.fillType = Path.FillType.EVEN_ODD
+        band.addPath(Path().apply { addCircle(c.cx, c.cy, c.px(152f), Path.Direction.CW) })
+        canvas.drawPath(band, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = SweepGradient(c.cx, c.cy,
+                intArrayOf(0xFFB0854E.toInt(), 0xFF4A3220.toInt(), 0xFFD8A868.toInt(), 0xFF3A2618.toInt(), 0xFFB0854E.toInt()),
+                floatArrayOf(0f, 0.25f, 0.55f, 0.8f, 1f))
+        })
+        // sombra del eclipse
+        canvas.drawPath(band, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = SweepGradient(c.cx, c.cy,
+                intArrayOf(0x00000000, 0x88000000.toInt(), 0x00000000),
+                floatArrayOf(0f, 0.42f, 0.75f))
+        })
         // Coronas rotatorias 17 s (arcos rotos finos, como la referencia)
         canvas.save()
         canvas.translate(c.cx, c.cy)
@@ -217,8 +233,10 @@ object Kinetic {
         body.lineTo(c.cx - clipR, c.cy + clipR)
         body.close()
         canvas.drawPath(body, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            shader = LinearGradient(0f, baseY - c.px(30f), 0f, c.cy + clipR, 0xFF1A2226.toInt(), DISC, Shader.TileMode.CLAMP)
+            shader = LinearGradient(0f, baseY - c.px(30f), 0f, c.cy + clipR, 0xFF0B1418.toInt(), DISC, Shader.TileMode.CLAMP)
         })
+        // filo brillante sobre el menisco (gloss del fluido negro)
+        canvas.drawPath(body, FaceStyle.strokePaint(c.px(1.2f), 0xFF9FD8E8.toInt(), Paint.Cap.ROUND, 140))
         // Reflejos curvos bajo el menisco
         for (k in 0 until 3) {
             val yy = baseY + c.px(34f + 30f * k)
@@ -291,7 +309,7 @@ object Kinetic {
                 if (k == 0) p.moveTo(x, y) else p.lineTo(x, y)
             }
             p.close()
-            canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.1f), if (i % 3 == 0) CYAN else CHAMP, alpha = 90))
+            canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.2f), if (i % 4 == 0) CYAN else CHAMP, alpha = 155))
         }
         // Trazas orbitales (9.2 s)
         for (i in 0 until 2) {
