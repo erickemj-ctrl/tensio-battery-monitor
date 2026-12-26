@@ -742,5 +742,89 @@
             <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_76" />
             <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_76" />
         </service>
+
+        <service
+            android:name=".PremiumDialFaceService"
+            android:exported="true"
+            android:label="TENSIO Original Dial"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_81" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_81" />
+        </service>
+
+        <service
+            android:name=".FluidCircleFaceService"
+            android:exported="true"
+            android:label="TENSIO Fluid Circle"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_82" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_82" />
+        </service>
+
+        <service
+            android:name=".PremiumCapsuleFaceService"
+            android:exported="true"
+            android:label="TENSIO Original Capsule"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_83" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_83" />
+        </service>
+
+        <service
+            android:name=".NeonSegmentsFaceService"
+            android:exported="true"
+            android:label="TENSIO Neon Segments"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_84" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_84" />
+        </service>
+
+        <service
+            android:name=".AmoledMinimalFaceService"
+            android:exported="true"
+            android:label="TENSIO AMOLED Minimal"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_85" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_85" />
+        </service>
+
+        <service
+            android:name=".DataPanelFaceService"
+            android:exported="true"
+            android:label="TENSIO Data Panel"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+                <category android:name="com.google.android.wearable.watchface.category.WATCH_FACE" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/watchface" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview" android:resource="@drawable/preview_86" />
+            <meta-data android:name="com.google.android.wearable.watchface.preview_circular" android:resource="@drawable/preview_86" />
+        </service>
     </application>
 </manifest>

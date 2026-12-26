@@ -71,6 +71,19 @@ class FacesPreviewActivity : Activity() {
                 bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
+        // Premium original (6)
+        val premiumNames = listOf("pr_01_dial", "pr_02_fluid_circle", "pr_03_capsule", "pr_04_neon_segments", "pr_05_amoled_minimal", "pr_06_data_panel")
+        for ((idx, name) in premiumNames.withIndex()) {
+            val bmp = Bitmap.createBitmap(450, 450, Bitmap.Config.ARGB_8888)
+            Premium.ctxRef = this.applicationContext
+            Premium.draw(
+                this, FaceStyle.Ctx(Canvas(bmp), Rect(0, 0, 450, 450), ZonedDateTime.now()),
+                idx, sample, aod = false, t = 3.5f
+            )
+            File(outDir, "$name.png").outputStream().use {
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        }
         finish()
     }
 }

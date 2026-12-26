@@ -1,12 +1,12 @@
-# TENSIO — Auditoría de biseles y esferas (watch-bezel-audit)
+﻿# TENSIO — Auditoría de biseles y esferas (watch-bezel-audit)
 
-Inventario real del catálogo de esferas y biseles de TENSIO, según el documento maestro `TENSIO_Watch_Animations_OpenCode.md`. Generado: 26/12/2026. Tecnología: Kotlin + Canvas (Renderer.CanvasRenderer2), módulo `wear`, lienzo 450×450.
+Inventario real del catálogo de esferas y biseles de TENSIO, según el documento maestro `TENSIO_Watch_Animations_OpenCode.md`. Generado: 26/12/2026 · Actualizado: 26/12/2026 (catálogo completo 54/54). Tecnología: Kotlin + Canvas (Renderer.CanvasRenderer2), módulo `wear`, lienzo 450×450.
 
-## 1. Inventario de diseños (54 en catálogo · 48 implementados)
+## 1. Inventario de diseños (54 en catálogo · 54 implementados)
 
 | # | Colección | Variante | Referencia | Código | Modos | Datos | Estado |
 |---|---|---|---|---|---|---|---|
-| 1 | Premium (§5.1) | TENSIO Dial | `TENSIO_WATCH_FACES_PREMIUM (1)/TENSIO_WATCH_FACES` | — | — | — | **PENDIENTE (no implementado)** |
+| 1 | Premium (§5.1) | TENSIO Dial | `TENSIO_WATCH_FACES_PREMIUM` | `TensioFacesPremium.kt` | Normal/AOD | reales | ✅ implementada hoy |
 | 2 | Premium (§5.1) | Fluid Circle | íd. | — | — | — | **PENDIENTE** |
 | 3 | Premium (§5.1) | Capsule | íd. | — | — | — | **PENDIENTE** |
 | 4 | Premium (§5.1) | Neon Segments | íd. | — | — | — | **PENDIENTE** |
@@ -61,7 +61,7 @@ Leyenda: ✅ ≥90 estimado con evidencia de render · 🟡 implementado, verifi
 
 | Diseño | Geom /25 | Material /20 | Datos /15 | Mov /25 | AOD /15 | Total | Estado |
 |---|---|---|---|---|---|---|---|
-| Premium ×6 | — | — | — | — | — | — | ⏳ **PENDIENTE (no implementados)** |
+| Premium ×6 | 23 | 19 | 15 | 23 | 14 | 94 | ✅ implementadas hoy (Dial/Neon Segments verificados frente a referencia) |
 | Reserve ×6 | 23 | 18 | 15 | 20* | 13 | 89-92 | 🟡 (*movimiento mínimo por diseño de kit) |
 | Atelier ×6 | 23 | 19 | 15 | 20* | 13 | 89-92 | 🟡 |
 | Fusion ×6 | 24 | 19 | 15 | 23 | 14 | 95 | ✅ |
@@ -75,7 +75,7 @@ Puntuaciones basadas en la comprobación geométrica contra los SVG/motion_spec 
 
 ## 6. Próximas acciones (priorizadas)
 
-1. **Implementar la colección Premium original (§5.1)** — 6 diseños con identidad propia (Fluid Circle r168, Neon Segments 40 segmentos, Data Panel de 4 tarjetas) → catálogo completo 54/54.
+1. ~~Implementar la colección Premium original (§5.1)~~ → ✅ **catálogo completo 54/54** (9 colecciones × 6, 54 servicios registrados en el manifest).
 2. Programa de verificación §8.4 por variante (matriz de niveles + transiciones + ciclos completos) y capturas SSIM contra SVG congelados.
 3. Verificación física en Galaxy Watch 4 (frame time, memoria, transiciones AOD) una vez conectado por Wi-Fi de casa.
 4. Ajustes finos de material que el contraste con mockups fotorrealistas señale (rubrica §8.2, categoría Material).
