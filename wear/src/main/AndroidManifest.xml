@@ -6,6 +6,9 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Encendido de pantalla con full-screen intent al llegar una alerta -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+
     <application
         android:allowBackup="true"
         android:icon="@drawable/preview_01"
