@@ -184,11 +184,11 @@ object Premium {
                     flow.moveTo(c.cx - clipR, surfaceY - c.px(k))
                     x = c.cx - clipR
                     while (x <= c.cx + clipR) {
-                        flow.lineTo(x, surfaceY - c.px(k) + twoWaves(x, 2 * clipR, t + off, c.px(7f)))
+                        flow.lineTo(x, surfaceY - c.px(k) + twoWaves(x, 2 * clipR, t + off, c.px(9f)))
                         x += clipR / 16f
                     }
                     canvas.drawPath(flow, FaceStyle.strokePaint(
-                        c.px(1.1f), FaceStyle.CYAN, Paint.Cap.ROUND, if (k < 20f) 130 else 85))
+                        c.px(1.1f), FaceStyle.CYAN, Paint.Cap.ROUND, if (k < 20f) 185 else 125))
                 }
                 // velo para legibilidad de hora/etiquetas
                 canvas.drawRect(c.cx - clipR, c.Y(180f), c.cx + clipR, c.Y(330f),
