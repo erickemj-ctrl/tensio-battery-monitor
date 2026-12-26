@@ -106,6 +106,10 @@ class WatchActivity : Activity() {
         }
         val out = findViewById<TextView>(R.id.tv_conn_result)
 
+        // recordar la última configuración del reloj (un solo toque la próxima vez)
+        findViewById<EditText>(R.id.et_host).setText(Prefs.get(this).getString(Prefs.WATCH_HOST, "") ?: "")
+        findViewById<EditText>(R.id.et_pair).setText(Prefs.get(this).getString(Prefs.WATCH_PAIR, "") ?: "")
+
         if (!WatchInstaller.supportsAdb()) {
             findViewById<View>(R.id.btn_pair).visibility = View.GONE
             findViewById<View>(R.id.btn_install).visibility = View.GONE
@@ -157,6 +161,7 @@ class WatchActivity : Activity() {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
             }
+            Prefs.get(this).edit().putString(Prefs.WATCH_PAIR, findViewById<EditText>(R.id.et_pair).text.toString().trim()).apply()
             out.text = getString(R.string.watch_install_running)
             Thread {
                 val res = WatchInstaller.runAdb(this, listOf("pair", raw[0], raw[1]))
@@ -164,17 +169,29 @@ class WatchActivity : Activity() {
             }.start()
         }
 
-        // Conectar e instalar en el reloj (adb connect + adb install)
+        // Parear (si hay código) + conectar + instalar: todo en UN toque
         findViewById<View>(R.id.btn_install).setOnClickListener {
             val host = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val pairRaw = findViewById<EditText>(R.id.et_pair).text.toString().trim()
             if (host.isEmpty()) {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
             }
+            // recordar para la próxima instalación (un solo toque)
+            Prefs.get(this).edit()
+                .putString(Prefs.WATCH_HOST, host)
+                .putString(Prefs.WATCH_PAIR, pairRaw)
+                .apply()
             out.text = getString(R.string.watch_install_running)
             Thread {
-                val apk = WatchInstaller.extractWearApk(this)
                 val log = StringBuilder()
+                val pair = pairRaw.split(Regex("\\s+"))
+                if (pair.size >= 2) {
+                    // 1) pareo: adb pair IP:puerto CÓDIGO (puerto de ASOCIAR)
+                    log.append(WatchInstaller.runAdb(this, listOf("pair", pair[0], pair[1]))).append("\n")
+                }
+                // 2) conexión + instalación (puerto de CONEXIÓN, puede diferir)
+                val apk = WatchInstaller.extractWearApk(this)
                 log.append(WatchInstaller.runAdb(this, listOf("connect", host))).append("\n")
                 if (apk != null) {
                     val args = listOf("-s", host, "install", "-r", apk.absolutePath)
