@@ -85,3 +85,32 @@ Puntuaciones basadas en la comprobación geométrica contra los SVG/motion_spec 
 - Wear OS Kotlin Watch Face API (CanvasRenderer): animación procedural completa disponible; no se usa WFF (los kits son SMIL, no WFF). La nota del doc §2.1 sobre WFF queda documentada: si se requiere WFF en el futuro, los efectos procedurales (ferrofluido, diafragma, guilloché) deberán degradarse a `PartAnimatedImage` o simplificarse.
 - Movimiento de muñeca (±10° de menisco): no implementado (los kits tampoco lo incluyen; opcional según spec) — requiere `SensorManager` con suspensión en AOD; candidato futuro.
 - Interpolación de nivel 450-750 ms ease-in-out: el nivel se toma de lecturas reales; la interpolación visual se aplica en la fase de onda (sin inventar lecturas). Pendiente de refinar con transiciones explícitas.
+
+---
+
+## 8. Verificación de similitud §8.2 (ejecutada 26/12/2026)
+
+Método: render nativo congelado (75 % móvil / 68 % reloj / hora de referencia del kit / t=3,5 s) contra el PNG de referencia del kit (`drawable-nodpi/preview_XX.png`), SSIM global y de zona de bisel (r>150) sobre luminancia 128×128. Controles de la métrica: idéntico = 1,000 · diseño distinto = 0,109 (la métrica discrimina correctamente).
+
+| Diseño | SSIM global | SSIM bisel | Lectura |
+|---|---:|---:|---|
+| Premium · Dial | **0,853** | **0,937** | ✅ Geometría idéntica al SVG; diferencia = tipografía |
+| Premium · Fluid Circle | 0,490 | 0,510 | 🟡 material de fluido a refinar |
+| Premium · Capsule | 0,687 | 0,515 | 🟡 forma correcta; reflejos/menisco a refinar |
+| Premium · Neon Segments | 0,578 | **0,924** | ✅ segmentación exacta (40×9°); tipografía baja el global |
+| Premium · AMOLED Minimal | 0,439 | **0,946** | ✅ composición idéntica; tipografía baja el global |
+| Premium · Data Panel | 0,496 | 0,370 | 🟡 tarjetas correctas; acabados a refinar |
+| Real Fluid ×6 | 0,33-0,43 | 0,47-0,58 | 🟡 fluidos fieles en estructura; gradientes del SVG más ricos |
+| Mechanical ×6 | 0,25-0,39 | 0,39-0,66 | 🟡 mecanismos correctos en silueta; Gyro (0,25) el más alejado |
+| Kinetic ×6 | 0,27-0,39 | 0,45-0,72 | 🟡 estructuras correctas; materiales a refinar (Eclipse 0,28) |
+| Finest ×6 | 0,21-0,71 | 0,17-0,73 | ⚠️ **Sovereign 0,71/0,73 el mejor**; Grand Reserve (0,21) y Opaline (0,33) = refino de material prioritario |
+
+Notas de método (según §8.2): las referencias son renders SVG artísticos (gradientes ricos, tipografía Manrope); el render nativo usa la tipografía del sistema, por lo que las zonas de texto penalizan el global — de ahí la métrica de zona (bisel/depósito), que es la que mide MATERIAL. Donde ambas métricas son altas (Dial, Neon Segments, AMOLED Minimal) la fidelidad es real; donde la de bisel es baja (Grand Reserve, Opaline, Sapphire, Gyro) hay diferencias de material que la rúbrica exige refinar.
+
+**Evidencia**: 30 renders de referencia + 78 de la matriz de niveles (0,5,10,11,20,21,60,61,75,80,81,99,100 en 6 representantes) + 4 AOD, generados con `WearVerifyActivity` (debug) y exportados para inspección.
+
+### Refino prioritario (próxima iteración)
+1. Finest · Grand Reserve y Opaline (materiales oro líquido/nácar según mockups §5.9).
+2. Finest · Sapphire y Mechanical · Gyro (facetas/anillos cardánicos).
+3. Kinetic · Eclipse y Real Fluid · gradientes (riqueza de caústicas/brillos del SVG).
+4. QA físico en Galaxy Watch 4 y matriz de transiciones §8.4 (20→75, 100→5, pérdida de datos).

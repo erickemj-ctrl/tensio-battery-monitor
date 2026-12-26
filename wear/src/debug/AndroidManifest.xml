@@ -10,5 +10,9 @@
             android:name=".FacesPreviewActivity"
             android:exported="true"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".WearVerifyActivity"
+            android:exported="true"
+            android:screenOrientation="portrait" />
     </application>
 </manifest>
