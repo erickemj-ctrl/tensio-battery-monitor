@@ -118,7 +118,19 @@ class WatchActivity : Activity() {
         }
         findViewById<EditText>(R.id.et_host).setText(savedIp)
         findViewById<EditText>(R.id.et_port).setText(savedPort)
-        findViewById<EditText>(R.id.et_pair).setText(sp.getString(Prefs.WATCH_PAIR, "") ?: "")
+        // pareo: la MISMA IP persistida + su propio puerto + código
+        var pairPort = sp.getString(Prefs.WATCH_PAIR_PORT, "") ?: ""
+        var pairCode = sp.getString(Prefs.WATCH_PAIR_CODE, "") ?: ""
+        if (pairPort.isEmpty() && pairCode.isEmpty()) {
+            // migración del formato antiguo "IP:puerto CODIGO"
+            val legacy = (sp.getString(Prefs.WATCH_PAIR, "") ?: "").trim().split(Regex("\\s+"))
+            if (legacy.size >= 2) {
+                pairPort = legacy[0].substringAfter(":", "")
+                pairCode = legacy[1]
+            }
+        }
+        findViewById<EditText>(R.id.et_pair_port).setText(pairPort)
+        findViewById<EditText>(R.id.et_pair_code).setText(pairCode)
 
         if (!WatchInstaller.supportsAdb()) {
             findViewById<View>(R.id.btn_pair).visibility = View.GONE
@@ -164,15 +176,21 @@ class WatchActivity : Activity() {
 
         // Parear con el reloj (adb pair IP:puerto CÓDIGO)
         findViewById<View>(R.id.btn_pair).setOnClickListener {
-            val raw = findViewById<EditText>(R.id.et_pair).text.toString().trim().split(Regex("\\s+"))
-            if (raw.size < 2) {
+            val ip = findViewById<EditText>(R.id.et_host).text.toString().trim()
+            val pairPort = findViewById<EditText>(R.id.et_pair_port).text.toString().trim()
+            val code = findViewById<EditText>(R.id.et_pair_code).text.toString().trim()
+            if (ip.isEmpty() || pairPort.isEmpty() || code.isEmpty()) {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
             }
-            Prefs.get(this).edit().putString(Prefs.WATCH_PAIR, findViewById<EditText>(R.id.et_pair).text.toString().trim()).apply()
+            Prefs.get(this).edit()
+                .putString(Prefs.WATCH_HOST, ip)
+                .putString(Prefs.WATCH_PAIR_PORT, pairPort)
+                .putString(Prefs.WATCH_PAIR_CODE, code)
+                .apply()
             out.text = getString(R.string.watch_install_running)
             Thread {
-                val res = WatchInstaller.runAdb(this, listOf("pair", raw[0], raw[1]))
+                val res = WatchInstaller.runAdb(this, listOf("pair", "$ip:$pairPort", code))
                 runOnUiThread { out.text = res }
             }.start()
         }
@@ -181,25 +199,26 @@ class WatchActivity : Activity() {
         findViewById<View>(R.id.btn_install).setOnClickListener {
             val ip = findViewById<EditText>(R.id.et_host).text.toString().trim()
             val port = findViewById<EditText>(R.id.et_port).text.toString().trim()
-            val pairRaw = findViewById<EditText>(R.id.et_pair).text.toString().trim()
+            val pairPort = findViewById<EditText>(R.id.et_pair_port).text.toString().trim()
+            val code = findViewById<EditText>(R.id.et_pair_code).text.toString().trim()
             if (ip.isEmpty() || port.isEmpty()) {
                 out.text = getString(R.string.watch_conn_bad_format)
                 return@setOnClickListener
             }
             val host = "$ip:$port"
-            // recordar IP (fija) + puerto (cambia por sesión) + pareo
+            // recordar IP (compartida y fija) + puertos + código
             Prefs.get(this).edit()
                 .putString(Prefs.WATCH_HOST, ip)
                 .putString(Prefs.WATCH_PORT, port)
-                .putString(Prefs.WATCH_PAIR, pairRaw)
+                .putString(Prefs.WATCH_PAIR_PORT, pairPort)
+                .putString(Prefs.WATCH_PAIR_CODE, code)
                 .apply()
             out.text = getString(R.string.watch_install_running)
             Thread {
                 val log = StringBuilder()
-                val pair = pairRaw.split(Regex("\\s+"))
-                if (pair.size >= 2) {
-                    // 1) pareo: adb pair IP:puerto CÓDIGO (puerto de ASOCIAR)
-                    log.append(WatchInstaller.runAdb(this, listOf("pair", pair[0], pair[1]))).append("\n")
+                if (pairPort.isNotEmpty() && code.isNotEmpty()) {
+                    // 1) pareo: adb pair IP:puerto CODIGO (puerto de ASOCIAR)
+                    log.append(WatchInstaller.runAdb(this, listOf("pair", "$ip:$pairPort", code))).append("\n")
                 }
                 // 2) conexión + instalación (puerto de CONEXIÓN, puede diferir)
                 val apk = WatchInstaller.extractWearApk(this)

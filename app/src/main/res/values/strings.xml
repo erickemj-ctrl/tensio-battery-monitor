@@ -332,7 +332,7 @@
     <string name="watch_sync_now">Sincronizar ahora</string>
     <string name="watch_sync_ok">Batería enviada al reloj</string>
     <string name="watch_install_title">INSTALAR LA ESFERA EN EL RELOJ</string>
-    <string name="watch_install_guide">1. Prepara la red (importante): la forma más fácil es activar el punto de acceso (hotspot) de tu móvil y conectar el reloj a esa red. También sirve cualquier Wi-Fi donde móvil y reloj estén en la misma red directa (sin «aislamiento de dispositivos»).\n2. En el reloj: Ajustes → Acerca del reloj → Información de software → toca 5 veces «Versión de software» para activar las opciones de desarrollador.\n3. En el reloj: Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi».\n4. Escribe arriba la IP:puerto que muestra «Depuración por Wi-Fi» y pulsa «Probar conexión con el reloj».\n5. Si el reloj ofrece «Asociar dispositivos», escribe esos datos en el campo de pareo y pulsa «Parear con el reloj» (solo la primera vez).\n6. Pulsa «Instalar en el reloj ⌚» y acepta el aviso del reloj si aparece. Si había una versión anterior con otra firma, la app la sustituye automáticamente.\n7. Elige tu esfera TENSIO en el reloj. Cuando quieras, puedes volver a desactivar la depuración.</string>
+    <string name="watch_install_guide">1. Prepara la red (importante): la forma más fácil es activar el punto de acceso (hotspot) de tu móvil y conectar el reloj a esa red. También sirve cualquier Wi-Fi donde móvil y reloj estén en la misma red directa (sin «aislamiento de dispositivos»).\n2. En el reloj: Ajustes → Acerca del reloj → Información de software → toca 5 veces «Versión de software» para activar las opciones de desarrollador.\n3. En el reloj: Ajustes → Depuración → activa «Depuración ADB» y «Depuración por Wi-Fi».\n4. Escribe arriba la IP:puerto que muestra «Depuración por Wi-Fi» y pulsa «Probar conexión con el reloj».\n5. Si el reloj ofrece «Asociar dispositivos», escribe el PUERTO DE PAREO y el CÓDIGO en esos campos (la IP es la misma de arriba) y pulsa «Parear e instalar en el reloj» (solo la primera vez).\n6. Pulsa «Instalar en el reloj ⌚» y acepta el aviso del reloj si aparece. Si había una versión anterior con otra firma, la app la sustituye automáticamente.\n7. Elige tu esfera TENSIO en el reloj. Cuando quieras, puedes volver a desactivar la depuración.</string>
     <string name="watch_note">La sincronización usa la conexión local Bluetooth/Wi-Fi entre tus dispositivos. La app no usa Internet.</string>
 
     <!-- Instalador del reloj (Fase A) -->
@@ -351,7 +351,8 @@
     <string name="watch_conn_ok">✓ Conexión posible con el reloj</string>
     <string name="watch_conn_fail">✗ Sin conexión. Revisa la IP:puerto y que móvil y reloj estén en la misma red</string>
     <string name="watch_conn_bad_format">Escribe la IP:puerto tal como la muestra el reloj (ej. 192.168.1.41:43941)</string>
-    <string name="watch_pair_hint">Pareo: IP:puerto + código de 6 dígitos (Asociar dispositivos)</string>
+    <string name="watch_pair_port_hint">Puerto de pareo</string>
+    <string name="watch_pair_code_hint">Código (6 dígitos)</string>
     <string name="watch_pair_btn">Solo parear</string>
     <string name="watch_install_btn">Parear e instalar en el reloj ⌚</string>
     <string name="watch_install_running">Trabajando…</string>
