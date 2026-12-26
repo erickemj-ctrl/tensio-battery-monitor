@@ -1,0 +1,99 @@
+{
+  "brand": "TENSIO Real Fluid",
+  "target": "Galaxy Watch 4 / round Wear OS",
+  "canvas": [
+    450,
+    450
+  ],
+  "display_center": [
+    225,
+    225
+  ],
+  "fluid_clip_radius": 200,
+  "level_sample": 75,
+  "level_formula": "y=425-4*level; fluid fill measured by vertical height, not circle area",
+  "charging_sample": true,
+  "colors": {
+    "AMOLED": "#000000",
+    "champagne": "#F2CA81",
+    "copper": "#E79B77",
+    "critical": "#FF5C68",
+    "low": "#FFB547",
+    "medium": "#FF6B00",
+    "advanced": "#29B6D8",
+    "healthy_soft": "#42D66B"
+  },
+  "variants": [
+    {
+      "id": "01_aqua_vault",
+      "name": "Aqua Vault",
+      "material": "Vidrio azul profundo · caústicas y burbujas",
+      "loop_seconds": "#F2CA81",
+      "base": "#29B6D8",
+      "highlight": "#65D4E3",
+      "accent": "#082F40"
+    },
+    {
+      "id": "02_blackwater",
+      "name": "Blackwater",
+      "material": "Fluido obsidiana · luz cian en la superficie",
+      "loop_seconds": "#E79B77",
+      "base": "#16758A",
+      "highlight": "#29B6D8",
+      "accent": "#071419"
+    },
+    {
+      "id": "03_mercury",
+      "name": "Mercury",
+      "material": "Champagne líquido · reflejos metálicos",
+      "loop_seconds": "#E79B77",
+      "base": "#C79456",
+      "highlight": "#F2CA81",
+      "accent": "#2E1D12"
+    },
+    {
+      "id": "04_vortex",
+      "name": "Vortex",
+      "material": "Corrientes sumergidas · circulación lenta",
+      "loop_seconds": "#F2CA81",
+      "base": "#176C95",
+      "highlight": "#29B6D8",
+      "accent": "#071F32"
+    },
+    {
+      "id": "05_prism",
+      "name": "Prism",
+      "material": "Doble densidad · oro y cian refractado",
+      "loop_seconds": "#E79B77",
+      "base": "#238A9D",
+      "highlight": "#F2CA81",
+      "accent": "#0C2633"
+    },
+    {
+      "id": "06_tidal",
+      "name": "Tidal",
+      "material": "Oleaje de doble capa · movimiento orgánico",
+      "loop_seconds": "#F2CA81",
+      "base": "#2589AF",
+      "highlight": "#65DBE2",
+      "accent": "#082637"
+    }
+  ],
+  "layers": {
+    "static": "no animations",
+    "idle": "slow wave motion, static bubbles",
+    "charging": "waves, rising bubbles, subtle perimeter sweep"
+  },
+  "charging_light_seconds": 6,
+  "idle_duration_multiplier": 1.7,
+  "level_arc_radius": 206.3,
+  "angle_formula": "3.6 * level",
+  "safe_text_box": [
+    85,
+    55,
+    280,
+    345
+  ],
+  "aod": "black background, fixed hour, level and watch battery, no moving elements",
+  "note": "SVGs are design previews at 75% and not Android/WFF runtime resources. Native implementation must supply live levels and time."
+}

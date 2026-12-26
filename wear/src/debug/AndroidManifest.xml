@@ -6,5 +6,9 @@
             android:name=".AlertsPreviewActivity"
             android:exported="true"
             android:screenOrientation="portrait" />
+        <activity
+            android:name=".FacesPreviewActivity"
+            android:exported="true"
+            android:screenOrientation="portrait" />
     </application>
 </manifest>

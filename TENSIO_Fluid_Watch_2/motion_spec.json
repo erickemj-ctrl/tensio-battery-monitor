@@ -1,0 +1,79 @@
+{
+  "name": "TENSIO Fluid Watch II",
+  "canvas": [
+    450,
+    450
+  ],
+  "center": [
+    225,
+    225
+  ],
+  "bezel_r": 224,
+  "liquid_clip_r": 200,
+  "progress_arc_r": 206,
+  "sample_phone_percent": 75,
+  "sample_watch_percent": 68,
+  "level_height_formula": "425 - 4*level",
+  "progress_angle_formula": "3.6*level",
+  "modes": [
+    "charging",
+    "idle",
+    "static",
+    "aod"
+  ],
+  "motion": {
+    "turbine": {
+      "rotation_s": 9,
+      "idle_multiplier": 2.4
+    },
+    "piston": {
+      "travel_px": [
+        -27,
+        27
+      ],
+      "period_s": 5.6,
+      "idle_multiplier": 1.8
+    },
+    "gyro": {
+      "amplitude_degrees": [
+        10,
+        20,
+        31
+      ],
+      "periods_s": [
+        9.8,
+        11.8,
+        13.8
+      ],
+      "idle_multiplier": 1.8
+    },
+    "gearflow": {
+      "teeth": [
+        24,
+        15,
+        12
+      ],
+      "periods_s": [
+        12,
+        7.5,
+        6
+      ],
+      "idle_multiplier": 2.4
+    },
+    "reactor": {
+      "cells": 16,
+      "period_s": 3.2,
+      "phase_offset_s": 0.2,
+      "idle": "off"
+    },
+    "helix": {
+      "pitch_px": 23,
+      "period_s": 3.6,
+      "idle_multiplier": 2.4
+    }
+  },
+  "charging_sweep_s": 7,
+  "reduced_motion": "static",
+  "aod": "all motion disabled",
+  "note": "Visual prototype only; live data, orientation and native rendering are integration work."
+}
