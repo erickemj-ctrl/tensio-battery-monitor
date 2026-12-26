@@ -32,7 +32,7 @@ object Kinetic {
     private val COPPER = 0xFFE79B77.toInt()
     private val CHAMP = 0xFFF2CA81.toInt()
     private val CYAN = 0xFF29B6D8.toInt()
-    private val DISC = 0xFF04070A.toInt()
+    private val DISC = 0xFF000000.toInt()
 
     /** Dibuja la esfera. variant: 0=Eclipse 1=Ferro 2=Ripple 3=Iris 4=Flux 5=Gravity. */
     fun draw(

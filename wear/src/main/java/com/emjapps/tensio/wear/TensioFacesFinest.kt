@@ -35,7 +35,7 @@ object Finest {
     private val CHAMP = 0xFFF2CA81.toInt()
     private val COPPER = 0xFFE79B77.toInt()
     private val CYAN = 0xFF29B6D8.toInt()
-    private val DISC = 0xFF040506.toInt()
+    private val DISC = 0xFF000000.toInt()
 
     /** variant: 0=Sovereign 1=Noir 2=Sapphire 3=Platine 4=Opaline 5=GrandReserve */
     fun draw(context: Context, c: FaceStyle.Ctx, variant: Int, data: FluidData, aod: Boolean, t: Float) {
@@ -172,7 +172,7 @@ object Finest {
     private fun noir(c: FaceStyle.Ctx, t: Float, idle: Float) {
         val canvas = c.canvas
         val ts = t * SPEED / idle
-        canvas.drawCircle(c.cx, c.cy, c.px(196f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF070809.toInt() })
+        canvas.drawCircle(c.cx, c.cy, c.px(196f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xFF000000.toInt() })
         // Guilloché: 60 contornos finos (roseta) girando 48 s
         canvas.save()
         canvas.translate(c.cx, c.cy)
@@ -420,7 +420,7 @@ object Finest {
         val ts = t * SPEED / idle
 
         // Cámara de oro líquido r200 (nivel por altura, como la referencia)
-        liquidChamber(c, level, ts, c.px(6f), 0xFFB07A34.toInt(), 0xFFFFE0B0.toInt(), clipR = 200f)
+        liquidChamber(c, level, ts, c.px(6f), 0xFF8A5E2C.toInt(), 0xFFE8C898.toInt(), clipR = 200f)
         // Franjas de seda dentro del líquido (oleaje viscoso 11.2 s)
         if (level > 0) {
             canvas.save()

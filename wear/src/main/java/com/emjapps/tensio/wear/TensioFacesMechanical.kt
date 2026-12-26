@@ -9,11 +9,13 @@ package com.emjapps.tensio.wear
 
 import android.content.Context
 import android.graphics.Canvas
+import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
 import android.os.SystemClock
 import android.view.SurfaceHolder
 import androidx.wear.watchface.ComplicationSlotsManager
@@ -36,7 +38,11 @@ object Mechanisms {
         val period = if (charging) 4.5f else 4.5f * 2.4f
         val cx = c.X(225f); val cy = c.Y(277f)
         val r = c.px(121f)
-        canvas.drawCircle(cx, cy, r, FaceStyle.fillPaint(CHAMBER))
+        // Cámara con profundidad (borde en sombra, fondo cálido)
+        canvas.drawCircle(cx, cy, r, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(cx, cy, r,
+                0xFF12191D.toInt(), 0xFF04070A.toInt(), Shader.TileMode.CLAMP)
+        })
         canvas.drawCircle(cx, cy, r, FaceStyle.strokePaint(c.px(1.6f), GOLD, alpha = 170))
         canvas.drawCircle(cx, cy, r * 0.93f, FaceStyle.strokePaint(c.px(0.8f), GOLD, alpha = 70))
         val ang = 360f * (t % period) / period
@@ -52,12 +58,20 @@ object Mechanisms {
                 cubicTo(c.px(88f), c.px(28f), c.px(36f), c.px(30f), 0f, 0f)
                 close()
             }
-            canvas.drawPath(p, FaceStyle.fillPaint(0xFF0A1014.toInt()))
+            canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = LinearGradient(0f, 0f, c.px(106f), -c.px(8f),
+                    intArrayOf(0xFF8A6538.toInt(), 0xFFB0854E.toInt(), 0xFF241811.toInt()),
+                    floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+            })
             canvas.drawPath(p, FaceStyle.strokePaint(c.px(1.5f), GOLD_HI, alpha = 225))
             canvas.restore()
         }
         canvas.restore()
-        canvas.drawCircle(cx, cy, c.px(18f), FaceStyle.fillPaint(0xFF141719.toInt()))
+        // buje con volumen
+        canvas.drawCircle(cx, cy, c.px(18f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(cx - c.px(5f), cy - c.px(5f), c.px(22f),
+                0xFF8A6A42.toInt(), 0xFF141719.toInt(), Shader.TileMode.CLAMP)
+        })
         canvas.drawCircle(cx, cy, c.px(18f), FaceStyle.strokePaint(c.px(1.4f), GOLD_HI, alpha = 200))
     }
 
@@ -70,10 +84,14 @@ object Mechanisms {
             val cx = if (side == 0) c.X(83f) else c.X(367f)
             val cy = c.Y(240f)
             val d = if (side == 0) off else -off
-            // cilindro (cámara y139-341)
+            // cilindro (cámara y139-341) con sombreado cilíndrico
             canvas.drawRoundRect(
                 cx - c.px(15f), c.Y(139f), cx + c.px(15f), c.Y(341f),
-                c.px(7f), c.px(7f), FaceStyle.fillPaint(CHAMBER)
+                c.px(7f), c.px(7f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    shader = LinearGradient(cx - c.px(15f), 0f, cx + c.px(15f), 0f,
+                        intArrayOf(0xFF050A0D.toInt(), 0xFF1B2E36.toInt(), 0xFF050A0D.toInt()),
+                        floatArrayOf(0f, 0.42f, 1f), Shader.TileMode.CLAMP)
+                }
             )
             canvas.drawRoundRect(
                 cx - c.px(15f), c.Y(139f), cx + c.px(15f), c.Y(341f),
@@ -81,10 +99,15 @@ object Mechanisms {
             )
             // vástago + cabeza del pistón (dentro de la guía)
             canvas.drawLine(cx, c.Y(139f), cx, cy + d,
-                FaceStyle.strokePaint(c.px(4f), GOLD, Paint.Cap.ROUND, 150))
+                FaceStyle.strokePaint(c.px(4.6f), 0xFF6B4F2E.toInt(), Paint.Cap.ROUND, 230))
+            canvas.drawLine(cx - c.px(1.2f), c.Y(139f), cx - c.px(1.2f), cy + d,
+                FaceStyle.strokePaint(c.px(1.3f), GOLD_HI, Paint.Cap.ROUND, 200))
             canvas.drawRoundRect(
                 cx - c.px(11f), cy + d - c.px(18f), cx + c.px(11f), cy + d + c.px(18f),
-                c.px(5f), c.px(5f), FaceStyle.fillPaint(0xFF1A2226.toInt())
+                c.px(5f), c.px(5f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    shader = LinearGradient(0f, cy + d - c.px(18f), 0f, cy + d + c.px(18f),
+                        0xFF8A7350.toInt(), 0xFF1A2226.toInt(), Shader.TileMode.CLAMP)
+                }
             )
             canvas.drawRoundRect(
                 cx - c.px(11f), cy + d - c.px(18f), cx + c.px(11f), cy + d + c.px(18f),
@@ -118,9 +141,15 @@ object Mechanisms {
             canvas.translate(cx, cy)
             canvas.rotate(a)
             val oval = RectF(-c.px(rx), -c.px(ry), c.px(rx), c.px(ry))
-            // toro metálico oscuro con filo cobre
-            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF20262B.toInt()))
-            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF0A0E11.toInt(), alpha = 110))
+            // toro metálico: base oscura + reflexo metálico giratorio
+            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF171C20.toInt()))
+            canvas.drawOval(oval, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = c.px(15f); alpha = 165
+                shader = SweepGradient(0f, 0f,
+                    intArrayOf(0xFF8A6A42.toInt(), 0xFF2E2419.toInt(), 0xFFC89A5F.toInt(), 0xFF3A2D20.toInt(), 0xFF8A6A42.toInt()),
+                    floatArrayOf(0f, 0.22f, 0.5f, 0.78f, 1f))
+            })
+            canvas.drawOval(oval, FaceStyle.strokePaint(c.px(15f), 0xFF0A0E11.toInt(), alpha = 85))
             canvas.drawOval(RectF(-c.px(rx) - c.px(6f), -c.px(ry) - c.px(6f), c.px(rx) + c.px(6f), c.px(ry) + c.px(6f)),
                 FaceStyle.strokePaint(c.px(1.4f), GOLD_HI, alpha = 170))
             canvas.drawOval(RectF(-c.px(rx) + c.px(6f), -c.px(ry) + c.px(6f), c.px(rx) - c.px(6f), c.px(ry) - c.px(6f)),
@@ -162,7 +191,7 @@ object Mechanisms {
             canvas.rotate(360f * i / teeth)
             canvas.drawRoundRect(
                 r - c.px(1.5f), -r * 0.16f, r + c.px(7f), r * 0.16f,
-                c.px(2f), c.px(2f), FaceStyle.fillPaint(DARK)
+                c.px(2f), c.px(2f), FaceStyle.fillPaint(0xFF7A5C36.toInt())
             )
             canvas.drawRoundRect(
                 r - c.px(1.5f), -r * 0.16f, r + c.px(7f), r * 0.16f,
@@ -170,10 +199,17 @@ object Mechanisms {
             )
             canvas.restore()
         }
-        canvas.drawCircle(0f, 0f, r, FaceStyle.fillPaint(CHAMBER))
+        canvas.drawCircle(0f, 0f, r, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(0f, 0f, r,
+                intArrayOf(0xFF3A2C1C.toInt(), 0xFF6B5232.toInt(), 0xFF241A10.toInt()),
+                floatArrayOf(0f, 0.62f, 1f), Shader.TileMode.CLAMP)
+        })
         canvas.drawCircle(0f, 0f, r, FaceStyle.strokePaint(c.px(2f), GOLD_HI, alpha = 215))
         canvas.drawCircle(0f, 0f, r * 0.62f, FaceStyle.strokePaint(c.px(1f), GOLD, alpha = 120))
-        canvas.drawCircle(0f, 0f, r * 0.28f, FaceStyle.fillPaint(0xFF141719.toInt()))
+        canvas.drawCircle(0f, 0f, r * 0.28f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(-r * 0.08f, -r * 0.08f, r * 0.34f,
+                0xFF8A6A42.toInt(), 0xFF141719.toInt(), Shader.TileMode.CLAMP)
+        })
         canvas.drawCircle(0f, 0f, r * 0.28f, FaceStyle.strokePaint(c.px(1.1f), GOLD_HI, alpha = 190))
         canvas.restore()
     }
@@ -198,7 +234,9 @@ object Mechanisms {
                 )
             }
             canvas.drawPath(cell, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = GOLD; alpha = (60 + 165 * brightness).toInt()
+                shader = LinearGradient(0f, -c.px(24f), 0f, c.px(24f),
+                    0xFF2E7CA8.toInt(), 0xFF0B2C42.toInt(), Shader.TileMode.CLAMP)
+                alpha = (70 + 175 * brightness).toInt()
             })
             canvas.drawPath(cell, FaceStyle.strokePaint(c.px(1.1f), GOLD_HI, alpha = (80 + 140 * brightness).toInt()))
             canvas.restore()
@@ -213,10 +251,14 @@ object Mechanisms {
             val cx = if (side == 0) c.X(85f) else c.X(365f)
             val cy = c.Y(285f)
             val dir = if (side == 0) 1f else -1f
-            // carcasa
+            // carcasa con sombreado cilíndrico
             canvas.drawRoundRect(
                 cx - c.px(19f), cy - c.px(88f), cx + c.px(19f), cy + c.px(88f),
-                c.px(8f), c.px(8f), FaceStyle.fillPaint(CHAMBER)
+                c.px(8f), c.px(8f), Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    shader = LinearGradient(cx - c.px(19f), 0f, cx + c.px(19f), 0f,
+                        intArrayOf(0xFF050A0D.toInt(), 0xFF1B2E36.toInt(), 0xFF050A0D.toInt()),
+                        floatArrayOf(0f, 0.42f, 1f), Shader.TileMode.CLAMP)
+                }
             )
             canvas.drawRoundRect(
                 cx - c.px(19f), cy - c.px(88f), cx + c.px(19f), cy + c.px(88f),
@@ -231,7 +273,11 @@ object Mechanisms {
                     moveTo(cx - c.px(16f), y)
                     lineTo(cx + c.px(16f), y - pitch * 0.42f)
                 }
-                canvas.drawPath(p, FaceStyle.strokePaint(c.px(2.4f), GOLD_HI, Paint.Cap.ROUND, 175))
+                canvas.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE; strokeWidth = c.px(2.4f); strokeCap = Paint.Cap.ROUND; alpha = 195
+                    shader = LinearGradient(cx - c.px(16f), y, cx + c.px(16f), y - pitch * 0.42f,
+                        0xFFFFE9C6.toInt(), 0xFF8A6238.toInt(), Shader.TileMode.CLAMP)
+                })
                 val p2 = Path().apply {
                     moveTo(cx - c.px(16f), y + pitch * 0.42f)
                     lineTo(cx + c.px(16f), y)
